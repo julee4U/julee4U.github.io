@@ -27,4 +27,128 @@
 const q=document.getElementById('question'),status=document.getElementById('status');
 document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.question;status.textContent='질문을 선택했습니다. 필요하면 수정하세요.';q.focus();}));
 document.getElementById('copy').addEventListener('click',async()=>{const question=q.value.trim();if(!question){status.textContent='질문을 먼저 입력하거나 선택해 주세요.';q.focus();return;}const prompt=question+'\n\n핵심 답변을 먼저 제시하고, 질문의 전제와 근거를 검토해 주세요. 관련 관점과 타당한 반론을 살피고 사실·해석·가설을 구분해 주세요. 필요하면 확인 가능한 출처와 후속 탐구 질문을 제시해 주세요.';try{await navigator.clipboard.writeText(prompt);status.textContent='탐구 질문을 복사했습니다. ChatGPT에 붙여넣어 주세요.';}catch(e){q.value=prompt;q.focus();q.select();status.textContent='자동 복사를 사용할 수 없습니다. 선택된 문장을 직접 복사해 주세요.';}});
-</script></body></html>
+</script>
+<script>
+(()=>{
+  const groups=[
+  [
+    "심리·인지과학",
+    [
+      "기억은 왜 시간이 지나면서 달라질까요?",
+      "사람은 자신의 판단이 틀렸다는 증거를 왜 받아들이기 어려울까요?",
+      "같은 경험도 사람마다 다르게 기억하는 이유는 무엇일까요?",
+      "습관은 어떻게 만들어지고 어떻게 바뀔까요?",
+      "덜 가진 사람보다 더 가진 사람이 행복하다고 느끼지 못하는 이유는 무엇일까요?",
+      "우리는 왜 첫인상에 크게 영향을 받을까요?",
+      "외로움과 혼자 있는 즐거움은 어떻게 다를까요?",
+      "사람은 왜 불확실한 상황에서 이야기를 만들어 낼까요?",
+      "나이가 들어도 새로운 배움을 즐기려면 어떤 조건이 중요할까요?",
+      "기다리는 시간이 즐거운 시간보다 길게 느껴지는 이유는 무엇일까요?"
+    ]
+  ],
+  [
+    "인공지능·기술",
+    [
+      "인공지능은 이해하는 것과 그럴듯하게 답하는 것을 어떻게 구분할 수 있을까요?",
+      "기술 발전은 인간의 자유를 넓힐까요, 제한할까요?",
+      "AI가 만든 결과물의 책임은 누구에게 있을까요?",
+      "인공지능 시대에는 어떤 능력이 더욱 중요해질까요?",
+      "기계가 감정을 표현한다고 해서 감정을 느낀다고 볼 수 있을까요?",
+      "알고리즘은 어떻게 편견을 학습할 수 있을까요?",
+      "자동화가 많아질수록 인간의 일은 어떻게 변할까요?",
+      "모든 지식에 쉽게 접근할 수 있으면 암기는 불필요해질까요?",
+      "디지털 기록은 인간의 기억을 도울까요, 약화할까요?",
+      "기술적으로 가능하다는 이유만으로 그것을 사용해도 될까요?"
+    ]
+  ],
+  [
+    "생명과학·자연",
+    [
+      "수면은 왜 거의 모든 동물에게 필요할까요?",
+      "사람마다 지문이 다른 것은 어떤 과정 때문일까요?",
+      "생물의 진화는 왜 항상 더 나은 방향으로만 진행되지 않을까요?",
+      "인간과 다른 동물의 의사소통에는 어떤 공통점이 있을까요?",
+      "숲의 생물들은 어떤 방식으로 서로 영향을 주고받을까요?",
+      "인간의 몸은 왜 완벽한 설계처럼 보이지 않을까요?",
+      "생물다양성이 생태계의 안정성과 어떤 관계를 가질까요?",
+      "같은 유전자를 가지고도 서로 다른 특성이 나타나는 이유는 무엇일까요?",
+      "노화는 왜 생명체마다 다른 속도로 진행될까요?",
+      "지구 밖에 생명체가 존재할 가능성을 어떻게 연구할 수 있을까요?"
+    ]
+  ],
+  [
+    "철학·윤리",
+    [
+      "좋은 삶과 성공한 삶은 같은 의미일까요?",
+      "정의로운 사회와 평등한 사회는 항상 일치할까요?",
+      "타인의 행복을 위해 자신의 자유를 제한할 수 있을까요?",
+      "선한 의도와 좋은 결과 중 무엇이 더 중요할까요?",
+      "우리가 믿는 가치가 시대에 따라 달라지는 이유는 무엇일까요?",
+      "인간은 자신의 선택을 얼마나 자유롭게 결정할까요?",
+      "모르는 것을 인정하는 일이 왜 지식의 출발점이 될까요?",
+      "관용에는 어떤 한계가 있어야 할까요?",
+      "행복은 삶의 목적일까요, 삶에서 생기는 결과일까요?",
+      "개인의 정체성은 시간이 지나도 동일하게 유지될까요?"
+    ]
+  ],
+  [
+    "경제·사회",
+    [
+      "경제적 풍요와 삶의 만족도는 어떤 조건에서 함께 증가할까요?",
+      "성장과 분배는 반드시 서로 충돌하는 목표일까요?",
+      "시장의 효율성과 사회적 공정성을 어떻게 조화시킬 수 있을까요?",
+      "인구가 감소하는 사회에서 무엇을 새로운 발전의 기준으로 삼을 수 있을까요?",
+      "노동의 가치는 시장 가격만으로 평가할 수 있을까요?",
+      "사회적 신뢰가 경제 발전에 영향을 주는 이유는 무엇일까요?",
+      "정보가 많아질수록 사회적 합의는 쉬워질까요?",
+      "공공의 이익과 개인의 이익이 충돌할 때 어떤 원칙이 필요할까요?",
+      "고령화 사회에서 세대 간 연대는 어떻게 형성될 수 있을까요?",
+      "교육 기회의 평등과 결과의 평등은 어떻게 다를까요?"
+    ]
+  ],
+  [
+    "역사·비판적 사고",
+    [
+      "같은 역사적 사건을 서로 다른 나라가 다르게 기억하는 이유는 무엇일까요?",
+      "역사에서 개인의 선택과 시대적 조건 중 무엇이 더 중요할까요?",
+      "기록이 남지 않은 사람들의 역사는 어떻게 연구할 수 있을까요?",
+      "과학적 발견은 개인의 천재성보다 시대적 환경에 더 의존할까요?",
+      "제국은 왜 번영하다가 쇠퇴하는 경우가 많을까요?",
+      "문자의 발명이 인간 사회를 어떻게 바꾸었을까요?",
+      "역사적 유추는 언제 유용하고 언제 오해를 낳을까요?",
+      "전통은 언제 보존할 가치가 있고 언제 변화가 필요할까요?",
+      "언론 보도와 역사 기록을 검토할 때 어떤 근거를 확인해야 할까요?",
+      "사회 제도가 오래 유지되는 이유와 갑자기 변하는 이유는 무엇일까요?"
+    ]
+  ]
+];
+  const cards=Array.from(document.querySelectorAll('.example[data-question]'));
+  const key='julee-inquiry-question-cycle-v1';
+  let state=[];
+  try {const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))state=saved;} catch(e){}
+  function choose(group,index){
+    const n=group[1].length, previous=state[index]||{};
+    let remaining=Array.isArray(previous.remaining)?[...new Set(previous.remaining.filter(i=>Number.isInteger(i)&&i>=0&&i<n))]:[];
+    if(!remaining.length) remaining=Array.from({length:n},(_,i)=>i);
+    const eligible=remaining.filter(i=>i!==previous.last);
+    const choices=eligible.length?eligible:remaining;
+    const picked=choices[Math.floor(Math.random()*choices.length)];
+    state[index]={last:picked,remaining:remaining.filter(i=>i!==picked)};
+    return group[1][picked];
+  }
+  const refresh=document.createElement('button');
+  refresh.type='button';refresh.className='btn';refresh.textContent='다른 예시 질문 보기 ↻';refresh.style.marginTop='16px';
+  const message=document.createElement('p');message.className='note';message.setAttribute('role','status');message.textContent='접속할 때마다 분야별 예시 질문이 바뀝니다.';
+  const examples=document.querySelector('.examples');
+  examples.after(refresh,message);
+  function render(announce=false){
+    cards.forEach((card,index)=>{const group=groups[index];if(!group)return;const question=choose(group,index);card.dataset.question=question;card.querySelector('small').textContent=group[0];card.querySelector('strong').textContent=question;});
+    try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}
+    if(announce)message.textContent='새로운 예시 질문 6개를 불러왔습니다. 작성 중인 질문은 그대로 유지됩니다.';
+  }
+  refresh.addEventListener('click',()=>render(true));
+  render();
+  window.addEventListener('pageshow',e=>{if(e.persisted)render();});
+})();
+</script>
+</body></html>
