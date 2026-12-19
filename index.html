@@ -1,188 +1,1081 @@
 <!DOCTYPE html>
+<!-- 홈페이지 버전: v2.35 (2026-12-19) -->
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JULEE's Insight & Journey</title>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #121212;
-            --card-bg: #1e1e1e;
-            --text-main: #ffffff;
-            --text-sub: #a0a0a0;
-            --accent: #ffffff;
-            --border-color: #333333;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이종언 · 액티브 시니어 AI 리터러시 교육</title>
+<meta name="description" content="디지털 리터러시를 넘어 AI 리터러시로. 정보통신 현장 30년의 경험을 바탕으로 액티브 시니어가 일상에서 AI를 이해하고, 활용하고, 검증하며, 나를 보호하도록 돕는 교육입니다.">
+<meta name="theme-color" content="#0d1f33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이종언 · 액티브 시니어 AI 리터러시 교육">
+<meta property="og:description" content="일상에서 필요한 일을 AI로 해결하는 교육. AI를 이해하고, 활용하고, 검증하며, 나를 보호하는 힘.">
+<meta property="og:locale" content="ko_KR">
+<!-- 공유 미리보기 이미지: 1200x630 이미지를 images/og.jpg 로 넣은 뒤, 아래 줄의 주석을 풀고 주소를 실제 공개 주소로 바꿉니다. -->
+<!-- <meta property="og:image" content="https://julee4u.github.io/images/og.jpg"> -->
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<style>
+  :root {
+    --ink:#0d1f33; --ink-2:#19354f; --paper:#fff; --mist:#f3f6f9; --line:#dde5ec;
+    --teal:#0e7a86; --teal-soft:#e1f1f3; --teal-light:#5fd0d9; --sun:#f5c038;
+    --text:#1d2733; --muted:#55677a;
+    --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --wrap:1120px;
+  }
+  html.hc { --muted:#1d2733; --line:#0d1f33; --teal:#065a63; --text:#000; }
+  html.hc .hero .lead, html.hc .message p, html.hc .agroups p, html.hc .agroups li, html.hc .agrp-h span, html.hc .agroups li.fld span { color:#fff; }
+  * { box-sizing:border-box; }
+  html { font-size:100%; scroll-padding-top:84px; }
+  html.fs1 { font-size:112.5%; } html.fs2 { font-size:125%; }
+  body { margin:0; background:var(--paper); color:var(--text); font-family:var(--sans); font-size:1.125rem; line-height:1.8; -webkit-font-smoothing:antialiased; word-break:keep-all; }
+  a { color:var(--teal); text-underline-offset:3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--sun); outline-offset:3px; border-radius:6px; }
+  .wrap { max-width:var(--wrap); margin:0 auto; padding:0 28px; }
+  h1,h2,h3,h4 { margin:0; color:var(--ink); line-height:1.3; letter-spacing:-.03em; font-weight:800; }
+  p { margin:0 0 1em; }
+  .skip { position:absolute; left:-999px; top:8px; background:var(--sun); color:var(--ink); padding:10px 16px; border-radius:8px; z-index:100; font-weight:700; }
+  .skip:focus { left:8px; }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+  .nav { position:sticky; top:0; z-index:30; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .nav .wrap { display:flex; align-items:center; justify-content:space-between; min-height:68px; gap:14px; }
+  .brand { text-decoration:none; font-weight:800; font-size:1.1rem; color:var(--ink); white-space:nowrap; letter-spacing:-.02em; }
+  .nav ul { display:flex; gap:2px; list-style:none; margin:0; padding:0; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+  .nav a.link { color:var(--ink); text-decoration:none; padding:8px 12px; border-radius:99px; font-size:1rem; font-weight:500; display:inline-block; }
+  .nav a.link:hover { background:var(--mist); }
+  .nav a.cta { background:var(--ink); color:#fff; font-weight:700; margin-left:4px; }
+  .nav a.link.cta:hover, .nav a.link.cta:focus-visible { background:var(--ink-2); color:#fff; }
+  .tools { display:flex; gap:4px; margin-left:8px; padding-left:10px; border-left:1px solid var(--line); }
+  .tools button { font:inherit; font-size:.9rem; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; min-width:36px; height:34px; cursor:pointer; padding:0 8px; }
+  .tools button[aria-pressed="true"] { background:var(--ink); color:#fff; }
 
-        body {
-            font-family: 'Pretendard', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.8;
-            padding: 4rem 1.5rem;
-        }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:15px 28px; border-radius:99px; font-weight:700; font-size:1.05rem; text-decoration:none; border:2px solid transparent; cursor:pointer; font-family:inherit; line-height:1.3; }
+  .btn.dark { background:var(--ink); color:#fff; } .btn.dark:hover { background:var(--ink-2); }
+  .btn.sun { background:var(--sun); color:var(--ink); } .btn.sun:hover { background:#ffd05c; }
+  .btn.line { border-color:var(--ink); color:var(--ink); background:transparent; } .btn.line:hover { background:var(--mist); }
+  .btn.white { border-color:#fff; color:#fff; background:transparent; } .btn.white:hover { background:rgba(255,255,255,.12); }
+  .btn.sm { padding:9px 18px; font-size:.98rem; }
+  .btn[aria-disabled="true"] { opacity:.55; pointer-events:none; }
 
-        .wrapper {
-            max-width: 900px;
-            margin: 0 auto;
-        }
+  /* hero */
+  .hero { position:relative; background:radial-gradient(120% 90% at 75% 25%, #16385a 0%, #0d1f33 55%, #08162a 100%); color:#fff; overflow:hidden; }
+  .hero .wrap { display:grid; grid-template-columns:1.05fr .95fr; gap:24px; align-items:center; padding-top:64px; padding-bottom:64px; }
+  .kicker { display:inline-block; font-size:1rem; font-weight:700; color:var(--teal-light); background:rgba(95,208,217,.14); padding:6px 16px; border-radius:99px; margin-bottom:22px; }
+  .hero h1 { color:#fff; font-size:clamp(2.1rem,4.6vw,3.6rem); line-height:1.2; letter-spacing:-.04em; }
+  .hero h1 span { color:var(--sun); }
+  .hero .lead { max-width:30em; margin:22px 0 28px; font-size:1.18rem; color:#c9d8e6; line-height:1.8; }
+  .ask-demo { margin-top:30px; max-width:30em; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:16px; padding:14px 18px; }
+  .ask-demo small { display:block; color:#9fb6c8; font-size:.84rem; margin-bottom:6px; }
+  .ask-demo .q { font-size:1.05rem; color:#fff; min-height:1.8em; }
+  .ask-demo .q::after { content:"|"; color:var(--sun); margin-left:2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .stage { position:relative; width:100%; max-width:520px; aspect-ratio:1; margin:0 auto; }
+  .stage canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-weight:800; font-size:2rem; color:#fff; letter-spacing:-.02em; pointer-events:none; text-shadow:0 2px 10px rgba(0,0,0,.4); }
+  .lit { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font:inherit; font-weight:800; font-size:1.05rem; color:var(--ink); background:var(--sun); border:0; border-radius:99px; padding:8px 18px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.35); white-space:nowrap; }
+  .lit[aria-pressed="true"] { background:#fff; outline:3px solid var(--teal-light); }
+  .lit.back:not([aria-pressed="true"]) { background:#b8923a; box-shadow:0 4px 12px rgba(0,0,0,.3); }
+  .stage.nogl { aspect-ratio:auto; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .stage.nogl .lit, .stage.nogl .core { position:static; transform:none; }
+  .stage.nogl .core { grid-column:1/-1; text-align:center; }
+  .linfo { margin:14px auto 0; max-width:520px; background:rgba(255,255,255,.1); border-left:5px solid var(--sun); border-radius:12px; padding:12px 18px; font-size:1.02rem; line-height:1.65; min-height:4.6em; }
+  .linfo b { display:block; color:var(--sun); }
 
-        /* Massively 스타일 헤더 */
-        header {
-            text-align: center;
-            padding: 4rem 2rem;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            margin-bottom: 3rem;
-            border-radius: 4px;
-        }
+  section.block { padding:clamp(68px,9vw,112px) 0; }
+  section#about, section#career, section#book { padding:clamp(44px,5.6vw,72px) 0; } section#about { border-top:1px solid var(--line); } #about .stats { margin-top:44px; } #career .head { margin-bottom:20px; } #career .career li { padding:7px 4px; } #career details.more { margin-top:24px; }
+  .tint { background:var(--mist); }
+  .head { max-width:42em; margin-bottom:48px; }
+  .head h2 { font-size:clamp(1.9rem,4vw,2.7rem); }
+  .head p { color:var(--muted); margin-top:14px; font-size:1.1rem; }
 
-        header h1 {
-            font-family: 'Merriweather', serif;
-            font-size: 3rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-            margin-bottom: 1rem;
-            color: var(--text-main);
-        }
+  /* for whom */
+  .whom { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .wcard { background:#fff; border:1px solid var(--line); border-radius:20px; padding:30px 28px; }
+  .wcard .tag { display:inline-block; font-size:.9rem; font-weight:700; color:var(--teal); background:var(--teal-soft); padding:3px 12px; border-radius:99px; margin-bottom:12px; }
+  .wcard h3 { font-size:1.3rem; line-height:1.35; min-height:2.7em; margin-bottom:8px; } .wcard p { margin:0; color:var(--muted); font-size:1.02rem; line-height:1.7; }
+  .wcard .tag { display:inline-flex; align-items:center; }
+  .wcard .tag b { font-weight:800; }
+  .wcard .tag i { font-style:normal; font-weight:500; margin-left:10px; padding-left:10px; border-left:1px solid currentColor; line-height:1.1; opacity:.8; }
+  .wcard .tag.dig { color:#8a5200; background:#fdf0d3; }
 
-        header p {
-            font-size: 1.1rem;
-            color: var(--text-sub);
-            font-weight: 300;
-            letter-spacing: 1px;
-        }
+  /* why */
+  .why { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+  .why .line { position:absolute; left:12.5%; right:12.5%; top:36px; height:3px; background:var(--line); }
+  .why .line i { display:block; height:100%; background:var(--teal); transform-origin:left; transform:scaleX(0); }
+  .why.on .line i { transform:scaleX(1); transition:transform 1.4s ease; }
+  .why .node { position:relative; text-align:center; padding:0 14px; }
+  .why .ic { width:72px; height:72px; border-radius:50%; background:#fff; border:3px solid var(--ink); display:grid; place-items:center; margin:0 auto 18px; position:relative; z-index:1; }
+  .why .node:last-child .ic { background:var(--sun); }
+  .why svg { width:34px; height:34px; }
+  .why h3 { font-size:1.2rem; margin-bottom:6px; } .why p { color:var(--muted); font-size:1rem; line-height:1.7; margin:0; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); margin-top:64px; background:var(--ink); border-radius:22px; color:#fff; }
+  .stat { padding:30px 28px; } .stat + .stat { border-left:1px solid #1f3a55; }
+  .stat b { display:block; font-size:clamp(2.2rem,4vw,3.1rem); font-weight:800; letter-spacing:-.04em; line-height:1.1; color:#fff; }
+  .stat b i { font-style:normal; color:var(--sun); }
+  .stat > span { display:block; margin-top:6px; color:#9fb6c8; font-size:.98rem; line-height:1.5; }
 
-        /* 콘텐츠 카드 그리드 (매거진 레이아웃) */
-        .posts {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-        }
+  /* cases */
+  .cases { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .case { background:#fff; border:1px solid var(--line); border-radius:20px; padding:28px 28px 24px; }
+  .case .lt { display:inline-block; font-size:.9rem; font-weight:700; padding:3px 12px; border-radius:99px; background:var(--ink); color:#fff; margin-bottom:12px; }
+  .case h3 { font-size:1.3rem; margin-bottom:8px; } .case p { color:var(--muted); font-size:1.02rem; line-height:1.7; margin:0; }
+  .case ul { margin:12px 0 0; padding-left:1.1em; color:var(--muted); font-size:1rem; } .case li { margin:3px 0; }
+  .case.wide { grid-column:1/-1; } .case.feature { grid-column:1/-1; background:var(--ink); border-color:var(--ink); color:#fff; }
+  .case.feature h3 { color:#fff; } .case.feature p { color:#c3d3e1; }
+  .case.feature .lt { background:var(--sun); color:var(--ink); }
+  .note { font-size:.95rem; color:var(--muted); margin-top:14px; }
 
-        .post-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 3rem;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-        }
+  /* travel AI tool */
+  .tool { margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+  .globe { position:relative; aspect-ratio:1; max-height:480px; width:100%; background:radial-gradient(circle at 50% 45%, #16385a 0%, #0a1a2d 70%); border-radius:24px; overflow:hidden; touch-action:pan-y; cursor:grab; }
+  .globe canvas { width:100%; height:100%; display:block; }
+  .globe .cap { position:absolute; left:14px; bottom:10px; color:#9fb6c8; font-size:.84rem; pointer-events:none; }
+  .places { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .places button { font:inherit; font-weight:700; background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.25); color:#fff; border-radius:99px; padding:7px 16px; cursor:pointer; }
+  .places button[aria-pressed="true"] { background:var(--sun); color:var(--ink); border-color:var(--sun); }
+  .prompt { background:rgba(255,255,255,.08); border-left:5px solid var(--sun); border-radius:12px; padding:14px 18px; font-size:1.02rem; line-height:1.7; color:#fff; }
+  .prompt small { display:block; color:#9fb6c8; font-size:.84rem; margin-bottom:4px; }
+  .tsteps { margin:16px 0 0; padding:0; list-style:none; counter-reset:t; display:grid; gap:10px; }
+  .tsteps li { counter-increment:t; display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; color:#dbe7ee; font-size:1rem; line-height:1.6; }
+  .tsteps li::before { content:counter(t); display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--teal-light); color:var(--ink); font-weight:800; font-size:.95rem; }
+  .tsteps b { color:#fff; }
+  .proof { margin-top:22px; padding-top:16px; border-top:1px solid #2d4a64; color:#c3d3e1; font-size:1rem; }
 
-        .post-card:hover {
-            border-color: #777;
-            transform: translateY(-3px);
-        }
+  /* courses */
+  .courses { display:grid; grid-template-columns:1.4fr 1fr; gap:20px; }
+  .course { border-radius:22px; padding:34px 32px; background:var(--ink); color:#fff; }
+  .course.alt { background:var(--teal); }
+  .course h3 { color:#fff; font-size:1.6rem; margin:12px 0; } .course p { margin:0; color:#dbe7ee; font-size:1.05rem; }
+  .chip { display:inline-block; font-size:.92rem; font-weight:700; padding:3px 12px; border-radius:99px; background:var(--sun); color:var(--ink); line-height:1.5; }
+  .chip b { font-weight:800; }
+  .chip i { font-style:normal; font-weight:500; margin-left:10px; padding-left:10px; border-left:1px solid currentColor; }
+  .uses { margin:18px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px; }
+  .uses li { background:rgba(255,255,255,.12); border-radius:99px; padding:5px 14px; font-size:.98rem; color:#fff; }
+  .forms { margin-top:48px; padding:0; }
+  .forms h3 { font-size:1.3rem; margin-bottom:6px; } .forms > p { color:var(--muted); margin-bottom:16px; }
+  .fchips { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .fchips button { font:inherit; text-align:left; display:flex; flex-direction:column; justify-content:flex-start; background:#fff; border:2px solid var(--line); border-radius:16px; padding:16px 20px; cursor:pointer; color:var(--ink); }
+  .fchips button b { display:block; font-size:1.15rem; margin-bottom:2px; } .fchips button span { color:var(--muted); font-size:.98rem; line-height:1.5; display:block; }
+  .fchips button:hover { border-color:var(--ink); }
+  .fchips button[aria-pressed="true"]::after { content:"✓ 선택됨"; margin-top:8px; font-size:.88rem; font-weight:800; color:var(--sun); }
+  .fsel { margin-top:14px; padding:12px 16px; border-radius:14px; background:var(--teal-soft); color:var(--ink); font-weight:700; } .fsel a { margin-left:8px; color:var(--teal); text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+  .fchips button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); } .fchips button[aria-pressed="true"] b { color:#fff; } .fchips button[aria-pressed="true"] span { color:#c3d3e1; }
+  .soon { margin-top:56px; } .soon h3 { font-size:1.35rem; margin-bottom:6px; } .soon > p { color:var(--muted); margin-bottom:20px; }
+  .soon-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0 40px; }
+  .soon-cat { margin-top:36px; } .soon-cat h4 { font-size:1.2rem; margin:0 0 2px; color:var(--ink); } .soon-cat .cd { margin:0 0 6px; color:var(--muted); font-size:1rem; } .soon-cat .soon-grid > div:empty { display:none; }
 
-        .date {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-sub);
-            margin-bottom: 0.8rem;
-            display: block;
-        }
+  .intro-common { display:flex; gap:16px; align-items:flex-start; margin-top:22px; padding:18px 22px; background:#fff; border:2px dashed var(--teal); border-radius:20px; }
+  .intro-common .ic-ico { flex:none; width:44px; height:44px; border-radius:14px; background:var(--teal-soft); color:var(--teal); display:grid; place-items:center; }
+  .intro-common h4 { font-size:1.12rem; margin:0 0 6px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .intro-common h4 .ic-tag { font-size:.85rem; font-weight:700; color:var(--teal); }
+  .intro-common p { margin:0; color:var(--muted); line-height:1.7; }
+  .soon-note { margin-top:18px; color:var(--muted); font-size:.95rem; }
+  .cat-tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:22px; }
+  .c1 { --c:#0e7c86; --cs:#dff1f2; } .c2 { --c:#2f6fa8; --cs:#e3eef8; } .c3 { --c:#8a5200; --cs:#fbefd5; } .c4 { --c:#6b5bb5; --cs:#ece8f8; } .c5 { --c:#3b7a57; --cs:#e1f0e7; }
+  .cat-tab { font:inherit; text-align:left; display:flex; flex-direction:column; gap:4px; position:relative; background:#fff; color:var(--ink); border:2px solid var(--line); border-radius:22px; padding:18px 16px 14px; cursor:pointer; transition:background .2s, border-color .2s, transform .2s; }
+  .cat-tab:hover { border-color:var(--c); }
+  .cat-ico { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:var(--cs); color:var(--c); margin-bottom:8px; }
+  .cat-tab b { font-size:1.12rem; line-height:1.3; }
+  .cat-tab em { font-style:normal; font-size:.88rem; font-weight:700; color:var(--c); }
+  .cat-tab .cd { font-size:.95rem; line-height:1.5; color:var(--muted); margin-top:4px; }
+  .cat-tab .cns { display:block; margin-top:10px; }
+  .cat-tab .cn { display:block; font-size:.95rem; line-height:1.4; padding:7px 0; border-top:1px solid var(--line); }
+  .cat-tab[aria-selected="true"] { background:var(--c); border-color:var(--c); color:#fff; }
+  .cat-tab[aria-selected="true"] .cat-ico { background:rgba(255,255,255,.2); color:#fff; }
+  .cat-tab[aria-selected="true"] em { color:#fff; opacity:.9; }
+  .cat-tab[aria-selected="true"] .cd { color:rgba(255,255,255,.88); }
+  .cat-tab[aria-selected="true"] .cn { border-color:rgba(255,255,255,.28); }
+  .cat-tab[aria-selected="true"]::after { content:""; position:absolute; left:50%; bottom:-12px; width:20px; height:20px; background:var(--c); transform:translateX(-50%) rotate(45deg); border-radius:3px; }
+  .cat-panel { margin-top:24px; background:var(--cs); border-radius:26px; padding:26px; }
+  .cat-panel[hidden] { display:none; }
+  .cgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .cgrid.n1 { grid-template-columns:1fr; }
+  .ccard { background:#fff; border:1px solid var(--line); border-top:5px solid var(--c); border-radius:18px; padding:22px 24px 20px; }
+  .ccard h5 { font-size:1.15rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  .lvs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .lv { font-size:.84rem; font-weight:700; padding:2px 11px; border-radius:99px; background:var(--cs); color:var(--c); }
+  .lv.o { background:#fff; border:1px solid var(--c); }
+  .ccard p { margin:0 0 8px; color:var(--muted); font-size:1rem; line-height:1.7; }
+  .ccard p b { color:var(--ink); margin-right:8px; }
+  .ccard a.rel { display:inline-block; margin-top:4px; font-weight:700; }
+  @media (prefers-reduced-motion:no-preference) { .cat-panel:not([hidden]) { animation:cpin .35s ease; } }
+  @keyframes cpin { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  @media (max-width:1100px) { .cat-tabs { grid-template-columns:repeat(3,1fr); } .cat-tab[aria-selected="true"]::after { display:none; } }
+  @media (max-width:900px) { .cgrid { grid-template-columns:1fr; } .cat-panel { padding:16px; } }
+  @media (max-width:560px) { .intro-common { padding:14px 16px; gap:12px; } .intro-common .ic-ico { width:36px; height:36px; } .cat-tabs { grid-template-columns:repeat(2,1fr); } .cat-tab:last-child:nth-child(odd) { grid-column:1/-1; } .cat-tab { padding:14px 14px 12px; border-radius:18px; } .cat-tab .cd, .cat-tab .cns { display:none; } .cat-ico { width:40px; height:40px; margin-bottom:4px; } .cat-tab b { font-size:1.05rem; } }
+  details > summary { list-style:none; } details > summary::-webkit-details-marker { display:none; }
+  details.q { border-bottom:1px solid var(--line); }
+  details.q > summary, details.more > summary { cursor:pointer; font-weight:600; font-size:1.08rem; color:var(--ink); padding:17px 0; display:flex; justify-content:space-between; gap:16px; align-items:center; }
+  details > summary::after { content:"+"; font-size:1.6rem; line-height:1; color:var(--teal); flex:none; font-weight:400; }
+  details[open] > summary::after { content:"–"; }
+  details.q .ans { padding:0 0 18px; color:var(--muted); max-width:44em; font-size:1.04rem; line-height:1.75; }
+  details.q .ans p { margin:0 0 8px; } details.q .ans p b { color:var(--ink); margin-right:6px; } details.q .ans a.rel { font-weight:700; }
 
-        .post-card h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.8rem;
-            margin-bottom: 1.2rem;
-            color: var(--text-main);
-            font-weight: 700;
-        }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; counter-reset:s; list-style:none; margin:0; padding:0; }
+  .steps li { background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px 24px; counter-increment:s; }
+  .steps li::before { content:counter(s); display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--ink); color:#fff; font-weight:800; margin-bottom:14px; }
+  .steps h3 { font-size:1.15rem; margin-bottom:6px; } .steps p { margin:0; color:var(--muted); font-size:1rem; line-height:1.7; }
+  .gallery { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 28px 12px; margin:0 -28px; }
+  .slide { flex:0 0 min(340px,78%); scroll-snap-align:start; aspect-ratio:4/3; border-radius:20px; background:var(--mist); border:2px dashed #b3c5d3; display:grid; place-items:center; text-align:center; color:var(--muted); font-size:.98rem; padding:16px; }
+  .slide svg { width:56px; height:56px; display:block; margin:0 auto 8px; } .slide img { width:100%; height:100%; object-fit:cover; border-radius:18px; }
+  .gbtn { display:flex; gap:8px; margin-top:12px; } .gbtn button { font:inherit; font-weight:700; border:1px solid var(--line); background:#fff; border-radius:99px; padding:8px 18px; cursor:pointer; color:var(--ink); }
 
-        .post-card p {
-            color: var(--text-sub);
-            font-size: 1.05rem;
-            margin-bottom: 1.5rem;
-        }
+  /* why me */
+  .message { background:var(--ink); color:#fff; }
+  .message .wrap { padding-top:clamp(40px,4.5vw,56px); padding-bottom:clamp(40px,4.5vw,56px); }
+  .message h2 { color:#fff; font-size:clamp(1.8rem,3.8vw,2.7rem); max-width:22em; line-height:1.35; }
+  .message p { color:#c3d3e1; max-width:38em; margin-top:12px; font-size:1.1rem; }
+  .agroups { display:grid; grid-template-columns:1.4fr 1fr; gap:24px; margin-top:28px; }
+  .agrp { display:flex; flex-direction:column; }
+  .agrp-h { position:relative; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; margin:0 0 44px; }
+  .agrp-h::before { content:""; }
+  .agrp-h b { font-size:1.2rem; font-weight:800; color:var(--ink); background:var(--sun); border-radius:99px; padding:8px 24px; }
+  .agrp-h span { font-size:.98rem; color:#9fb6c8; }
+  .agrp-h::after { content:""; position:absolute; left:50%; top:100%; width:2px; height:22px; margin-left:-1px; background:#5b86a8; }
+  .agrp.use .agrp-h b { background:#7fd3de; }
+  .agrp.use .agrp-h::after, .agrp.intro .agrp-h::after { display:none; }
+  .agrp-cards { position:relative; display:grid; gap:16px; flex:1; }
+  .agrp.intro .agrp-cards { grid-template-columns:1fr; }
+  .acard { position:relative; padding:22px 18px 6px; border:2px solid #56799a; background:rgba(255,255,255,.07); border-radius:22px; }
+  .acard::before { content:""; position:absolute; left:50%; top:-22px; width:2px; height:22px; margin-left:-1px; background:#5b86a8; }
+  .agrp.use .acard::before, .agrp.intro .acard::before { top:-44px; height:44px; }
+  .agrp.use .acard::before { background:#4fb3c0; }
+  .acard.multi { padding:22px 4px 6px; }
+  .cols3 { display:grid; grid-template-columns:repeat(3,1fr); }
+  .cols3 .sec { padding:0 14px; }
+  .cols3 .sec + .sec { border-left:1px solid #3d5f7d; }
+  .agrp.use .acard { border-color:#4fb3c0; background:rgba(127,211,222,.1); }
+  .agrp-note { margin:14px 0 0; max-width:none; font-size:.98rem; line-height:1.6; color:#9fb6c8; }
+  .agrp-note a { color:#7fd3de; text-decoration:underline; text-underline-offset:3px; }
+  .grp-label { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin:26px 0 0; font-size:1.1rem; }
+  .grp-label span { font-size:.95rem; font-weight:600; color:var(--muted); }
+  @media (max-width:1100px) { .agroups { grid-template-columns:1fr; gap:36px; } }
+  @media (max-width:760px) {
+    .agrp.intro .agrp-cards { grid-template-columns:1fr; }
+    .cols3 { grid-template-columns:1fr; } .cols3 .sec { padding:6px 8px 4px; } .cols3 .sec + .sec { border-left:0; border-top:1px solid #3d5f7d; margin-top:14px; padding-top:18px; }
+    .acard.multi { padding:16px 10px 6px; }
+    .agroups { margin-top:44px; } .agroups h3 { font-size:1.9rem; }
+    .agrp-h { grid-template-columns:auto 1fr; margin-bottom:22px; } .agrp-h::before { display:none; }
+    .agrp-h::after { left:11px; margin-left:0; height:22px; } .agrp.use .agrp-h::after, .agrp.intro .agrp-h::after { display:block; }
+    .agrp.use .agrp-h::after { background:#4fb3c0; }
+    .agrp-cards { padding-left:30px; } .agrp.intro .agrp-cards::before { display:none; }
+    .acard::before, .agrp.use .acard::before, .agrp.intro .acard::before { left:-21px; top:34px; width:21px; height:2px; margin:0; background:#5b86a8; }
+    .agrp.use .acard::before { background:#4fb3c0; }
+    .acard::after { content:""; position:absolute; left:-21px; top:-20px; width:2px; height:calc(100% + 22px); background:#5b86a8; }
+    .acard:first-child::after { top:-24px; height:calc(100% + 28px); }
+    .acard:last-child::after { height:56px; }
+    .acard:first-child:last-child::after { top:-24px; height:62px; }
+    .agrp.use .acard::after { background:#4fb3c0; }
+  }
+  .agroups h3, .agroups .sub { text-align:center; }
+  .agroups h3 { color:#fff; font-size:clamp(1.7rem,2.4vw,2.2rem); font-weight:800; letter-spacing:-.04em; line-height:1.1; margin:0; }
+  .agroups .sub { margin:6px 0 0; font-size:.98rem; font-weight:700; color:#7fd3de; line-height:1.4; max-width:none; }
+  .agroups ul { list-style:none; margin:14px 0 0; padding:0; }
+  .agroups li { padding:9px 0; border-top:1px solid #1f3a55; font-size:.95rem; line-height:1.5; color:#b4c7d8; }
+  .agroups li.fld { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 0; font-size:1.02rem; color:#fff; }
+  .agroups li.fld b { display:flex; align-items:center; gap:10px; font-weight:700; }
+  .agroups li.fld b::before { content:""; flex:none; width:10px; height:10px; border-radius:50%; background:var(--c); }
+  .agroups li.fld span { font-size:.9rem; color:#9fb6c8; font-weight:600; }
+  .agroups li.lnk { text-align:center; padding:12px 0 8px; }
+  .agroups li.lnk a { color:#7fd3de; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .about { display:grid; grid-template-columns:170px 1fr; gap:48px; align-items:center; }
+  .photo { aspect-ratio:4/5; border-radius:24px; background:var(--mist); border:2px dashed #b3c5d3; display:grid; place-items:center; text-align:center; color:var(--muted); padding:20px; font-size:1rem; }
+  .photo svg { width:96px; height:96px; margin:0 auto 10px; display:block; } .photo img { width:100%; height:100%; object-fit:cover; border-radius:22px; } .photo.has-img { padding:0; border:0; background:none; overflow:hidden; } .photo.has-img img { border-radius:24px; display:block; }
+  .about h2 { font-size:clamp(1.9rem,4vw,2.7rem); margin-bottom:22px; } .about p { max-width:36em; }
+  .career { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .career li { display:grid; grid-template-columns:130px 1fr; gap:4px 24px; align-items:baseline; padding:12px 4px; border-bottom:1px solid var(--line); }
+  .career time { font-weight:800; font-size:1rem; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .career .g { margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 12px; max-width:none; } .career .g + .g { margin-top:6px; }
+  .career b { font-size:1.05rem; color:var(--ink); line-height:1.45; }
+  .career .g + .g b { font-weight:700; }
+  .career span { font-size:.95rem; color:var(--muted); line-height:1.5; }
+  .gnote { margin:18px 0 0; font-size:.94rem; color:var(--muted); }
+  details.more { margin-top:36px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:0 28px; } details.more > summary { font-weight:700; padding:20px 0; }
+  .cols { display:grid; grid-template-columns:repeat(2,1fr); gap:4px 56px; padding-bottom:24px; }
+  .cols h4 { margin:20px 0 6px; font-size:1.05rem; } .cols ul { margin:0; padding-left:1.1em; } .cols li { margin:3px 0; font-size:1.02rem; line-height:1.7; }
+  .book { display:grid; grid-template-columns:300px 1fr; gap:64px; align-items:center; }
+  .cover { aspect-ratio:148/210; background:var(--ink); color:#fff; border-radius:6px 14px 14px 6px; padding:30px 24px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:-10px 14px 28px rgba(13,31,51,.28); transition:transform .25s ease; }
+  .cover b { font-weight:800; font-size:1.9rem; line-height:1.35; letter-spacing:-.03em; } .cover span { color:#9fb6c8; font-size:.98rem; } .cover img { width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; } .cover.has-img { padding:0; background:none; }
+  .book h2 { font-size:clamp(1.9rem,4vw,2.7rem); } .book .sub { font-size:1.25rem; color:var(--teal); font-weight:700; margin:10px 0 22px; line-height:1.5; letter-spacing:-.02em; } .book p { max-width:36em; }
+  .parts { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 20px; padding:0; list-style:none; }
+  .parts li { background:#fff; border:1px solid var(--line); border-radius:99px; padding:6px 16px; font-size:.98rem; font-weight:600; color:var(--ink); line-height:1.5; }
+  .info { color:var(--muted); font-size:.98rem; line-height:1.75; margin:0 0 24px; }
 
-        .btn {
-            display: inline-block;
-            padding: 0.6rem 1.5rem;
-            border: 1px solid var(--text-main);
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.2s ease;
-            border-radius: 2px;
-        }
+  /* contact */
+  .contact { background:var(--ink); color:#fff; } .contact h2, .contact h3 { color:#fff; } .contact .head p { color:#c3d3e1; }
+  .chn { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+  .ask { display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:start; }
+  .ask ul { margin:0; padding-left:1.2em; color:#d2e0ec; } .ask li { margin:7px 0; } .ask h3 { font-size:1.25rem; margin-bottom:14px; }
+  form.cf { background:var(--ink-2); border-radius:22px; padding:30px; display:grid; gap:16px; }
+  .fld { display:grid; gap:6px; } .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .cf label { font-weight:700; font-size:1rem; color:#fff; }
+  .cf input[type=text], .cf select, .cf textarea { font:inherit; font-size:1.02rem; color:var(--ink); background:#fff; border:2px solid transparent; border-radius:12px; padding:12px 14px; width:100%; }
+  .cf textarea { min-height:130px; resize:vertical; }
+  .cf .agree { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:.98rem; color:#d2e0ec; }
+  .cf .agree input { width:22px; height:22px; margin-top:4px; flex:none; }
+  .cf .agree button { color:var(--sun); background:none; border:0; font:inherit; cursor:pointer; text-decoration:underline; padding:0; }
+  .cf .hp { position:absolute; left:-9999px; } .cf .msg { min-height:1.6em; font-weight:700; color:var(--sun); margin:0; }
+  dialog { max-width:620px; width:calc(100% - 32px); border:0; border-radius:20px; padding:30px; color:var(--text); } dialog::backdrop { background:rgba(8,22,42,.7); } dialog h3 { margin-bottom:12px; } dialog li { margin:6px 0; }
+  footer { background:#08162a; color:#94a9bb; padding:28px 0; font-size:.95rem; } footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  footer .flinks { display:flex; gap:18px; flex-wrap:wrap; } footer a { color:#cfe0ee; text-decoration:underline; }
+  footer button { background:none; border:0; color:#cfe0ee; font:inherit; text-decoration:underline; cursor:pointer; padding:0; }
 
-        .btn:hover {
-            background: var(--text-main);
-            color: var(--bg-dark);
-        }
-
-        /* 푸터 */
-        footer {
-            text-align: center;
-            padding: 4rem 0 1rem 0;
-            color: var(--text-sub);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border-color);
-            margin-top: 4rem;
-            letter-spacing: 1px;
-        }
-    </style>
+  @media (max-width:900px) {
+    .hero .wrap, .about, .book, .ask, .courses, .soon-grid, .cols, .tool, .cases { grid-template-columns:1fr; }
+    .whom, .stats, .fchips { grid-template-columns:1fr; } .wcard h3 { min-height:0; } .stat + .stat { border-left:0; border-top:1px solid #1f3a55; }
+    .why { grid-template-columns:1fr; gap:26px; } .why .line { display:none; }
+    .why .node { display:grid; grid-template-columns:72px 1fr; gap:16px; text-align:left; align-items:center; } .why .ic { margin:0; }
+    .about, .book, .ask { gap:32px; } .photo { max-width:160px; } .cover { max-width:240px; }
+    .steps { grid-template-columns:repeat(2,1fr); } .tools { margin-left:4px; padding-left:6px; }
+    .stage { max-width:420px; }
+  }
+  @media (max-width:640px) {
+    .nav .wrap { flex-direction:column; align-items:flex-start; padding-top:8px; padding-bottom:8px; gap:4px; }
+    .nav ul { justify-content:flex-start; } .nav a.link { padding:6px 9px; font-size:.95rem; }
+    html { scroll-padding-top:130px; } .steps, .two { grid-template-columns:1fr; }
+    .career li { grid-template-columns:1fr; gap:2px; padding:14px 2px; } details.more { padding:0 18px; } .lit { font-size:.95rem; padding:6px 14px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .cover { transition:none; } .why.on .line i { transition:none; } .ask-demo .q::after { animation:none; } }
+.book .info { max-width:none; }
+  .book .parts { gap:6px; } .book .parts li { font-size:.95rem; padding:5px 14px; white-space:nowrap; }
+</style>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-    <div class="wrapper">
-        <!-- 상단 헤더 타이틀 -->
-        <header>
-            <h1>JULEE'S SPACE</h1>
-            <p>시니어 라이프의 깊이, 세상과 소통하는 여정을 기록합니다.</p>
-        </header>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">JULEE'S SPACE</a>
+    <nav aria-label="주요 메뉴">
+      <ul>
+        <li><a class="link" href="#cases">AI 활용 사례</a></li>
+        <li><a class="link" href="#lectures">교육 안내</a></li>
+        <li><a class="link" href="#about">소개·경력</a></li>
+        <li><a class="link" href="#book">저서</a></li>
+        <li><a class="link cta" href="#contact">문의하기</a></li>
+        <li class="tools" role="group" aria-label="보기 설정">
+          <button type="button" id="fsDown" aria-label="글자 작게">가−</button>
+          <button type="button" id="fsUp" aria-label="글자 크게">가+</button>
+          <button type="button" id="hcBtn" aria-pressed="false" aria-label="고대비 보기">대비</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-        <!-- 본문 글/아카이브 카드 섹션 -->
-        <main class="posts">
-            
-            <!-- About Me -->
-            <article class="post-card">
-                <span class="date">Introduction</span>
-                <h2>About Me</h2>
-                <p>기술 현장을 누벼온 전문 경력을 바탕으로 명상심리학을 통해 삶의 성찰을 더합니다. 배려와 소통을 지향하며, 시니어 세대가 누릴 수 있는 풍요로운 일상의 지평을 탐구합니다.</p>
-            </article>
+<main id="main">
+<div id="top"></div>
 
-            <!-- Book Publication -->
-            <article class="post-card">
-                <span class="date">Publication & Communication</span>
-                <h2>도서 출간 소통 공간</h2>
-                <p>준비 중인 도서에 담긴 생각과 철학을 나누고, 독자 여러분의 깊이 있는 의견과 소통을 기다리는 공간입니다.</p>
-            </article>
-
-            <!-- Global Journey -->
-            <article class="post-card">
-                <span class="date">Global Journey</span>
-                <h2>글로벌 여행 아카이브</h2>
-                <p>북미 횡단, 남미, 터키, 그리고 다가오는 유럽 캠핑카 여정까지. 세계를 누비며 체득한 생생한 경험과 기록들을 담습니다.</p>
-            </article>
-
-            <!-- Life & Tech -->
-            <article class="post-card">
-                <span class="date">Lifestyle & Tech</span>
-                <h2>라이프 & 신기술</h2>
-                <p>어반스케치, 색소폰 연주, 그리고 AI 교육 등 일상의 예술적 즐거움과 새로운 기술의 조화를 실험하고 기록합니다.</p>
-            </article>            <!-- Intellectual Inquiry -->
-            <article class="post-card">
-                <span class="date">Intellectual Inquiry</span>
-                <h2>지적 탐구 플랫폼 v2.0</h2>
-                <p>좋은 질문에서 출발하여 사실과 근거를 살피고, 다양한 관점과 반론을 통해 스스로 생각하는 힘을 기르는 공익형 탐구 공간입니다.</p>
-                <a class="btn" href="./inquiry/">지적 탐구 시작하기</a>
-            </article>
-
-
-
-        </main>
-
-        <footer>
-            &copy; 2026 JULEE. Design adapted from HTML5 UP Massively.
-        </footer>
+  <!-- 1. 무엇을 하는가 -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">액티브 시니어 AI 리터러시 교육</span>
+        <h1>디지털 리터러시를 넘어,<br><span>AI 리터러시</span>로.</h1>
+        <p class="lead">AI를 이해하고, 활용하고, 검증하며, 나를 보호하는 힘. 정보통신 현장 30년의 경험으로, 액티브 시니어가 일상에서 필요한 일을 AI로 직접 해결하도록 돕습니다.</p>
+        <div class="btns">
+          <a class="btn sun" href="#lectures">교육 안내 보기</a>
+          <a class="btn white" href="#contact">교육 문의하기</a>
+        </div>
+        <div class="ask-demo" aria-label="AI에게 묻는 장면 예시">
+          <small>이런 질문을 AI에게 합니다 (예시 장면이며 실제 AI 답변이 아닙니다)</small>
+          <div class="q" id="typed">다음 달 2박 3일 여행 계획을 짜 줘</div>
+        </div>
+      </div>
+      <div>
+        <div class="stage" id="stage">
+          <canvas id="heroCanvas" aria-hidden="true"></canvas>
+          <div class="core" aria-hidden="true">AI</div>
+          <button class="lit" type="button" data-k="know" aria-pressed="false">이해</button>
+          <button class="lit" type="button" data-k="use" aria-pressed="false">활용</button>
+          <button class="lit" type="button" data-k="check" aria-pressed="false">검증</button>
+          <button class="lit" type="button" data-k="guard" aria-pressed="false">보호</button>
+        </div>
+        <div class="linfo" id="linfo" aria-live="polite"></div>
+      </div>
     </div>
+  </section>
 
+  <!-- 2. 누구를 위한가 -->
+  <section class="block" id="whom">
+    <div class="wrap">
+      <div class="head"><h2>이런 분을 위한 교육입니다</h2><p>어떤 분께 맞는 교육인지 확인해 보세요.</p></div>
+      <div class="whom">
+        <div class="wcard"><span class="tag"><b>AI 리터러시</b><i>기관</i></span><h3>센터·복지관에서 AI를 배우고 싶은 시니어</h3><p>50플러스센터, 문화센터, 주민센터, 복지관에서 열리는 강의로 AI를 쉽게 접하고, 내 생활에 쓰는 방법을 배웁니다.</p></div>
+        <div class="wcard"><span class="tag"><b>AI 리터러시</b><i>커뮤니티</i></span><h3>함께 배우고 싶은 모임의 시니어</h3><p>동호회, 마을 모임 등 모임에서 직접 요청하시면, 모임에 맞춰 회차와 내용을 구성해 AI를 함께 배웁니다.</p></div>
+        <div class="wcard"><span class="tag dig"><b>디지털 리터러시</b></span><h3>디지털 활용이 낯선 어르신</h3><p>카카오톡, 사진, 길찾기, 키오스크, 안전한 결제 같은 스마트폰 기초부터 차근차근 안내합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 왜 지금 AI -->
+  <section class="block tint" id="why">
+    <div class="wrap">
+      <div class="head"><h2>왜 지금, 액티브 시니어에게 AI인가</h2><p>AI 없이도 살 수는 있습니다. 다만 AI가 거들어 주면 노년의 일상은 훨씬 수월해집니다.</p></div>
+      <div class="why" id="whyBox">
+        <div class="line"><i></i></div>
+        <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#0d1f33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="22" height="24" rx="3"/><path d="M11 12h12M11 17h12M11 22h7"/></svg></div><div><h3>기억합니다</h3><p>흩어진 사진, 문서, 메모를 AI가 정리해 필요할 때 바로 찾게 합니다.</p></div></div>
+        <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#0d1f33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="8"/><path d="M21 21l8 8"/></svg></div><div><h3>찾습니다</h3><p>궁금한 것을 말하듯 물으면 AI가 정보를 찾아 요약해 줍니다.</p></div></div>
+        <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#0d1f33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="24" height="22" rx="3"/><path d="M5 14h24M11 4v6M23 4v6"/></svg></div><div><h3>계획합니다</h3><p>여행, 일정, 모임 준비를 AI와 함께 단계적으로 세웁니다.</p></div></div>
+        <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#0d1f33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 4l3.6 8.4L29 13.6l-6.5 5.6 2 8.8L17 23.2 9.5 28l2-8.8L5 13.6l8.4-1.2z"/></svg></div><div><h3>새롭게 경험합니다</h3><p>AI로 배우고 직접 만들어 보는 일 자체가 새로운 즐거움이 됩니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 무엇을 배우는가: AI 활용 사례 -->
+  <section class="block" id="cases">
+    <div class="wrap">
+      <div class="head"><h2>AI로 이런 일을 해 봅니다</h2><p>이론이 아니라, 내 생활에 필요한 일을 AI와 함께 직접 해결하는 실습 중심입니다.</p></div>
+      <div class="cases">
+        <article class="case feature" id="travelCase">
+          <span class="lt">체험 · AI로 여행 계획 세우기</span>
+          <h3>가고 싶은 곳을 고르면, 질문하는 법부터 알려 드립니다</h3>
+          <p>지구본을 돌리거나 지역을 눌러 보세요. AI에게 어떻게 묻고, 받은 답을 어떻게 확인하는지 4단계로 보여 드립니다.</p>
+          <div class="tool">
+            <div class="globe" id="globeBox"><canvas id="globeCanvas" aria-label="지역을 고르는 3D 지구본" role="img"></canvas><span class="cap">드래그해서 돌리기 · 위치는 개략 표시</span></div>
+            <div>
+              <div class="places" id="places" role="group" aria-label="여행 지역 선택"></div>
+              <div class="prompt" id="prompt" aria-live="polite"></div>
+              <ol class="tsteps">
+                <li><span><b>목적과 조건을 말합니다.</b> 기간, 예산, 걷는 정도, 함께 가는 사람.</span></li>
+                <li><span><b>후보 일정을 받습니다.</b> 하루 단위로 나눠 달라고 요청합니다.</span></li>
+                <li><span><b>검증합니다.</b> 운영 시간, 요금, 규정은 공식 사이트에서 다시 확인합니다.</span></li>
+                <li><span><b>저장하고 활용합니다.</b> 일정표 정리, 번역, 현지 안내 문구 만들기.</span></li>
+              </ol>
+              <p class="proof">어느 나라를 가든 같은 방법으로 쓸 수 있도록, 여행 전 계획부터 현지 활용까지 AI와 함께 익힙니다.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AI 리터러시, 이렇게 배웁니다 -->
+  <section class="message">
+    <div class="wrap">
+      <h2>AI 리터러시, 이렇게 배웁니다</h2>
+      <p>먼저 AI 입문에서 AI가 무엇이고 어떻게 답하는지 알아야, 잘 활용하고 믿을 수 있는 답인지 가려낼 수 있습니다. 그다음 AI 활용에서 내게 필요한 일을 직접 해 봅니다.</p>
+      <div class="agroups">
+        <div class="agrp intro">
+          <div class="agrp-h"><b>AI 입문</b><span>모든 분야의 첫 과정</span></div>
+          <div class="agrp-cards">
+            <div class="acard multi"><div class="cols3">
+              <div class="sec"><h3>이해</h3><p class="sub">AI의 기초를 알아봅니다</p><ul><li>AI란 무엇인가, 우리 주변의 AI</li><li>AI가 배우고 답하는 원리, 발전 과정</li><li>AI 서비스 고르고 시작하기(가입·앱 설치)</li></ul></div>
+              <div class="sec"><h3>검증</h3><p class="sub">AI의 답을 확인합니다</p><ul><li>AI가 틀릴 수 있는 이유</li><li>근거와 출처 확인</li><li>공식 정보와 대조하는 습관</li></ul></div>
+              <div class="sec"><h3>보호</h3><p class="sub">나를 지키는 법을 배웁니다</p><ul><li>개인정보 지키기, 기록 저장 설정</li><li>AI 개인화 설정(개인정보는 넣지 않기)</li><li>윤리와 책임 있는 사용</li></ul></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="agrp use">
+          <div class="agrp-h"><b>AI 활용</b><span>5개 분야</span></div>
+          <div class="agrp-cards">
+            <div class="acard"><h3>활용</h3><p class="sub">내 일에 직접 써 봅니다</p><ul>
+              <li class="fld" style="--c:#5fd0d9"><b>여행</b><span>2개 과정</span></li>
+              <li class="fld" style="--c:#7fb2e5"><b>내 자료 정리</b><span>3개 과정</span></li>
+              <li class="fld" style="--c:#7fcf9d"><b>자료 DB 구축</b><span>1개 과정</span></li>
+              <li class="fld" style="--c:#e0b060"><b>나를 알리고 남기기</b><span>2개 과정</span></li>
+              <li class="fld" style="--c:#b3a6f0"><b>책 출간</b><span>1개 과정</span></li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 교육 안내 -->
+  <section class="block tint" id="lectures">
+    <div class="wrap">
+      <div class="head"><h2>교육 안내</h2><p>대상·회차·시간은 기관과 수강생의 수준에 맞춰 조정합니다.</p></div>
+      <div class="courses">
+        <article class="course">
+          <span class="chip"><b>AI 리터러시</b><i>핵심 과정</i></span>
+          <h3>일상에서 쓰는 AI 활용</h3>
+          <p>여행, 자료 정리, 책 출간까지 생활에서 필요한 일을 AI와 함께 직접 해 봅니다.</p>
+        </article>
+        <article class="course alt">
+          <span class="chip"><b>디지털 리터러시</b><i>기초 과정</i></span>
+          <h3>스마트폰 기초 활용</h3>
+          <p>디지털 활용이 낯선 어르신을 위한 과정입니다. 카카오톡, 사진, 길찾기, 키오스크, 안전한 결제(금융 사기 예방 포함)를 다룹니다.</p>
+        </article>
+      </div>
+
+      <div class="forms">
+        <h3>교육 형태</h3>
+        <p>원하시는 형태를 눌러 선택하세요. 선택한 형태는 문의 양식의 「희망 교육 형태」에 자동으로 들어갑니다. 시간과 회차는 문의 내용에 적어 주시면 맞춰 상의합니다.</p>
+        <div class="fchips" role="group" aria-label="교육 형태 선택">
+          <button type="button" data-h="특강형" aria-pressed="false"><b>특강형</b><span>한 번 모여 체험합니다.</span></button>
+          <button type="button" data-h="단기 과정형" aria-pressed="false"><b>단기 과정형</b><span>여러 회차에 걸쳐 직접 해 봅니다.</span></button>
+          <button type="button" data-h="맞춤 구성형" aria-pressed="false"><b>맞춤 구성형</b><span>대상과 목적에 맞춰 새로 구성합니다.</span></button>
+        </div>
+        <p class="fsel" id="fsel" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="soon">
+        <h3>일상에서 쓰는 AI 활용 · 교육 과정</h3>
+        <p>AI 리터러시 핵심 과정은 공통 첫 과정인 AI 입문에서 시작해 AI 활용의 5개 분야로 이어집니다. 수강 기관과 수강생의 수준에 맞춰 내용과 회차를 정합니다. 분야를 눌러 과정 내용을 확인하세요.</p>
+        <div class="intro-common">
+          <span class="ic-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/></svg></span>
+          <div class="ic-body"><h4>AI 입문 <span class="lv">기본</span> <span class="ic-tag">모든 분야의 첫 과정</span></h4>
+          <p>AI가 어떻게 답하는지 이해하고, 질문하는 법을 익힙니다. 답을 근거와 출처로 확인하는 습관과, 개인정보·민감한 자료를 지키는 AI 안전 수칙(읽기만 허용, 승인 후 이동, 민감 자료 숨기기)을 먼저 배웁니다.</p></div>
+        </div>
+        <h4 class="grp-label">AI 활용 <span>5개 분야</span></h4>
+        <div class="cat-tabs" role="tablist" aria-label="교육 분류">
+        <button type="button" role="tab" class="cat-tab c1" id="ct1" aria-selected="true" aria-controls="cp1" tabindex="0"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><b>여행</b><em>2개 과정</em><span class="cd">여행 계획부터 다녀온 뒤의 영상 기록까지 AI와 함께합니다.</span><span class="cns"><span class="cn">여행 계획</span><span class="cn">여행 영상 만들기</span></span></button>
+        <button type="button" role="tab" class="cat-tab c2" id="ct2" aria-selected="false" aria-controls="cp2" tabindex="-1"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>내 자료 정리</b><em>3개 과정</em><span class="cd">흩어진 자료를 찾기 쉽게 정리하고 남깁니다.</span><span class="cns"><span class="cn">자료 정리와 중복 정리</span><span class="cn">사진·영상 정리</span><span class="cn">종이 문서를 글자로</span></span></button>
+        <button type="button" role="tab" class="cat-tab c5" id="ct3" aria-selected="false" aria-controls="cp3" tabindex="-1"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><b>자료 DB 구축</b><em>1개 과정</em><span class="cd">내 자료를 한곳에서 찾고 이어 보는 나만의 자료 창고를 만듭니다.</span><span class="cns"><span class="cn">나의 자료 DB 만들기</span></span></button>
+        <button type="button" role="tab" class="cat-tab c3" id="ct4" aria-selected="false" aria-controls="cp4" tabindex="-1"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><b>나를 알리고 남기기</b><em>2개 과정</em><span class="cd">내 이야기를 정리해 세상과 나눕니다.</span><span class="cns"><span class="cn">이력과 기록 정리</span><span class="cn">나의 홈페이지</span></span></button>
+        <button type="button" role="tab" class="cat-tab c4" id="ct5" aria-selected="false" aria-controls="cp5" tabindex="-1"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><b>책 출간</b><em>1개 과정</em><span class="cd">써 둔 글을 AI와 함께 책으로 펴냅니다.</span><span class="cns"><span class="cn">책 출간 (종이책·전자책)</span></span></button>
+        </div>
+      <div class="cat-panel c1" role="tabpanel" id="cp1" aria-labelledby="ct1">
+        <div class="cgrid">
+          <article class="ccard"><h5>AI와 함께 세우는 여행 계획</h5><div class="lvs"><span class="lv">기본~중급</span></div><p><b>배우는 내용</b>꿈 목록과 장기 로드맵을 세우고, 연도별 큰 일정에서 상세 일정·예약까지 AI와 단계적으로 설계합니다. 조건을 말하는 법, 일정표·예산 만들기, 운영 시간·요금을 공식 사이트에서 확인하는 습관, 문서마다 다른 수치를 '미결정'으로 정리하는 법을 익힙니다. 예약번호·여권 같은 민감한 정보는 기록하지 않는 원칙도 다룹니다.</p><p><b>진행</b>특강 또는 단기 과정 · 기본~중급 · 실습 중심</p><a class="rel" href="#travelCase">여행 계획 체험해 보기</a></article>
+          <article class="ccard"><h5>AI로 여행 영상 만들기</h5><div class="lvs"><span class="lv o">PC</span></div><p><b>배우는 내용</b>여행 사진·영상을 AI가 시간·장소 순서로 영상 초안으로 만들면, 편집 앱(CapCut 등)에서 보면서 지우고 자르기만 합니다. 고친 내용은 AI에게 '지운 것을 빼고 다시 만들어 줘'라고 반영시키고, 소리 크기와 음악·자막은 마지막에 손질해 최종 영상으로 저장합니다. 저작권·초상권 주의점과 보관·공유 방법도 익힙니다.</p><p><b>진행</b>단기 과정 · PC 실습 중심</p></article>
+        </div>
+      </div>
+      <div class="cat-panel c2" role="tabpanel" id="cp2" aria-labelledby="ct2" hidden>
+        <div class="cgrid">
+          <article class="ccard"><h5>흩어진 자료 정리와 중복 정리</h5><div class="lvs"><span class="lv">기본</span></div><p><b>배우는 내용</b>내 컴퓨터·외장하드·클라우드에 어떤 자료가 어디 있는지 지도로 그리고, 현재본·보관·민감 기준으로 분류합니다. 이름·날짜·크기로 중복을 찾고, 복사 → 확인 → 삭제 순서로 안전하게 지운 뒤, 백업과 나만의 정리 규칙 한 장으로 마무리합니다.</p><p><b>진행</b>단기 과정 · 기본 · 실습 중심</p></article>
+          <article class="ccard"><h5>사진과 영상 정리</h5><div class="lvs"><span class="lv">기본</span><span class="lv o">스마트폰 가능</span></div><p><b>배우는 내용</b>사진·영상이 폰·PC·클라우드 어디에 있는지 확인하고, 폴더 이름과 날짜 기준으로 정리합니다. 촬영 시간·위치 정보를 활용하고 중복 사진을 안전하게 지웁니다.</p><p><b>진행</b>특강 또는 단기 과정 · 기본 · 스마트폰 가능</p></article>
+          <article class="ccard"><h5>내 메모와 종이 문서를 글자로 바꾸기</h5><div class="lvs"><span class="lv">기본</span><span class="lv o">스마트폰</span></div><p><b>배우는 내용</b>내 메모가 삼성노트·종이·사진 어디에 있는지 확인하고, 글자로 된 문서와 그림으로 된 문서를 구분합니다. 검색 가능한 글로 바꾸는 방법과 글자 인식(OCR)의 한계, 오타 확인을 배우고, 중요한 것만 골라 바꾸며 비밀번호·민감 메모는 변환하지 않는 원칙을 익힙니다.</p><p><b>진행</b>특강 또는 단기 과정 · 기본 · 스마트폰 실습</p></article>
+        </div>
+      </div>
+      <div class="cat-panel c5" role="tabpanel" id="cp3" aria-labelledby="ct3" hidden>
+        <div class="cgrid n1">
+          <article class="ccard"><h5>옵시디언으로 만드는 나의 자료 DB</h5><div class="lvs"><span class="lv">심화</span><span class="lv o">PC</span></div><p><b>배우는 내용</b>옵시디언(자료를 모아 두는 노트 프로그램)을 설치해 첫 보관함을 만들고, 내 자료가 어디에 얼마나 있는지 조사합니다. 역할별 폴더와 주제별 모음 틀을 만들고, 원본은 밖에 두고 색인만 안에 만드는 방법으로 한 영역을 끝까지 채웁니다. 눌러서 열리는 색인을 만들고, AI 대화와 다른 서비스의 자료를 모으며, 매일·매주 운영과 원본 폴더 재정리·점검까지 8단계로 익힙니다. 읽기만 허용하고 승인 후 이동하며 민감 자료는 숨기는 AI 안전 수칙을 함께 배웁니다.</p><p><b>진행</b>단기 과정 · 심화 · PC 실습 중심</p></article>
+        </div>
+      </div>
+      <div class="cat-panel c3" role="tabpanel" id="cp4" aria-labelledby="ct4" hidden>
+        <div class="cgrid">
+          <article class="ccard"><h5>내 이력과 기록 정리하기</h5><div class="lvs"><span class="lv">기본</span></div><p><b>배우는 내용</b>증명서·위촉장·수료증을 모아 증빙 순서(발급기관 증명서 → 제출 서류 → 이력서)를 정하고, 최근순 연표를 만듭니다. 서류끼리 다른 점은 표로 정리하고 확실하지 않은 것은 '불확실'로 표시한 뒤, 이력서·프로필 문장으로 바꾸고 넣을 것과 뺄 것을 정합니다.</p><p><b>진행</b>단기 과정 · 기본 · 실습 중심</p></article>
+          <article class="ccard"><h5>AI로 만드는 나의 홈페이지</h5><p><b>배우는 내용</b>나를 소개하는 홈페이지를 AI와 함께 기획하고 만들어 공개하는 과정을 배웁니다.</p><p><b>진행</b>단기 과정 · 기획부터 공개까지 실습 중심</p></article>
+        </div>
+      </div>
+      <div class="cat-panel c4" role="tabpanel" id="cp5" aria-labelledby="ct5" hidden>
+        <div class="cgrid n1">
+          <article class="ccard"><h5>AI와 함께 내 책 출간하기</h5><div class="lvs"><span class="lv">중급</span><span class="lv o">PC</span></div><p><b>배우는 내용</b>써 둔 글(자서전·에세이·여행기 등)을 AI와 함께 책 모양으로 만들어 교보문고 POD 종이책과 유페이퍼 전자책으로 직접 출간하는 과정입니다. 출판 방식과 비용 개요, 판형·가격 정하기, 내지 조판, 표지, 서지정보(책 소개·작가정보·목차) 쓰기, 등록과 등록 뒤 관리, 같은 원고로 전자책 내기를 익힙니다. AI가 원고를 대신 쓰는 과정이 아니며, 판매처의 규정과 숫자는 화면에서 직접 확인하는 방법도 배웁니다.</p><p><b>진행</b>단기 과정 · 중급 · PC 실습 중심</p></article>
+        </div>
+      </div>
+      <p class="soon-note">스마트폰 기초 활용(디지털 리터러시 기초 과정)은 위 분야와 별개로, 수강하시는 분의 요청에 맞춰 구성합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 진행 방식 -->
+  <section class="block" id="process">
+    <div class="wrap">
+      <div class="head"><h2>교육은 이렇게 진행됩니다</h2><p>기관과 모임의 사정을 먼저 듣고 맞춰 구성합니다.</p></div>
+      <ol class="steps">
+        <li><h3>문의</h3><p>대상, 인원, 희망 주제와 일정을 알려 주세요.</p></li>
+        <li><h3>상담</h3><p>수강생의 수준과 상황을 듣고 방향을 정합니다.</p></li>
+        <li><h3>맞춤 구성</h3><p>내용, 회차, 시간을 기관 사정에 맞춰 조정합니다.</p></li>
+        <li><h3>교육과 안내</h3><p>실습 중심으로 진행하고, 교육 후 자료를 안내합니다.</p></li>
+      </ol>
+      <!-- 교육 현장 사진: 사진이 준비되면 아래 div 의 hidden 을 지워 주세요. -->
+      <div hidden style="margin-top:64px">
+        <div class="head" style="margin-bottom:24px"><h2 style="font-size:1.6rem">교육 현장</h2></div>
+        <!-- 사진을 넣을 때: 각 .slide 안 내용을 <img src="images/class1.jpg" alt="설명"> 로 바꿉니다. -->
+        <div class="gallery" id="gallery" tabindex="0" aria-label="교육 현장 사진 목록">
+          <div class="slide"><div><svg viewBox="0 0 56 56" fill="none" stroke="#9fb6c8" stroke-width="2.5" aria-hidden="true"><rect x="6" y="14" width="44" height="30" rx="4"/><circle cx="28" cy="29" r="8"/><path d="M20 14l3-5h10l3 5"/></svg>교육 현장 사진<br>준비 중</div></div>
+          <div class="slide"><div><svg viewBox="0 0 56 56" fill="none" stroke="#9fb6c8" stroke-width="2.5" aria-hidden="true"><rect x="6" y="14" width="44" height="30" rx="4"/><circle cx="28" cy="29" r="8"/><path d="M20 14l3-5h10l3 5"/></svg>교육 현장 사진<br>준비 중</div></div>
+          <div class="slide"><div><svg viewBox="0 0 56 56" fill="none" stroke="#9fb6c8" stroke-width="2.5" aria-hidden="true"><rect x="6" y="14" width="44" height="30" rx="4"/><circle cx="28" cy="29" r="8"/><path d="M20 14l3-5h10l3 5"/></svg>교육 현장 사진<br>준비 중</div></div>
+          <div class="slide"><div><svg viewBox="0 0 56 56" fill="none" stroke="#9fb6c8" stroke-width="2.5" aria-hidden="true"><rect x="6" y="14" width="44" height="30" rx="4"/><circle cx="28" cy="29" r="8"/><path d="M20 14l3-5h10l3 5"/></svg>교육 현장 사진<br>준비 중</div></div>
+        </div>
+        <div class="gbtn"><button type="button" id="gPrev" aria-label="이전 사진">이전</button><button type="button" id="gNext" aria-label="다음 사진">다음</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="about">
+        <div class="photo has-img"><img src="images/profile.jpg" width="640" height="800" alt="이종언 프로필 (수채화 초상)" loading="lazy"></div>
+        <div>
+          <h2>이종언</h2>
+          <p>정보통신 분야에서 30년 이상 일해 온 시니어 교육 강사이자 작가입니다.<br>LG전자 계열의 이동통신망 구축을 시작으로 ㈜지엔텔 상무, ㈜엠스텍·㈜화인폰 대표를 역임했으며, 정보통신 산업현장교수로도 위촉되었습니다. 서울 소재 동 주민자치회 위원으로 시니어 대상 교육을 기획·운영했고, 서울특별시 시민참여예산위원회 위원으로도 봉사했습니다.</p>
+          <p>서울시민대학에서 시민석사 학위를 받았고, 2026년 11월 첫 에세이 『다시 묻는 자리』를 출간했습니다. 일상 사례와 실습 중심의 교육으로 액티브 시니어의 AI 활용 역량을 높이는 데 힘쓰고 있습니다.</p>
+        </div>
+      </div>
+      <div class="stats" aria-label="핵심 수치">
+        <div class="stat"><b><span class="cnt" data-to="30">30</span><i>+</i></b><span>년, 정보통신 현장과 기업 경영 경험</span></div>
+        <div class="stat"><b><span class="cnt" data-to="5">5</span><i>건</i></b><span>시니어·창업 교육 강의 이력</span></div>
+        <div class="stat"><b><span class="cnt" data-to="25">25</span><i>편</i></b><span>『다시 묻는 자리』에 담은 물음</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" id="career">
+    <div class="wrap">
+      <div class="head"><h2>주요 경력</h2></div>
+      <ol class="career" id="career" aria-label="주요 경력, 최근순">
+          <li><time>2026</time><div><p class="g"><b>서울시민대학 시민석사 · 에세이 『다시 묻는 자리』 출간</b></p></div></li>
+          <li><time>2022 – 2026</time><div><p class="g"><b>㈜아가세 이사</b><span>경영지원</span></p><p class="g"><b>시니어 대상 스마트폰·디지털 리터러시 강의 (2023)</b><span>진접행복주택, 별가람시니어마을공동체</span></p></div></li>
+          <li><time>2018 – 2024</time><div><p class="g"><b>고용노동부 산업현장교수</b><span>정보통신</span></p><p class="g"><b>사회적기업가 육성 교육 강의 (광명시, 2019)</b><span>사업계획</span></p><p class="g"><b>서울시50플러스 중부캠퍼스 사회적기업 전문인력과정 강의 (2019)</b></p></div></li>
+          <li><time>2012 – 2016</time><div><p class="g"><b>㈜화인폰 대표 (2016)</b><span>휴대폰 소프트웨어 개발·검증</span></p><p class="g"><b>㈜엠스텍 대표 (2012 – 2016)</b><span>이동통신 단말기 소프트웨어 검증</span></p></div></li>
+          <li><time>2004 – 2011</time><div><p class="g"><b>㈜지엔텔 상무</b><span>CN사업부문장 · 경영지원부문장 · MS사업부문장 · BD사업부문장</span></p><p class="g"><b>대학 창업동아리 특강 (2014)</b><span>창의적 사고, 비전 및 미션</span></p></div></li>
+          <li><time>1986 – 2004</time><div><p class="g"><b>LG전자 계열</b><span>금성반도체 → LG정보통신 → LG전자 · 통신운영사업부 유무선 통신장비 구축 그룹장</span></p></div></li>
+        </ol>
+      </div>
+      <details class="more">
+        <summary>활동 · 자격 · 학력 · 수상 · 강의 경력 자세히 보기</summary>
+        <div class="cols">
+          <div>
+            <h4>공공·사회 활동</h4>
+            <ul>
+              <li><b>2021 ~ 2024</b> 서울 소재 동 주민자치회 위원 — 시니어 대상 스마트폰·키오스크 교육, 심폐소생술 교육, 생활 안전 교육 기획·운영, 활동 기록 책자 편집장</li>
+              <li><b>2021, 2022 ~ 2023</b> 서울특별시 시민참여예산위원회 위원 (2회 위촉)</li>
+              <li><b>2021 ~</b> 전화상담 자원봉사</li>
+              <li><b>2019부터 4년간</b> 공동주택 입주자대표회의 회장</li>
+              <li><b>2018 ~ 2024</b> 고용노동부 산업현장교수 (정보통신)</li>
+            </ul>
+            <h4>강의 경력</h4>
+            <ul>
+              <li><b>2023</b> 시니어 스마트폰 교실 (진접행복주택)</li>
+              <li><b>2023</b> 디지털 리터러시 — 스마트폰 (별가람시니어마을공동체)</li>
+              <li><b>2019</b> 사회적기업가 육성 — 사업계획 (광명시)</li>
+              <li><b>2019</b> 사회적기업 전문인력과정 (서울시50플러스 중부캠퍼스)</li>
+              <li><b>2014</b> 대학 창업동아리 특강 — 창의적 사고, 비전 및 미션</li>
+            </ul>
+          </div>
+          <div>
+            <h4>자격</h4>
+            <ul><li>정보통신기술자 특급, 정보통신 감리원 특급 (감리원 2025 등록)</li><li>손해평가사 (2021)</li><li>명상심리상담사 3급 (2018)</li><li>정통침뜸 정회원 (2013)</li></ul>
+            <h4>학력</h4>
+            <ul><li><b>2026</b> 서울시민대학 시민석사 학위 취득 (우수상)</li><li>건국대학교 전자공학과 졸업</li></ul>
+            <h4>수상</h4>
+            <ul><li><b>2025</b> 구청장 표창 (주민자치 활동)</li><li>대표이사 재임 중 고용노동부장관 표창 2회 (2015, 2016)</li></ul>
+            <h4>관심사</h4>
+            <ul><li>해외여행, 침뜸 봉사, 도자기·캘리그라피, 색소폰</li></ul>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="book">
+    <div class="wrap">
+      <div class="book">
+                <div class="cover has-img" id="cover"><img src="images/cover.jpg" width="720" height="1022" alt="『다시 묻는 자리』 표지: 베이지와 남색 바탕에 빈 의자 그림" loading="lazy"></div>
+        <div>
+          <h2>『다시 묻는 자리』</h2>
+          <p class="sub">정답이 아니라 적답을 찾는 스물다섯 편의 물음</p>
+          <p>글은 대신 써 줄 수 있어도, 어떤 물음을 품고 살아갈지는 누구도 대신 써 줄 수 없습니다.</p>
+          <p>'다시 묻는 자리'는 기업에서 30년 넘게 일하고 사회적경제 현장을 도우며, 이웃과 지역의 일을 맡아 온 저자가 스물다섯 개의 물음을 엮은 인문 에세이입니다. 이 책에는 모두에게 맞는 정답이 없습니다. 저자는 상황과 사람과 때에 따라 알맞은 답을 '적답'이라 부르며, 겪은 장면과 함께 내려놓고 독자에게 되묻습니다.</p>
+          <ul class="parts" aria-label="다섯 개의 부"><li title="사람을 마주하는 자리">1부 사람</li><li title="판단이 갈리는 자리">2부 판단</li><li title="시대가 지나가는 자리">3부 시대</li><li title="삶이 깊어지는 자리">4부 삶</li><li title="인공지능을 마주하는 자리">5부 인공지능</li></ul>
+          <p class="info">저자 이종언 · 2026년 11월 19일 발행 · ISBN 9788924277951 · 207쪽, 148×210&nbsp;mm · 주문 후 제작되는 POD(주문형 출판) 도서입니다. 가격과 배송은 판매 페이지에서 확인해 주세요.</p>
+          <div class="btns">
+            <a class="btn dark" href="https://product.kyobobook.co.kr/detail/S000221944017" target="_blank" rel="noopener">교보문고에서 보기</a>
+            <a class="btn line" href="https://juleetee.upaper.kr/content/1229861" target="_blank" rel="noopener">유페이퍼에서 전자책 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" id="faq">
+    <div class="wrap">
+      <div class="head"><h2>자주 묻는 질문</h2></div>
+      <div class="soon-grid">
+        <div>
+          <details class="q"><summary>AI를 처음 접하는데 들을 수 있나요?</summary><div class="ans">네. AI 입문부터 시작해 수강하시는 분의 수준에 맞춰 내용과 회차를 구성합니다. 내게 필요한 일을 직접 해 보는 실습 중심입니다.</div></details>
+          <details class="q"><summary>어떤 교육을 들을 수 있나요?</summary><div class="ans">AI 활용 교육이 중심이며, 디지털 활용이 낯선 어르신을 위한 스마트폰 기초 과정도 진행합니다. 그 밖의 과정은 준비 중이며, 교육 안내에서 보실 수 있습니다.</div></details>
+          <details class="q"><summary>기관이나 모임으로 교육을 의뢰할 수 있나요?</summary><div class="ans">네. 50플러스센터, 문화센터, 주민센터, 복지관, 동호회 등 기관·모임 사정에 맞춰 상의합니다. 문의에 대상과 인원, 희망 일정을 적어 보내 주세요.</div></details>
+        </div>
+        <div>
+          <details class="q"><summary>인원, 시간, 회차는 어떻게 정하나요?</summary><div class="ans">기관과 수강생의 수준에 맞춰 조정합니다. 정해진 틀보다 현장 상황을 먼저 듣고 정하는 방식입니다.</div></details>
+          <details class="q"><summary>장소, 준비물, 비용은 어떻게 정하나요?</summary><div class="ans">기관·모임의 사정에 맞춰 상의합니다. 문의하실 때 대상과 인원, 희망 장소, 수강생이 쓰시는 기기(스마트폰, 노트북 등)를 알려 주세요.</div></details>
+          <details class="q"><summary>책은 어디서 볼 수 있나요?</summary><div class="ans">『다시 묻는 자리』는 교보문고와 유페이퍼(전자책)에서 보실 수 있습니다. 위의 저서 소개에 링크가 있습니다.</div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <div class="head"><h2>문의하기</h2><p>교육, 강연, 집필 문의는 아래 방법 중 편한 곳으로 보내 주세요. 확인 후 회신드리겠습니다.</p></div>
+      <div class="chn" id="chn"></div>
+      <div class="ask">
+        <div>
+          <h3>문의하실 때 알려 주세요</h3>
+          <ul>
+            <li>기관(또는 모임) 이름과 문의 종류</li>
+            <li>대상과 인원 (예: 시니어 15명)</li>
+            <li>희망 주제 (교육 안내에서 고르셔도 됩니다)</li>
+            <li>희망 일정과 시간대, 장소</li>
+            <li>수강생이 쓰시는 기기 (스마트폰, 노트북 등)</li>
+          </ul>
+        </div>
+        <form class="cf" id="cf" novalidate>
+          <div class="two">
+            <div class="fld"><label for="f_name">이름(또는 기관·모임명)</label><input type="text" id="f_name" name="name" autocomplete="name" required></div>
+            <div class="fld"><label for="f_contact">연락처(이메일 또는 전화)</label><input type="text" id="f_contact" name="contact" autocomplete="email" required></div>
+          </div>
+          <div class="two">
+            <div class="fld"><label for="f_type">문의 종류</label><select id="f_type" name="type"><option>교육 의뢰</option><option>강연 의뢰</option><option>집필·기고</option><option>그 밖의 문의</option></select></div>
+            <div class="fld"><label for="f_hours">희망 교육 형태</label><select id="f_hours" name="hours"><option value="">미정</option><option>특강형</option><option>단기 과정형</option><option>맞춤 구성형</option></select></div>
+          </div>
+          <div class="fld"><label for="f_msg">문의 내용</label><textarea id="f_msg" name="message" required placeholder="대상, 인원, 희망 주제와 일정, 시간과 회차를 적어 주세요."></textarea></div>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="agree"><input type="checkbox" id="f_agree" required><span>문의 응대를 위한 개인정보(이름, 연락처, 문의 내용) 수집·이용에 동의합니다. <button type="button" id="openPriv">처리방침 보기</button></span></label>
+          <button class="btn sun" type="submit">문의 보내기</button>
+          <p class="msg" id="fmsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 이종언 · JULEE'S SPACE</span>
+    <span class="flinks"><a href="https://julee4u.github.io/card/" target="_blank" rel="noopener">디지털 명함</a><button type="button" id="openPriv2">개인정보 처리방침</button></span>
+  </div>
+</footer>
+
+<dialog id="priv">
+  <h3>개인정보 처리방침 (초안)</h3>
+  <ul>
+    <li><b>수집 항목</b>: 이름(또는 기관·모임명), 연락처, 문의 내용</li>
+    <li><b>이용 목적</b>: 문의 확인과 회신</li>
+    <li><b>보유 기간</b>: 문의 처리 후 지체 없이 파기합니다.</li>
+    <li><b>제3자 제공</b>: 하지 않습니다. 단, 문의 전송에 사용하는 외부 서비스(양식 처리 업체)를 거칠 수 있습니다.</li>
+    <li><b>동의 거부</b>: 동의하지 않으실 수 있으며, 이 경우 양식 대신 연락 방법을 이용해 주세요.</li>
+  </ul>
+  <p><button class="btn dark sm" type="button" id="closePriv">닫기</button></p>
+</dialog>
+
+<script>
+  // ============ 여기에 주소를 넣으면 해당 버튼이 켜집니다 (비어 있으면 '준비 중') ============
+  var CONFIG = {
+    FORM_ENDPOINT: "",   // 문의 양식 수신 주소. 예: "https://formspree.io/f/xxxxxxx"
+    EMAIL: "cogro@naver.com", // 공개용 이메일
+    GOOGLE_FORM_URL: "", // 구글 폼 주소(선택)
+    ANALYTICS_SRC: "",   // 방문 통계 스크립트 주소(선택)
+    ANALYTICS_ATTR: ""   // 통계 서비스가 요구하는 data 속성 값(선택)
+  };
+  // 첫 화면 '이해·검증·보호·활용' 설명 (문구는 여기서 고칩니다)
+  var LIT = {
+    know:  ["이해", "AI가 무엇이고, 무엇을 잘하고 무엇을 틀리기 쉬운지 이해합니다."],
+    use:   ["활용", "내게 필요한 일을 AI에게 정확히 물어 직접 해결합니다."],
+    check: ["검증", "AI의 답이 맞는지 근거와 출처를 확인하고 스스로 판단합니다."],
+    guard: ["보호", "개인정보 같은 위험으로부터 나를 지키고, 책임 있게 사용합니다."]
+  };
+  var QS = ["다음 달 2박 3일 여행 계획을 짜 줘", "흩어진 사진을 날짜별로 정리하려면 어떻게 해?", "내 경력을 한 장으로 정리해 줘"];
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script defer>
+window.addEventListener("DOMContentLoaded", function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} }
+
+  /* 접근성 */
+  var fs = parseInt(store("fs") || "0", 10); if (isNaN(fs)) fs = 0;
+  function applyFs() { root.classList.remove("fs1", "fs2"); if (fs > 0) root.classList.add("fs" + fs); }
+  applyFs();
+  $("#fsUp").onclick = function () { fs = Math.min(2, fs + 1); applyFs(); store("fs", fs); };
+  $("#fsDown").onclick = function () { fs = Math.max(0, fs - 1); applyFs(); store("fs", fs); };
+  var hcBtn = $("#hcBtn");
+  function applyHc(on) { root.classList.toggle("hc", on); hcBtn.setAttribute("aria-pressed", on ? "true" : "false"); }
+  applyHc(store("hc") === "1");
+  hcBtn.onclick = function () { var on = !root.classList.contains("hc"); applyHc(on); store("hc", on ? "1" : "0"); };
+
+  /* 스크롤 */
+  var lenis = null, hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+  if (!reduce && typeof Lenis !== "undefined") {
+    lenis = new Lenis({ duration: 1.1 });
+    if (hasGsap) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
+    else { (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0); }
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href"); if (id.length < 2) return;
+      var el = $(id); if (!el) return; e.preventDefault();
+      var off = -($(".nav").offsetHeight + 8);
+      if (lenis) lenis.scrollTo(el, { offset: off }); else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + off, behavior: reduce ? "auto" : "smooth" });
+      history.replaceState(null, "", id);
+    });
+  });
+  if (hasGsap && !reduce) {
+    $$(".cnt").forEach(function (el) {
+      var to = +el.dataset.to, o = { v: 0 }; el.textContent = "0";
+      ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: function () { gsap.to(o, { v: to, duration: 1.6, ease: "power2.out", onUpdate: function () { el.textContent = Math.round(o.v); } }); } });
+    });
+    gsap.utils.toArray(".head, .course, .steps li, .case:not(.feature), .wcard, .agroups .agrp, .why .node").forEach(function (el) {
+      gsap.from(el, { y: 24, opacity: 0, duration: .7, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+    });
+  }
+  var whyBox = $("#whyBox");
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en, ob) { en.forEach(function (e) { if (e.isIntersecting) { whyBox.classList.add("on"); ob.disconnect(); } }); }, { threshold: .4 }).observe(whyBox); else whyBox.classList.add("on");
+
+  /* 첫 화면: 질문 타이핑 예시 */
+  var typed = $("#typed"), qi = 0;
+  if (!reduce) {
+    (function type() {
+      var s = QS[qi % QS.length], i = 0; typed.textContent = "";
+      (function tick() {
+        if (i <= s.length) { typed.textContent = s.slice(0, i++); setTimeout(tick, 60); }
+        else setTimeout(function () { qi++; type(); }, 2200);
+      })();
+    })();
+  }
+
+  /* 첫 화면: 리터러시 4가지 */
+  var linfo = $("#linfo");
+  function showLit(k) {
+    $$(".lit").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
+    linfo.innerHTML = "<b>" + LIT[k][0] + "</b>" + LIT[k][1];
+    window.__lit = k;
+  }
+  $$(".lit").forEach(function (b) { b.onclick = function () { showLit(b.dataset.k); }; });
+  linfo.innerHTML = "<b>AI 리터러시란</b>이해 · 검증 · 보호 · 활용. 단어를 눌러 보세요.";
+
+  /* 책 표지 */
+  var cover = $("#cover");
+  if (cover && !reduce && window.matchMedia("(hover:hover)").matches) {
+    cover.addEventListener("mousemove", function (e) { var r = cover.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; cover.style.transform = "perspective(700px) rotateY(" + (x * 14) + "deg) rotateX(" + (-y * 14) + "deg)"; });
+    cover.addEventListener("mouseleave", function () { cover.style.transform = ""; });
+  }
+  var gal = $("#gallery");
+  $("#gNext").onclick = function () { gal.scrollBy({ left: 340, behavior: "smooth" }); };
+  $("#gPrev").onclick = function () { gal.scrollBy({ left: -340, behavior: "smooth" }); };
+
+  /* 교육 형태 → 문의 양식 */
+  (function () {
+    var tabs = $$(".cat-tab"), panels = $$(".cat-panel");
+    function pick(i, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === i ? "true" : "false"); t.tabIndex = j === i ? 0 : -1; });
+      panels.forEach(function (p, j) { p.hidden = j !== i; });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(i, false); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); pick((i + tabs.length - 1) % tabs.length, true); }
+      });
+    });
+    if (tabs.length) pick(0, false);
+  })();
+  $$(".fchips button").forEach(function (b) {
+    b.onclick = function () {
+      var on = b.getAttribute("aria-pressed") !== "true";
+      $$(".fchips button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      $("#f_hours").value = on ? b.dataset.h : "";
+      showSel(on ? b.dataset.h : "");
+    };
+  });
+  var PH = { "": "대상, 인원, 희망 주제와 일정, 시간과 회차를 적어 주세요.",
+    "특강형": "대상, 인원, 희망 주제와 일정을 적어 주세요.",
+    "단기 과정형": "대상, 인원, 희망 주제, 원하시는 회차와 시간을 적어 주세요.",
+    "맞춤 구성형": "기관·모임의 대상과 목적, 원하시는 내용을 자유롭게 적어 주세요." };
+  function showSel(v) {
+    $("#f_msg").placeholder = PH[v] || PH[""];
+    var el = $("#fsel"); if (!el) return;
+    if (!v) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false; el.textContent = "「" + v + "」을 선택했습니다. 문의 양식의 「희망 교육 형태」에 들어갔습니다.";
+    var a = document.createElement("a"); a.href = "#contact"; a.textContent = "문의하기로 이동"; el.appendChild(a);
+  }
+  $("#f_hours").onchange = function () { var v = this.value; $$(".fchips button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.h === v ? "true" : "false"); }); showSel(v); };
+
+  /* 문의 */
+  var chn = $("#chn");
+  function chBtn(label, url, cls, ext) {
+    var a = document.createElement("a"); a.className = "btn " + cls; a.textContent = label;
+    if (url) { a.href = url; if (ext) { a.target = "_blank"; a.rel = "noopener"; } } else { a.setAttribute("aria-disabled", "true"); a.textContent = label + " (준비 중)"; a.setAttribute("role", "link"); }
+    chn.appendChild(a);
+  }
+  chBtn(CONFIG.EMAIL ? "이메일 " + CONFIG.EMAIL : "이메일", CONFIG.EMAIL ? "mailto:" + CONFIG.EMAIL : "", "white", false);
+  if (CONFIG.GOOGLE_FORM_URL) chBtn("구글 폼으로 문의", CONFIG.GOOGLE_FORM_URL, "white", true);
+  var cf = $("#cf"), fmsg = $("#fmsg");
+  cf.addEventListener("submit", function (e) {
+    e.preventDefault(); fmsg.textContent = "";
+    if (!$("#f_name").value.trim() || !$("#f_contact").value.trim() || !$("#f_msg").value.trim()) { fmsg.textContent = "이름, 연락처, 문의 내용을 모두 적어 주세요."; return; }
+    if (!$("#f_agree").checked) { fmsg.textContent = "개인정보 수집·이용에 동의해 주세요."; return; }
+    if ($("input[name=_gotcha]").value) return;
+    var data = { name: $("#f_name").value, contact: $("#f_contact").value, type: $("#f_type").value, form: $("#f_hours").value, message: $("#f_msg").value };
+    if (CONFIG.FORM_ENDPOINT) {
+      fmsg.textContent = "보내는 중입니다…";
+      fetch(CONFIG.FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { if (r.ok) { fmsg.textContent = "문의가 접수되었습니다. 확인 후 회신드리겠습니다."; cf.reset(); $$(".fchips button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); } else throw new Error(); })
+        .catch(function () { fmsg.textContent = "전송에 실패했습니다. 잠시 후 다시 시도하거나 다른 방법으로 문의해 주세요."; });
+    } else if (CONFIG.EMAIL) {
+      var body = "이름/기관: " + data.name + "\n연락처: " + data.contact + "\n문의 종류: " + data.type + "\n희망 형태: " + (data.form || "미정") + "\n\n" + data.message;
+      location.href = "mailto:" + CONFIG.EMAIL + "?subject=" + encodeURIComponent("[홈페이지 문의] " + data.type) + "&body=" + encodeURIComponent(body);
+      fmsg.textContent = "메일 앱이 열립니다. 보내기를 눌러 주세요.";
+    } else { fmsg.textContent = "문의 창구를 준비하고 있습니다. 곧 이용하실 수 있습니다."; }
+  });
+  var priv = $("#priv");
+  function openPriv() { if (priv.showModal) priv.showModal(); else priv.setAttribute("open", ""); }
+  $("#openPriv").onclick = openPriv; $("#openPriv2").onclick = openPriv; $("#closePriv").onclick = function () { priv.close ? priv.close() : priv.removeAttribute("open"); };
+
+  if (CONFIG.ANALYTICS_SRC) { var s = document.createElement("script"); s.async = true; s.src = CONFIG.ANALYTICS_SRC; if (CONFIG.ANALYTICS_ATTR) s.setAttribute("data-goatcounter", CONFIG.ANALYTICS_ATTR); document.body.appendChild(s); }
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+});
+</script>
+
+<script type="module">
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (window.innerWidth < 640);
+  var THREE;
+  try { THREE = await import("three"); } catch (e) { console.warn("three.js 로드 실패: 3D 없이 표시합니다."); }
+  function webglOK() { try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+
+  /* ============ 첫 화면: AI 중심, 리터러시 4개 노드 ============ */
+  function initHero() {
+    var stage = document.getElementById("stage"), canvas = document.getElementById("heroCanvas");
+    var labels = {}; Array.prototype.forEach.call(stage.querySelectorAll(".lit"), function (b) { labels[b.dataset.k] = b; });
+    var order = ["know", "use", "check", "guard"];
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 50); camera.position.set(0, 0, 9);
+    var g = new THREE.Group(); scene.add(g);
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(1.15, 40, 40), new THREE.MeshBasicMaterial({ color: 0x0e7a86 })));
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(1.5, 40, 40), new THREE.MeshBasicMaterial({ color: 0x5fd0d9, transparent: true, opacity: .14 })));
+    g.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.75, 1)), new THREE.LineBasicMaterial({ color: 0x5fd0d9, transparent: true, opacity: .35 })));
+    var R = 3.2, ring = []; for (var i = 0; i <= 96; i++) { var a = i / 96 * Math.PI * 2; ring.push(new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R, 0)); }
+    var orbit = new THREE.Group(); orbit.rotation.x = 1.1; orbit.rotation.y = .35; g.add(orbit);
+    orbit.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring), new THREE.LineBasicMaterial({ color: 0x4a86b0, transparent: true, opacity: .6 })));
+    var sats = order.map(function (k, idx) {
+      var m = new THREE.Mesh(new THREE.SphereGeometry(.2, 20, 20), new THREE.MeshBasicMaterial({ color: 0xf5c038 }));
+      orbit.add(m); return { k: k, mesh: m, a0: idx * Math.PI / 2 };
+    });
+    var lineG = new THREE.BufferGeometry(); lineG.setAttribute("position", new THREE.BufferAttribute(new Float32Array(4 * 6), 3));
+    var lines = new THREE.LineSegments(lineG, new THREE.LineBasicMaterial({ color: 0xf5c038, transparent: true, opacity: .45 })); lines.frustumCulled = false; scene.add(lines); /* 선은 월드 좌표이므로 회전하는 g가 아닌 장면에 붙임 */
+    // 주변 별: 작은 별이 많고 큰 별은 몇 개, 밝기도 제각각 (뒤쪽에 넓게 분포)
+    var starTex = (function () { var c = document.createElement("canvas"); c.width = c.height = 64; var x = c.getContext("2d"), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.35, "rgba(255,255,255,.75)"); gr.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+    var small = innerWidth < 700, total = lowEnd ? 130 : (small ? 190 : 320);
+    [[.66, .19, .5, .9], [.28, .32, .7, 1], [.06, .52, .9, 1]].forEach(function (L) {
+      var n = Math.round(total * L[0]), pp = new Float32Array(n * 3), cc = new Float32Array(n * 3);
+      for (var j = 0; j < n; j++) {
+        pp[j*3] = (Math.random() - .5) * 28; pp[j*3+1] = (Math.random() - .5) * 18; pp[j*3+2] = -2 - Math.random() * 12;
+        var br = L[2] + Math.random() * (L[3] - L[2]), tint = Math.random();   // 대부분 옅은 청백색, 일부는 살짝 따뜻한 색
+        cc[j*3] = br * (tint > .85 ? 1 : .72); cc[j*3+1] = br * (tint > .85 ? .93 : .9); cc[j*3+2] = br * (tint > .85 ? .75 : 1);
+      }
+      var pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pp, 3)); pg.setAttribute("color", new THREE.BufferAttribute(cc, 3));
+      g.add(new THREE.Points(pg, new THREE.PointsMaterial({ map: starTex, vertexColors: true, size: L[1], transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+    });
+
+    function resize() { var w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    resize(); window.addEventListener("resize", resize);
+    var mx = 0, my = 0; window.addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+    var v = new THREE.Vector3();
+    function place(t) {
+      var pos = lineG.attributes.position.array;
+      sats.forEach(function (s, i) {
+        var a = s.a0 + t; s.mesh.position.set(Math.cos(a) * R, Math.sin(a) * R, 0);
+        s.mesh.scale.setScalar(window.__lit === s.k ? 1.8 : 1);
+        s.mesh.getWorldPosition(v); pos.set([0, 0, 0, v.x, v.y, v.z], i * 6);
+        var p = v.clone().project(camera);
+        var el = labels[s.k]; el.style.left = ((p.x * .5 + .5) * stage.clientWidth) + "px"; el.style.top = ((-p.y * .5 + .5) * stage.clientHeight) + "px";
+        el.style.zIndex = v.z > 0 ? 3 : 1; el.classList.toggle("back", v.z <= 0);
+      });
+      lineG.attributes.position.needsUpdate = true;
+    }
+    var t0 = .5; g.updateMatrixWorld(true); place(t0); renderer.render(scene, camera);
+    if (reduce) return;
+    var vis = true; new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: 0 }).observe(stage);
+    var t = t0;
+    (function loop() {
+      requestAnimationFrame(loop); if (!vis || document.hidden) return;
+      t += .006; g.rotation.y = mx * .5; g.rotation.x = my * .3 - .1;
+      g.updateMatrixWorld(true); place(t);
+      renderer.render(scene, camera);
+    })();
+  }
+
+  /* ============ AI 여행 계획: 지구본 ============ */
+  var REG = [
+    { id: "eu", name: "유럽", lat: 48, lon: 10, ask: "10월에 유럽 중부를 2주 동안 여행하려고 해요. 예산은 한 사람당 ○○만 원, 걷는 것을 좋아하고 하루 이동은 3시간 안쪽이면 좋겠어요. 하루 단위 일정표로 짜 주세요." },
+    { id: "na", name: "북미", lat: 40, lon: -100, ask: "북미 동부를 3주 동안 자동차로 여행하려고 해요. 도시 사이 이동 거리와 운전 시간을 함께 알려 주고, 쉬어 가기 좋은 곳을 하루에 한 곳씩 넣어 주세요." },
+    { id: "sa", name: "남미", lat: -15, lon: -60, ask: "남미에서 한 달 동안 트레킹을 하려고 해요. 계절과 고도에 따른 준비물, 체력 단계별 코스를 나눠서 알려 주세요." },
+    { id: "sea", name: "동남아", lat: 13, lon: 101, ask: "동남아에서 열흘 동안 가족과 쉬엄쉬엄 여행하려고 해요. 더위를 피할 시간대와 이동 수단, 현지에서 쓸 간단한 인사말을 알려 주세요." },
+    { id: "jp", name: "일본", lat: 36, lon: 138, ask: "일본에서 4박 5일 온천 여행을 하려고 해요. 대중교통으로 이동하는 일정으로 짜고, 예약이 필요한 곳은 따로 표시해 주세요." }
+  ];
+  function initGlobe() {
+    var box = document.getElementById("globeBox"), canvas = document.getElementById("globeCanvas");
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 50); camera.position.z = 3.6;
+    var globe = new THREE.Group(); scene.add(globe);
+    function ll(lat, lon, r) { var p = (90 - lat) * Math.PI / 180, t = (lon + 180) * Math.PI / 180; return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t)); }
+    globe.add(new THREE.Mesh(new THREE.SphereGeometry(1, 48, 48), new THREE.MeshBasicMaterial({ color: 0x15375c })));
+    globe.add(new THREE.Mesh(new THREE.SphereGeometry(1.07, 48, 48), new THREE.MeshBasicMaterial({ color: 0x5fd0d9, transparent: true, opacity: .13, side: THREE.BackSide })));
+    var gp = [];
+    for (var lat = -60; lat <= 60; lat += 30) for (var lo = -180; lo < 180; lo += 4) gp.push(ll(lat, lo, 1.003), ll(lat, lo + 4, 1.003));
+    for (var lon = -180; lon < 180; lon += 30) for (var la = -88; la < 88; la += 4) gp.push(ll(la, lon, 1.003), ll(la + 4, lon, 1.003));
+    globe.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gp), new THREE.LineBasicMaterial({ color: 0x4a86b0, transparent: true, opacity: .4 })));
+    /* 대륙: 1도 간격 육지 비트마스크(Natural Earth 110m 단순화, 퍼블릭 도메인)를 점무늬로 표시. 실패해도 지구본은 그대로 동작 */
+    try {
+      var LAND = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/v8/AOD//z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+///D/////5//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAH/j/+//////8PAAAAgB0AAHgAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAOD//wP8//////8BAACAfx4AAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAAAAAA4+I73//n///////8AAAAAfwAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAOAQACDwP4D///////8BAAAAPAQAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAADzAgPP5H8D//////38AAAAAAAAAAAAA4AEAAAD+DwAAAAAAAAAAAAAAAAAAAIC/g7PfBwAA/v////8AAAAAAAAAAADgBwAAwP//PwAA4B8AAAAAAAAAAAAAAAAMAAB8AgAA+P////8AAAAAAAAAAABwAAAA/P//AwAAAAAAAAAAAAAAAAAAAP8Ahvc5OwAA8P///38AAAAAAAAAAAAcAADg////34cHAAcAAAAAAAAAAAAAgN9/xzf8RwAA4P///z8AAAAAAAAAAAAPAB7g//////8fgD8AAAAAAQAAAAAAAO//B3f8/wsA4P///z8AAAAAAAAAAAAPAG////////8f2f8HAAAAAAD4HwAAAAD4H/D4/38A4P///xMAAAAAAPAHAAAAgN//////////////DwAAAAD+///h/4//H+/Bg/8BwP7//w8AAAAAwP8fAAAAj9///////////////88/A+D///////8DB8TPB/4AAP///wAAAAAA8P//AwDjf77/////////////////DwD////////////vh/kPwP//BwAAAAAA/P//H/P//5//////////////////34H8////////////Afw/gP//AQAQAAAA/v8fH////+///////////////////vD///////////9fAPwYgP8PAOA/AAAA/+N/8P//////////////////////QID4///////////Pw/0DAP8HAMAfAACA//F//v////////////////////8/AAP4///////////BBPAHAP4HAAAAAADg//z///////////////////////9/AID///////////8AQ4ABAPwBAAAAAAD8P/7///////////////////////9fAMD//////////z8AwA8AAPgBAAAAAAD+H/7/////////////////////Of8BAID///z//////z8AwD8AAMABAAAAAAD+P/z///////////////////9/wH8AAAD8MwD//////x8AwH8MAAAAAAAAAAD+P2D///////////////////95cAAAAACAAwD8/////38AwP8eAAAAAAAAgAGcH/D//////////////////wEAOAAAAADADgDA/////38AgP8/AAAAAAAAwANAH/T//////////////////wAAfgAAAAAwAAAA//////8PgP8/AAAAAAAAwAFwD/7/////////////////PwAAfwAAAAAGAAAA//////8/wP//AAAAAAAAwAOwA/7/////////////////DwCAPwAAAIAAAAAA/v//////8///BwAAAAAAOAcgcP//////////////////HwAAHwAAAAAAAACA+P//////4///DwAAAAAAOA74/////////////////////wUADwAAAAAAAAAA8P//////4///DwAAAAAAGD///////////////////////wUAAwAAAAAAAAAA8P//////7///FwAAAAAAAB///////////////////////wUAAgAAAAAAAAAA0P//////////DAAAAAAAgOH//////////////////////w0AAAAAAAAAAAAAYP////////8xLAAAAAAAAPz//////////////////////wwAAAAAAAAAAAAAAP7//////38HfgAAAAAAgP///////////////////////wQAAAAAAAAAAAAAAP3///////8HUAAAAAAAAP7/////////////////////fwQAAAAAAAAAAAAAAP////////+XAAAAAAAAAPz///93/D/+////////////PwwAAAAAAAAAAAAAAP////////9/AAAAAAAAAPj//f9j/g/+////////////HwAAAAAAAAAAAAAAAP////////8MAAAAAAAAAPj/+P8B/Mf/////////////DwQAAAAAAAAAAAAAAP///////z8AAAAAAAAAcPzH8/8A8I//////////////Bx4AAAAAAAAAAAAAAP///////x8AAAAAAAAA+H+Aw/8AwA/+//////////9/AA8AAAAAAAAAAAAAAP///////x8AAAAAAAAA+D8Aj//w4R/8//////////8/AAAAAAAAAAAAAAAAAP///////wMAAAAAAAAA+B8wuE/+/z/+/////////98fAAMAAAAAAAAAAAAAAP///////wMAAAAAAAAA+A8wEMf//x/+/////////0cOAAMAAAAAAAAAAAAAAP7//////wEAAAAAAAAA+A8AAM7//x/8/////////wMOAAEAAAAAAAAAAAAAAP7//////wAAAAAAAAAA+AcABob//z/8/////////zccwAEAAAAAAAAAAAAAAPz//////wAAAAAAAAAAQOB/AAQ2/////////////x8c8AEAAAAAAAAAAAAAAPj//////wAAAAAAAAAAQPx/AAAA/////////////w8Y/gEAAAAAAAAAAAAAAPD/////fwAAAAAAAAAA4P8/AAAA/////////////w+EGwAAAAAAAAAAAAAAAMD/////HwAAAAAAAAAA8P9/AACA/////////////x/AAwAAAAAAAAAAAAAAAID/////DwAAAAAAAAAA+P//BwaA/////////////x/AAAAAAAAAAAAAAAAAAID9////BwAAAAAAAAAA/P//D3+E/////////////z9AAAAAAAAAAAAAAAAAAAD5////BwAAAAAAAAAA/P//f////////////////x8AAAAAAAAAAAAAAAAAAADy/x8GBgAAAAAAAAAA/P/////v/8///////////z8AAAAAAAAAAAAAAAAAAAD0/w8ABgAAAAAAAAAA/v////+//4///////////z8AAAAAAAAAAAAAAAAAAADu/wcADgAAAAAAAACA//////8f/x/+/////////x8AAAAAAAAAAAAAAAAAAACI/wcALAAAAAAAAADA//////8//z/g/////////w8AAAAAAAAAAAAAAAAAAACQ/wcACAAAAAAAAADg//////9//r+A/////////wcAAAAAAAAAAAAAAAAAAAAQ/wMAAAAAAAAAAADg//////9//n8cgP///////ycAAAAAAAAAAAAAAAAAAAAA/gMAAAAAAAAAAADw////////+P9/AP///////xEAAAAAAAAAAAAAAAAAAAAA/AMAHQAAAAAAAADw////////+P//APz/f///fxAAAAAAAAAAAAAAAAAAAAAA+AcAYAAAAAAAAAD4////////+f9/APz/B///BgAAAAAAAAAAAAAAAAAAAAAA/AccgAEAAAAAAADw////////8f9/AOD/B/5/AAAAAAAAAAAAAAAAAQAAAAAA+A8eADgAAAAAAADw////////4f8/AOD/Afw/BgAAAAAAAAAAAAAAAAAAAAAA8J8PAPwCAAAAAADw////////4/8fAOD/APw/AgAAAAAAAAAAAAAAAAAAAAAAgP8PAAAAAAAAAADw////////x/8HAOB/APx/ADAAAAAAAAAAAAAAAAAAAAAAAP4PAAAAAAAAAAD4////////h/8BAOA/APz/ADAAAAAAAAAAAAAAAAAAAAAAAID/AAAAAAAAAAD4////////j/8AAMAPAMD/ATAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAD4////////nx8AAMAPAMD/ATAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAD4////////vwcAAIAPAMD/AcAAAAAAAAAAAAAAAAAAAAAAAADgAQAAAAAAAAD4////////fwAAAIAPAMD8AQABAAAAAAAAAAAAAAAAAAAAAADAAAgAAAAAAADw////////f2AAAAAPAID4AUACAAAAAAAAAAAAAAAAAAAAAADAAe9TAAAAAADg/////////34AAAAPAEBwAAgAAAAAAAAAAAAAAAAAAAAAAAAAE+9/AAAAAADA/////////38AAAAXAEAgAAQCAAAAAAAAAAAAAAAAAAAAAAAAz///AAAAAACA/////////z8AAAASAMAAAIACAAAAAAAAAAAAAAAAAAAAAAAAyP//AQAAAACA/////////z8AAAAwAIAAAEAHAAAAAAAAAAAAAAAAAAAAAAAAgP//AwAAAAAA/v///////x8AAAAwAAADAAMBAAAAAAAAAAAAAAAAAAAAAAAAwP//fwAAAAAA/A/+/////x8AAAAAAAAHAAcAAAAAAAAAAAAAAAAAAAAAAAAAgP///wAAAAAAEAD8/////w8AAAAAADAGwAcAAAAAAAAAAAAAAAAAAAAAAAAAgP///wEAAAAAAADA/////wcAAAAAAGAG4AEAAAAAAAAAAAAAAAAAAAAAAAAA4P///wEAAAAAAADA/////wMAAAAAAMAM+AMAAAAAAAAAAAAAAAAAAAAAAAAA4P///wMAAAAAAADg/////wEAAAAAAIAL/gMQAAAAAAAAAAAAAAAAAAAAAAAA8P///wMAAAAAAADg////fwAAAAAAAIAH/vMQAAAAAAAAAAAAAAAAAAAAAAAA8P///wcAAAAAAADg////PwAAAAAAAAAP/gMAAQAAAAAAAAAAAAAAAAAAAAAA+P///38AAAAAAADg////PwAAAAAAAAAO/DmAAwAAAAAAAAAAAAAAAAAAAAAA+P///38BAAAAAADA////HwAAAAAAAAA+/DkA8gAAAAAAAAAAAAAAAAAAAAAA8P////8fAAAAAACA////DwAAAAAAAAA8wChE/gcAAAAAAAAAAAAAAAAAAAAA+P////8/AAAAAACA////BwAAAAAAAAA4AEAA8B8AAAAAAAAAAAAAAAAAAAAA+P//////AQAAAAAA////BwAAAAAAAAAwAEAAxD8NAAAAAAAAAAAAAAAAAAAA+P//////AQAAAAAA////BwAAAAAAAADAAQAAxP+AAAAAAAAAAAAAAAAAAAAA8P//////AQAAAAAA/v//BwAAAAAAAACAHwAAwH8ABAAAAAAAAAAAAAAAAAAA4P//////AQAAAAAA/v//BwAAAAAAAAAAQFYEAMcAAAAAAAAAAAAAAAAAAAAA4P//////AAAAAAAA/v//DwAAAAAAAAAAAAgBAIABMAAAAAAAAAAAAAAAAAAAwP//////AAAAAAAA/v//DwAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAgP////9/AAAAAAAA/P//DwAAAAAAAAAAAAAAAQQAAAAAAAAAAAAAAAAAAAAAgP////8/AAAAAAAA/v//HyAAAAAAAAAAAACAHwQAAAAAAAAAAAAAAAAAAAAAAP////8fAAAAAAAA/v//HyAAAAAAAAAAAADADwwAAAAAAAAAAAAAAAAAAAAAAP////8fAAAAAAAA////HzAAAAAAAAAAAADsDxwAAAAAAAAAAAAAAAAAAAAAAP7///8fAAAAAAAA////DzgAAAAAAAAAAAD/DxwAAAAAAAAAAAAAAAAAAAAAAPj///8fAAAAAAAA////Dz8AAAAAAAAAAAD/Pz4AAAiAAAAAAAAAAAAAAAAAAOD///8fAAAAAAAA////Ax8AAAAAAAAAAMD//z4AAABAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA////AB8AAAAAAAAAAMD//z8AAAAAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA/v9/AB8AAAAAAAAAAOD//38AAAAAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA/v9/AB8AAAAAAAAAAPz///8BAAEAAAAAAAAAAAAAAAAAAMD///8HAAAAAAAA/P9/gA8AAAAAAAAAgP////8BAAIAAAAAAAAAAAAAAAAAAMD///8DAAAAAAAA/P//gA8AAAAAAAAAwP////8DAAAAAAAAAAAAAAAAAAAAAMD//38AAAAAAAAA/P9/AA8AAAAAAAAAwP////8HAAAAAAAAAAAAAAAAAAAAAOD//x8AAAAAAAAA+P9/AAcAAAAAAAAA4P////8PAAAAAAAAAAAAAAAAAAAAAOD//w8AAAAAAAAA+P8fAAIAAAAAAAAAwP////8fAAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA+P8fAAAAAAAAAAAA4P////8fAAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA+P8fAAAAAAAAAAAAwP////8fAAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA8P8PAAAAAAAAAAAAgP////8/AAAAAAAAAAAAAAAAAAAAAOD//wMAAAAAAAAA4P8HAAAAAAAAAAAAgP////8fAAAAAAAAAAAAAAAAAAAAAPD//wMAAAAAAAAA4P8HAAAAAAAAAAAAgP////8fAAAAAAAAAAAAAAAAAAAAAPD//wEAAAAAAAAAwP8DAAAAAAAAAAAAAP////8fAAAAAAAAAAAAAAAAAAAAAOD//wAAAAAAAAAAwP8BAAAAAAAAAAAAAP8D/P8PAAAAAAAAAAAAAAAAAAAAAPD/fwAAAAAAAAAAwH8AAAAAAAAAAAAAgP8A2P8HAAAAAAAAAAAAAAAAAAAAAPD/OwAAAAAAAAAAgAEAAAAAAAAAAAAAAAcA6P8HAAAAAAAAAAAAAAAAAAAAAPj/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP8DAAACAAAAAAAAAAAAAAAAAPj/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8DAAAEAAAAAAAAAAAAAAAAAPz/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8DAAAIAAAAAAAAAAAAAAAAAPj/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgAAAA4AAAAAAAAAAAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAPw/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAALAAAAAAAAAAAAAAAAAPwfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAIADAAAAAAAAAAAAAAAAAPgHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAMABAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAP4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAP4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAP4DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAIAfAAAAAAAeeADADwAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAPD/AADA/////////z8AAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAgP///wH4//////////8DAAAAAAAAAAAAAAAAAAAAADAfAAAAAAAAAAAAAADw8////wP+////////////AwAAAAAAAAAAAAAAAAAAAHA/AAAAAAAAAAA8//P//////+D/////////////HwAAAAAAAAAAAAAAAAAAAP5+AAAAAAAA5v////////////D//////////////38AAAAAAAAAAAAAAAAAAAB+AAAAAACA/////////////////////////////38AAAAAAAAAYAYA4ON/OPh/AAAAAADw/////////////////////////////x8AAAAAAADwv/EXgP////8fAAAAAADw/////////////////////////////wMAAAAAAPz///////////8HAAAAAAD+/////////////////////////////wAAAAAAAPz//////////z8AAAAAAP///////////////////////////////wAAAADA/////////////wEAAAAA8P///////////////////////////////wAAAACH////////////PwAAAPgA/////////////////////////////////wcAAAAcgP//////////fwAAAP4BwP//////////////////////////////HwAAAAAAAP7//////////wf8wD8AwP//////////////////////////////DwAAAAAA/v////////////8HAAD4////////////////////////////////HwAAAAAA+P//////////////4f///////////////////////////////////wAAAAAA/P///////////////////////////////////////////////////x8A3x8AAP7///////////////////////////////////////////////////8/////f///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////", bin = atob(LAND), W = 360, lp = [];
+      function isLand(la, lo) { var x = Math.floor(lo + 180), y = Math.floor(90 - la); if (x < 0) x += 360; if (x > 359) x -= 360; if (y < 0 || y > 179) return false; var i = y * W + x; return (bin.charCodeAt(i >> 3) >> (i & 7)) & 1; }
+      for (var la = -80; la <= 84; la += 1.4) { var st = 1.4 / Math.max(.25, Math.cos(la * Math.PI / 180)); for (var lo = -180; lo < 180; lo += st) if (isLand(la, lo)) lp.push(ll(la, lo, 1.006)); }
+      var dc = document.createElement("canvas"); dc.width = dc.height = 32; var dx = dc.getContext("2d"); dx.beginPath(); dx.arc(16, 16, 14, 0, 7); dx.fillStyle = "#fff"; dx.fill();
+      globe.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(lp), new THREE.PointsMaterial({ color: 0xbdf1f0, size: .021, map: new THREE.CanvasTexture(dc), transparent: true, alphaTest: .4, depthWrite: false })));
+    } catch (e) { console.warn("대륙 표시 오류", e); }
+    var sv = ll(37.57, 126.98, 1), home = new THREE.Mesh(new THREE.SphereGeometry(.026, 16, 16), new THREE.MeshBasicMaterial({ color: 0xf5c038 })); home.position.copy(ll(37.57, 126.98, 1.025)); globe.add(home);
+    var mk = {}, arcs = {};
+    REG.forEach(function (p) {
+      var v = ll(p.lat, p.lon, 1);
+      var m = new THREE.Mesh(new THREE.SphereGeometry(.026, 16, 16), new THREE.MeshBasicMaterial({ color: 0x5fd0d9 })); m.position.copy(ll(p.lat, p.lon, 1.025)); globe.add(m);
+      mk[p.id] = { mesh: m, v: v.clone().normalize() };
+      var a = sv.clone(), b = v.clone(), mid = a.clone().add(b).multiplyScalar(.5), d = a.distanceTo(b); mid.normalize().multiplyScalar(1 + d * .35);
+      var pts = new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(64), gg = new THREE.BufferGeometry().setFromPoints(pts);
+      var line = new THREE.Line(gg, new THREE.LineBasicMaterial({ color: 0xf5c038, transparent: true, opacity: .0 })); gg.setDrawRange(0, 65); globe.add(line); arcs[p.id] = line;
+    });
+    function resize() { var w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    resize(); window.addEventListener("resize", resize);
+
+    function faceQ(v) { var z = v.clone().normalize(), x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = z.clone().cross(x); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z).transpose()); }
+    var list = document.getElementById("places"), pbox = document.getElementById("prompt");
+    var target = new THREE.Quaternion(), hasTarget = false, auto = !reduce, dragging = false, lx = 0, ly = 0;
+    function select(id, focus) {
+      var p = REG.filter(function (x) { return x.id === id; })[0];
+      Array.prototype.forEach.call(list.children, function (b) { b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false"); });
+      pbox.innerHTML = "<small>AI에게 이렇게 물어봅니다 (예시 질문)</small>“" + p.ask + "”";
+      Object.keys(mk).forEach(function (k) { mk[k].mesh.scale.setScalar(k === id ? 1.9 : 1); arcs[k].material.opacity = k === id ? .95 : .0; });
+      if (focus) { target.copy(faceQ(mk[id].v)); hasTarget = true; auto = false; }
+    }
+    REG.forEach(function (p) { var b = document.createElement("button"); b.type = "button"; b.dataset.id = p.id; b.setAttribute("aria-pressed", "false"); b.textContent = p.name; b.onclick = function () { select(p.id, true); }; list.appendChild(b); });
+    select("eu", false);
+    globe.quaternion.copy(faceQ(ll(35, 70, 1)));
+    box.addEventListener("pointerdown", function (e) { dragging = true; auto = false; hasTarget = false; lx = e.clientX; ly = e.clientY; box.style.cursor = "grabbing"; box.setPointerCapture(e.pointerId); });
+    box.addEventListener("pointermove", function (e) { if (!dragging) return; var dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; globe.quaternion.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(dy * .006, dx * .006, 0))); });
+    box.addEventListener("pointerup", function () { dragging = false; box.style.cursor = "grab"; });
+    var vis = true; new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: .15 }).observe(box);
+    renderer.render(scene, camera);
+    if (reduce) return;
+    (function loop() {
+      requestAnimationFrame(loop); if (!vis || document.hidden) return;
+      if (hasTarget) globe.quaternion.slerp(target, .07); else if (auto && !dragging) globe.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), .0025);
+      renderer.render(scene, camera);
+    })();
+  }
+
+  var ok = THREE && webglOK();
+  if (ok) {
+    try { initHero(); } catch (e) { console.warn("히어로 3D 오류", e); document.getElementById("stage").classList.add("nogl"); }
+    try { initGlobe(); } catch (e) { console.warn("지구본 오류", e); }
+  } else {
+    document.getElementById("stage").classList.add("nogl");
+    var gb = document.getElementById("globeBox"); if (gb) gb.style.display = "none";
+    var list = document.getElementById("places"), pbox = document.getElementById("prompt");
+    if (list) REG.forEach(function (p) { var b = document.createElement("button"); b.type = "button"; b.textContent = p.name; b.onclick = function () { pbox.innerHTML = "<small>AI에게 이렇게 물어봅니다 (예시 질문)</small>“" + p.ask + "”"; }; list.appendChild(b); });
+    if (pbox) pbox.innerHTML = "<small>AI에게 이렇게 물어봅니다 (예시 질문)</small>지역을 눌러 보세요.";
+    var tool = document.querySelector(".tool"); if (tool) tool.style.gridTemplateColumns = "1fr";
+  }
+</script>
 </body>
 </html>
