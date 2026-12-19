@@ -1156,6 +1156,14 @@ dl.kv dt~dt,dl.kv dt~dt+dd{border-top:1px solid var(--outline-variant)}
  #dlg dl.kv dd{padding:0 0 10px}
  #dlg dl.kv dt~dt+dd{border-top:0}
 }
+
+/* 사용 안내 창: 6쪽 모두 같은 크기 */
+dialog.guide{height:fit-content;max-height:90vh;overflow:hidden}
+dialog.guide[open]{display:flex;flex-direction:column}
+dialog.guide .g-h,dialog.guide .g-dots,dialog.guide .g-f,dialog.guide .g-end{flex:none}
+dialog.guide .g-b{flex:1 1 auto;min-height:0;overflow:auto}
+dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}dialog.guide .g-dots{order:3}dialog.guide .g-f{order:4}
+@media(max-width:960px){dialog.guide{max-height:86vh}}
 </style>
 </head>
 <body>
@@ -1371,7 +1379,7 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
  const FSV = [16, 18, 20, 23, 26],
   FSL = ['글자 작게', '글자 보통', '글자 크게', '글자 더 크게', '글자 아주 크게'];
  let fsIdx = FSV.indexOf(+prefs.fs);
- if (fsIdx < 0) fsIdx = store.fs === 'm' ? 0 : store.fs === 'xl' ? 2 : (isPhone() ? 2 : 1);
+ if (fsIdx < 0) fsIdx = store.fs === 'm' ? 0 : store.fs === 'xl' ? 2 : 1;
 
  function applyFs(i, user) {
   fsIdx = Math.max(0, Math.min(4, i));
@@ -3528,7 +3536,9 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
   $('gEnd').hidden = !last
  }
 
- function openGuide() {
+ function sizeGuide(){const d=document.getElementById('guideDlg');if(!d||!d.open)return;const keep=gi;d.style.height='fit-content';let mx=0;for(let i=0;i<GUIDE.length;i++){gi=i;renderGuide();mx=Math.max(mx,d.scrollHeight)}gi=keep;renderGuide();const cap=Math.floor(innerHeight*(isPhone()?0.86:0.9));if(mx>0)d.style.height=Math.min(mx,cap)+'px'}
+addEventListener('resize',()=>{const d=document.getElementById('guideDlg');if(d&&d.open)sizeGuide()});
+function openGuide() {
   gi = 0;
   renderGuide();
   const g = $('guideDlg');
@@ -3537,7 +3547,7 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
    g.showModal()
   } catch (e) {
    g.setAttribute('open', '')
-  }
+  };sizeGuide();
   pushLayer('guide')
  }
 
