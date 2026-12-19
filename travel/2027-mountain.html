@@ -1060,6 +1060,13 @@ dialog.guide::backdrop{background:rgba(0,0,0,.45)}
  footer{padding:12px 14px;margin:20px 0 30px}
  .toast{bottom:12px}
 }
+
+/* 항목 이름과 값 구분 (2026-12-19): 이름은 작게·굵게·주황 갈색, 값은 크게, 항목 사이 옅은 줄 */
+.d-row{margin:0;padding:8px 0}
+.d-row+.d-row{border-top:1px solid var(--line)}
+.d-row dt{color:#A84A12;font-weight:700;font-size:.86em;letter-spacing:.01em}
+.d-row dd{color:var(--ink);font-weight:400;font-size:1.02em}
+@media (max-width:960px){.d-row{margin:0;padding:10px 0}.d-row dt{font-size:.86rem;margin-bottom:2px}}
 </style>
 </head>
 <body>
