@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 홈페이지 버전: v2.35 (2026-12-19) -->
+<!-- 홈페이지 버전: v2.36 (2026-12-19) 폰 화면 다듬기 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -32,8 +32,8 @@
   html.hc { --muted:#1d2733; --line:#0d1f33; --teal:#065a63; --text:#000; }
   html.hc .hero .lead, html.hc .message p, html.hc .agroups p, html.hc .agroups li, html.hc .agrp-h span, html.hc .agroups li.fld span { color:#fff; }
   * { box-sizing:border-box; }
-  html { font-size:100%; scroll-padding-top:84px; }
-  html.fs1 { font-size:112.5%; } html.fs2 { font-size:125%; }
+  html { --fz:1; font-size:calc(100% * var(--fz)); scroll-padding-top:84px; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  html.fsm2 { --fz:.85; } html.fsm1 { --fz:.925; } html.fs1 { --fz:1.125; } html.fs2 { --fz:1.25; }
   body { margin:0; background:var(--paper); color:var(--text); font-family:var(--sans); font-size:1.125rem; line-height:1.8; -webkit-font-smoothing:antialiased; word-break:keep-all; }
   a { color:var(--teal); text-underline-offset:3px; }
   a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--sun); outline-offset:3px; border-radius:6px; }
@@ -54,6 +54,9 @@
   .tools { display:flex; gap:4px; margin-left:8px; padding-left:10px; border-left:1px solid var(--line); }
   .tools button { font:inherit; font-size:.9rem; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; min-width:36px; height:34px; cursor:pointer; padding:0 8px; }
   .tools button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .tools button[aria-disabled="true"] { opacity:.4; cursor:default; }
+  .fstoast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:60; background:var(--ink); color:#fff; font-weight:700; font-size:1rem; padding:10px 20px; border-radius:99px; box-shadow:0 6px 18px rgba(0,0,0,.3); opacity:0; pointer-events:none; transition:opacity .2s; white-space:nowrap; }
+  .fstoast.on { opacity:1; }
 
   .btns { display:flex; gap:12px; flex-wrap:wrap; }
   .btn { display:inline-block; padding:15px 28px; border-radius:99px; font-weight:700; font-size:1.05rem; text-decoration:none; border:2px solid transparent; cursor:pointer; font-family:inherit; line-height:1.3; }
@@ -342,6 +345,37 @@
     html { scroll-padding-top:130px; } .steps, .two { grid-template-columns:1fr; }
     .career li { grid-template-columns:1fr; gap:2px; padding:14px 2px; } details.more { padding:0 18px; } .lit { font-size:.95rem; padding:6px 14px; }
   }
+
+  /* v2.36 폰 화면: 기본 글자 한 단계 작게, 머리말 두 줄로 얇게, 여백 줄이기 */
+  @media (max-width:640px) {
+    html { font-size:calc(93.75% * var(--fz)); scroll-padding-top:100px; }
+    body { line-height:1.7; }
+    .wrap { padding:0 18px; } .gallery { padding:0 18px 12px; }
+    .nav .wrap { display:block; position:relative; padding-top:6px; padding-bottom:4px; }
+    .brand { display:block; font-size:1.05rem; line-height:40px; margin-bottom:2px; }
+    .nav .tools { position:absolute; right:14px; top:6px; margin:0; padding:0; border:0; }
+    .tools button { min-width:42px; height:40px; font-size:.95rem; }
+    .nav ul { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0; padding:0 0 2px; }
+    .nav ul::-webkit-scrollbar { display:none; }
+    .nav li { flex:none; } .nav a.link { padding:7px 7px; font-size:.95rem; white-space:nowrap; } .nav a.cta { margin-left:2px; }
+    section.block { padding:52px 0; } section#about, section#career, section#book { padding:40px 0; }
+    .hero .wrap { padding-top:34px; padding-bottom:40px; }
+    .hero h1 { font-size:1.9rem; } .kicker { font-size:.95rem; margin-bottom:16px; }
+    .hero .lead { margin:16px 0 22px; font-size:1.08rem; line-height:1.7; }
+    .btn { padding:13px 22px; } .hero .btns .btn { flex:1 1 auto; text-align:center; }
+    .head h2, .about h2, .book h2 { font-size:1.7rem; } .head p { font-size:1.04rem; margin-top:10px; }
+    .message h2 { font-size:1.55rem; } .message p { font-size:1.04rem; } .agroups h3 { font-size:1.6rem; }
+    .book .sub { font-size:1.12rem; margin:8px 0 16px; } .cover b { font-size:1.6rem; }
+    .wcard { padding:22px 20px; } .wcard h3 { font-size:1.18rem; }
+    .case { padding:22px 20px 18px; } .case h3 { font-size:1.18rem; }
+    .course { padding:26px 22px; } .course h3 { font-size:1.4rem; }
+    .stat { padding:22px 20px; } .steps li { padding:22px 20px; }
+    .ccard { padding:18px 18px 16px; } .cat-panel { padding:14px; border-radius:20px; }
+    form.cf { padding:20px 16px; } dialog { padding:22px 18px; }
+    .cf input[type=text], .cf select, .cf textarea { font-size:max(16px, 1.02rem); }
+    details.q > summary, details.more > summary { font-size:1.04rem; padding:14px 0; }
+  }
+  @media (max-width:380px) { .nav a.link { font-size:.9rem; padding:7px 5px; } }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .cover { transition:none; } .why.on .line i { transition:none; } .ask-demo .q::after { animation:none; } }
 .book .info { max-width:none; }
   .book .parts { gap:6px; } .book .parts li { font-size:.95rem; padding:5px 14px; white-space:nowrap; }
@@ -781,10 +815,24 @@ window.addEventListener("DOMContentLoaded", function () {
 
   /* 접근성 */
   var fs = parseInt(store("fs") || "0", 10); if (isNaN(fs)) fs = 0;
-  function applyFs() { root.classList.remove("fs1", "fs2"); if (fs > 0) root.classList.add("fs" + fs); }
+  if (fs < -2 || fs > 2) fs = 0;
+  var fsUp = $("#fsUp"), fsDown = $("#fsDown"), toast = document.createElement("div"), toastT;
+  toast.className = "fstoast"; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite"); document.body.appendChild(toast);
+  function applyFs() {
+    root.classList.remove("fsm2", "fsm1", "fs1", "fs2");
+    if (fs > 0) root.classList.add("fs" + fs); else if (fs < 0) root.classList.add("fsm" + (-fs));
+    fsDown.setAttribute("aria-disabled", fs <= -2 ? "true" : "false");
+    fsUp.setAttribute("aria-disabled", fs >= 2 ? "true" : "false");
+  }
+  function showFs(msg) { toast.textContent = msg; toast.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("on"); }, 1600); }
+  function stepFs(d) {
+    var n = Math.max(-2, Math.min(2, fs + d));
+    if (n === fs) { showFs(d > 0 ? "가장 큰 글자입니다" : "가장 작은 글자입니다"); return; }
+    fs = n; applyFs(); store("fs", fs); showFs("글자 크기 " + (fs + 3) + "단계 (5단계 중)");
+  }
   applyFs();
-  $("#fsUp").onclick = function () { fs = Math.min(2, fs + 1); applyFs(); store("fs", fs); };
-  $("#fsDown").onclick = function () { fs = Math.max(0, fs - 1); applyFs(); store("fs", fs); };
+  fsUp.onclick = function () { stepFs(1); };
+  fsDown.onclick = function () { stepFs(-1); };
   var hcBtn = $("#hcBtn");
   function applyHc(on) { root.classList.toggle("hc", on); hcBtn.setAttribute("aria-pressed", on ? "true" : "false"); }
   applyHc(store("hc") === "1");
