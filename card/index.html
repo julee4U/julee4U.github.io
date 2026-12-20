@@ -94,7 +94,7 @@ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);win
 
 let timeout;function notify(msg){const el=document.querySelector("#toast");el.textContent=msg;el.hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>el.hidden=true,4200)}
 const publicURL="https://julee4u.github.io/card/";
-async function copyLink(){try{await navigator.clipboard.writeText(publicURL);notify("명함 주소를 복사했습니다. 카카오톡이나 문자에 붙여넣으세요.");}catch(e){window.prompt("명함 주소를 복사하세요.",publicURL);}}document.querySelector("#share").addEventListener("click",async()=>{if(navigator.share){try{await navigator.share({title:"2027 캘린더 4종 | 이종언 · JULEE",text:"서울·수도권 및 전국 여행지 · 월별 트레킹 및 등산 코스",url:publicURL});return;}catch(e){if(e.name==="AbortError")return;}}await copyLink();});
+async function copyLink(){try{await navigator.clipboard.writeText(publicURL);notify("명함 주소를 복사했습니다. 카카오톡이나 문자에 붙여넣으세요.");}catch(e){window.prompt("명함 주소를 복사하세요.",publicURL);}}document.querySelector("#share").addEventListener("click",async()=>{if(navigator.share){try{await navigator.share({title:"2027 캘린더 4종 | 이종언 · JULEE",text:"서울·수도권 및 전국 여행지 · 월별 걷기 좋은 길 및 등산 코스",url:publicURL});return;}catch(e){if(e.name==="AbortError")return;}}await copyLink();});
 const dialog=document.querySelector("#qr-dialog");
 document.querySelector("#qr").addEventListener("click",()=>{if(typeof dialog.showModal==="function"){dialog.showModal();}else{dialog.setAttribute("open","");}});
 document.querySelector("#closeqr").addEventListener("click",()=>{if(typeof dialog.close==="function"){dialog.close();}else{dialog.removeAttribute("open");}});
