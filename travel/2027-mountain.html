@@ -1091,6 +1091,9 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  .hero .top-actions .guide-btn{position:absolute;top:10px;right:10px;z-index:3;min-height:36px;height:36px;padding:0 12px;font-size:.85rem;border-radius:999px}
  header.hero h1,header.hero .eyebrow{padding-right:6.2rem!important}
 }
+
+/* PC: 위쪽 사용 안내 단추가 늘 보이므로 설정의 다시 보기 줄은 폰에서만 (2026-12-20) */
+@media (min-width:961px){.guide-again{display:none!important}}
 </style>
 </head>
 <body>
@@ -1165,8 +1168,8 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
     <p class="set-note">'올랐어요' 기록은 <span class="devname">이 기기</span>에만 저장됩니다. 폰을 바꾸거나 다른 기기에서 이어 쓰려면 기록을 파일로 받아 두었다가 새 기기에서 불러오세요.</p>
     <div class="set-btns"><button class="btn" id="btnExport" type="button">기록 저장 (파일로 받기)</button><button class="btn" id="btnImport" type="button">기록 불러오기</button></div>
     <p class="set-note kakao-note" id="kakaoNote" hidden>지금 카카오톡 안에서 보고 계십니다. 카카오톡 안에서는 파일 저장·불러오기가 안 될 수 있습니다. 카카오톡 화면의 메뉴에서 '다른 브라우저로 열기'를 누른 뒤 해 보세요.</p>
-    <p class="set-t">안내</p>
-    <div class="set-btns"><button class="btn" id="btnGuide2" type="button">사용 안내 다시 보기</button></div>
+    <p class="set-t guide-again">안내</p>
+    <div class="set-btns guide-again"><button class="btn" id="btnGuide2" type="button">사용 안내 다시 보기</button></div>
    </div>
   </details>
   <p class="credit">기획·제작 이종언 · 연락처 <a href="mailto:cogro@naver.com">cogro@naver.com</a> · 자료 기준일 2026년 12월</p>
@@ -1484,7 +1487,7 @@ $('btnRec').addEventListener('click',openRec);
 $('recClose').addEventListener('click',()=>closeLayer('rec'));
 $('btnGuide').addEventListener('click',openGuide);$('btnGuide2').addEventListener('click',openGuide);
 $('gX').addEventListener('click',()=>closeLayer('guide'));$('gClose').addEventListener('click',()=>closeLayer('guide'));
-$('gNever').addEventListener('click',()=>{store.guideOff=1;saveState();closeLayer('guide');toast("사용 안내는 맨 아래 '설정'에서 다시 볼 수 있습니다.")});
+$('gNever').addEventListener('click',()=>{store.guideOff=1;saveState();closeLayer('guide');toast(isPhone() ? "사용 안내는 맨 아래 '설정'에서 다시 볼 수 있습니다." : "사용 안내는 위 오른쪽 '사용 안내' 단추로 다시 볼 수 있습니다.")});
 $('gPrev').addEventListener('click',()=>{if(gi>0){gi--;renderGuide()}});
 $('gNext').addEventListener('click',()=>{if(gi<GUIDE.length-1){gi++;renderGuide()}});
 (()=>{let x0=null;const b=$('guideDlg');b.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});b.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60){if(dx<0&&gi<GUIDE.length-1){gi++;renderGuide()}else if(dx>0&&gi>0){gi--;renderGuide()}}},{passive:true})})();

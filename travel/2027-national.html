@@ -1137,6 +1137,11 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  header.hero h1,header.hero .eyebrow{padding-right:6.2rem!important}
 }
 .fld[hidden],.chk[hidden]{display:none!important}
+
+/* PC: 위쪽 사용 안내 단추가 늘 보이므로 설정의 다시 보기 줄은 폰에서만 (2026-12-20) */
+@media (min-width:961px){.guide-again{display:none!important}}
+
+.ht .hw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1150,7 +1155,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  <div class="top-row">
   <div class="hero-title">
    <p class="eyebrow">월별 국내 여행 캘린더</p>
-   <h1><span class="yr">2027</span><span class="ht">열두 달, 축제·제철·섬·걷기 길</span></h1>
+   <h1><span class="yr">2027</span><span class="ht">열두 달, <span class="hw">축제·</span><span class="hw">제철·</span><span class="hw">섬·</span><span class="hw">풍경 산책길</span></span></h1>
    <p class="byline">기획·제작 <b>이종언</b></p>
    <p class="sub hero-sub">여행지 238곳 · 달마다 제철 음식 41가지 · 서울 출발 기준 · 자료 기준일 2026년 12월</p>
   </div>
@@ -1200,7 +1205,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
     <li><i class="lg-pin" data-pin="festival"></i>축제·행사</li>
     <li><i class="lg-pin" data-pin="seasonal"></i>제철·경관</li>
     <li><i class="lg-pin" data-pin="island"></i>섬 여행</li>
-    <li><i class="lg-pin" data-pin="trekking"></i>걷기 길</li>
+    <li><i class="lg-pin" data-pin="trekking"></i>풍경 산책길</li>
     <li><i class="lg-pin" data-pin="food"></i>제철 음식</li>
    </ul>
    <div id="map" role="region" aria-label="이 달 여행지 지도"></div>
@@ -1208,7 +1213,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
    <ul class="map-legend">
     <li>지도 핀의 색과 그림은 분류입니다. 크게 보이는 핀이 지금 고른 곳입니다.</li>
     <li>카드의 '같은 달 근처'나 자세히 보기를 누르면 근처 곳과 선으로 이어집니다.</li>
-    <li>'직선 거리 약 N km'는 고른 곳에서 그곳까지 직선거리이며, 실제 도로로는 보통 1.2~1.5배 깁니다. '코스 길이'는 걷기 길 자체의 길이입니다. 공식 자료와 조금 다를 수 있습니다.</li>
+    <li>'직선 거리 약 N km'는 고른 곳에서 그곳까지 직선거리이며, 실제 도로로는 보통 1.2~1.5배 깁니다. '코스 길이'는 산책길 자체의 길이입니다. 공식 자료와 조금 다를 수 있습니다.</li>
    </ul>
   </aside>
  </div>
@@ -1217,13 +1222,13 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
 <footer>
  <strong>읽는 법</strong>
  <ul>
-  <li class="pin-key">지도 핀: <span><i data-pin="festival" data-w="16"></i>축제·행사(폭죽)</span> <span><i data-pin="seasonal" data-w="16"></i>제철·경관(꽃)</span> <span><i data-pin="island" data-w="16"></i>섬 여행(배)</span> <span><i data-pin="trekking" data-w="16"></i>걷기 길(발자국)</span> <span><i data-pin="food" data-w="16"></i>제철 음식(숟가락·포크)</span></li>
+  <li class="pin-key">지도 핀: <span><i data-pin="festival" data-w="16"></i>축제·행사(폭죽)</span> <span><i data-pin="seasonal" data-w="16"></i>제철·경관(꽃)</span> <span><i data-pin="island" data-w="16"></i>섬 여행(배)</span> <span><i data-pin="trekking" data-w="16"></i>풍경 산책길(발자국)</span> <span><i data-pin="food" data-w="16"></i>제철 음식(숟가락·포크)</span></li>
   <li>자료 기준일은 2026년 12월입니다. 2027년 일정이 아직 발표되지 않은 축제·행사는 2026년 일정을 넣었습니다. 이동 시간과 혼잡도는 서울 출발 기준 추정값입니다.</li>
   <li>몇몇 축제는 해마다 열리는 때를 보고 날짜를 짐작했습니다. 올해 날짜는 가기 전에 공식 안내에서 확인하세요.</li>
   <li>섬 배편은 날씨로 결항될 수 있습니다. 배편·날짜·탐방로 통제는 출발 전에 공식 누리집에서 확인하세요.</li>
   <li>주요 출처: 문화체육관광부 문화관광축제, 한국관광공사, 각 지자체 누리집, 두루누비·국립공원공단·산림청, 해양수산부 이달의 수산물. 곳마다 출처는 자세히 보기에 있습니다.</li>
  </ul>
- <p class="noprint">찜 목록은 이 브라우저에만 저장됩니다.</p><details class="settings" id="settings"><summary><strong>설정</strong><span class="fold" aria-hidden="true"></span></summary><div class="set-in"><p class="set-t">가 본 곳</p><p class="set-note">'가 봤어요'를 누른 곳: <b id="visN">0</b>곳. 기록은 <span class="devname">이 기기</span>에만 저장됩니다.</p><div class="set-btns"><label class="chk"><input type="checkbox" id="fVis"> 가 본 곳만 보기</label></div><p class="set-t">기록 옮기기</p><p class="set-note">폰을 바꾸거나 다른 기기에서 이어 쓰려면 기록을 파일로 받아 두었다가 새 기기에서 불러오세요. 네 가지 여행 캘린더의 기록이 한 파일에 함께 담깁니다.</p><div class="set-btns"><button class="btn" id="btnExport" type="button">기록 저장 (파일로 받기)</button><button class="btn" id="btnImport" type="button">기록 불러오기</button></div><p class="set-note kakao-note" id="kakaoNote" hidden>지금 카카오톡 안에서 보고 계십니다. 카카오톡 안에서는 파일 저장·불러오기가 안 될 수 있습니다. 카카오톡 화면의 메뉴에서 '다른 브라우저로 열기'를 누른 뒤 해 보세요.</p><p class="set-t">보기</p><div class="set-btns"><button class="btn" id="btnGuide2" type="button">사용 안내 다시 보기</button><button class="btn ph-only" id="btnTheme2" type="button">어두운 화면 켜고 끄기</button></div></div></details>
+ <p class="noprint">찜 목록은 이 브라우저에만 저장됩니다.</p><details class="settings" id="settings"><summary><strong>설정</strong><span class="fold" aria-hidden="true"></span></summary><div class="set-in"><p class="set-t">가 본 곳</p><p class="set-note">'가 봤어요'를 누른 곳: <b id="visN">0</b>곳. 기록은 <span class="devname">이 기기</span>에만 저장됩니다.</p><div class="set-btns"><label class="chk"><input type="checkbox" id="fVis"> 가 본 곳만 보기</label></div><p class="set-t">기록 옮기기</p><p class="set-note">폰을 바꾸거나 다른 기기에서 이어 쓰려면 기록을 파일로 받아 두었다가 새 기기에서 불러오세요. 네 가지 여행 캘린더의 기록이 한 파일에 함께 담깁니다.</p><div class="set-btns"><button class="btn" id="btnExport" type="button">기록 저장 (파일로 받기)</button><button class="btn" id="btnImport" type="button">기록 불러오기</button></div><p class="set-note kakao-note" id="kakaoNote" hidden>지금 카카오톡 안에서 보고 계십니다. 카카오톡 안에서는 파일 저장·불러오기가 안 될 수 있습니다. 카카오톡 화면의 메뉴에서 '다른 브라우저로 열기'를 누른 뒤 해 보세요.</p><p class="set-t guide-again">보기</p><div class="set-btns guide-again"><button class="btn" id="btnGuide2" type="button">사용 안내 다시 보기</button><button class="btn ph-only" id="btnTheme2" type="button">어두운 화면 켜고 끄기</button></div></div></details>
  <section class="credits" id="credits" aria-label="만든 사람과 저작권">
   <p class="sig">기획·제작 <b>이종언</b></p>
   <p>더 좋은 여행 정보나 바뀐 일정이 있으면 알려 주세요. <a href="mailto:cogro@naver.com">cogro@naver.com</a></p>
@@ -1272,7 +1277,7 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
   k: '트레킹',
   v: 'trekking',
   icon: '🥾',
-  label: '걷기 길'
+  label: '풍경 산책길'
  }, {
   k: '제철 음식',
   v: 'food',
@@ -1623,7 +1628,7 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
   else if (d['대분류'] === '섬 여행') extra = `<div class="c-line"><b>출발 항구</b>${val(d['출발 항구'])}</div>`;
   else extra = `<div class="c-line"><b>먹거리</b>${val(d['제철 먹거리'])}</div>`;
   return `<article class="card" id="card-${d['ID']}" tabindex="0" aria-label="${esc(d['여행지·축제'])}: 누르면 지도에서 위치 보기" style="${catStyle(d)}">
- <div class="c-top"><span class="c-cat">${c.icon} ${esc(d['대분류'])}${allMon(d)}<span class="c-id">${esc(d['ID'])}</span></span>
+ <div class="c-top"><span class="c-cat">${c.icon} ${esc(c.label||c.k)}${allMon(d)}<span class="c-id">${esc(d['ID'])}</span></span>
  <button class="heart" type="button" data-heart="${d['ID']}" aria-pressed="${saved}" aria-label="${esc(d['여행지·축제'])} 찜하기">${saved?'♥':'♡'}</button></div>
  <h3 class="c-name">${nm(d['여행지·축제'])}</h3>${addrLine(d)}
  <div class="c-region">${esc(d['지역'])} · ${esc(d['일정 유형'])}</div>
@@ -1659,7 +1664,7 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
 
  function renderTotals() {
   const t = CATS.map(c => `<span class="tot"><span class="lab-pin" aria-hidden="true">${pinSvg(c.v,18,false)}</span>${c.label||c.k} <b>${DATA.filter(d=>d['대분류']===c.k).length}</b></span>`).join('');
-  $('totals').innerHTML = `<span class="tot">여행지 <b>${DATA.filter(d=>!isFood(d)).length}</b>곳</span>` + t
+  $('totals').innerHTML = t
  }
 
  function renderMonths() {
@@ -2338,9 +2343,9 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
    if (fe) parts.push(nw(`축제 ${fe}곳`));
    if (ot) parts.push(nw(`여행지 ${ot}곳`))
   } else if (pl.length) parts.push(nw(`여행지 ${pl.length}곳`));
-  if (tr.length) parts.push(nw(`걷기 길 ${tr.length}곳`));
-  if (isle.length) parts.push(nw(`제주 ${d['대분류']==='트레킹'?'여행지':'걷기 길'} ${isle.length}곳`));
-  if (other.length) parts.push(nw(isFood(d) ? `다른 달 여행지 ${other.length}곳` : `다른 철 ${d['대분류']==='트레킹'?'축제':'걷기 길'} ${other.length}곳`));
+  if (tr.length) parts.push(nw(`풍경 산책길 ${tr.length}곳`));
+  if (isle.length) parts.push(nw(`제주 ${d['대분류']==='트레킹'?'여행지':'풍경 산책길'} ${isle.length}곳`));
+  if (other.length) parts.push(nw(isFood(d) ? `다른 달 여행지 ${other.length}곳` : `다른 철 ${d['대분류']==='트레킹'?'축제':'풍경 산책길'} ${other.length}곳`));
   if (!parts.length) return null;
   const h = same.length ? '같은 달 근처' : isle.length ? '제주에서 함께' : (isFood(d) ? '근처 여행지' : '다른 철에 함께');
   const sub = same.length ? (same.some(x => x.t === 'm60') ? '60km 안' : '40km 안') + (isle.length ? ' · 제주는 달 상관없이' : '') : isle.length ? '같은 섬, 달 상관없이' : (isFood(d) ? '40km 안, 다른 달' : '같은 시·군, 다른 달');
@@ -2382,8 +2387,8 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
   let k = 0;
   const it = x => nearItem(x, ++k);
   if (pl.length) h += `<h4 class="near-h">축제·경관·섬 <small>같은 달</small></h4><ul class="links">${pl.map(it).join('')}</ul>`;
-  if (tr.length) h += `<h4 class="near-h">걷기 길 <small>같은 달${tr.some(x=>x.t==='m60')?' · 60km까지 넓혀 찾음':''}</small></h4><ul class="links">${tr.map(it).join('')}</ul>`;
-  if (isle.length) h += `<h4 class="near-h">${d['대분류']==='트레킹'?'제주에서 함께 갈 곳':'제주 걷기 길'} <small>같은 섬 · 달 상관없이</small></h4><ul class="links">${isle.map(it).join('')}</ul>`;
+  if (tr.length) h += `<h4 class="near-h">풍경 산책길 <small>같은 달${tr.some(x=>x.t==='m60')?' · 60km까지 넓혀 찾음':''}</small></h4><ul class="links">${tr.map(it).join('')}</ul>`;
+  if (isle.length) h += `<h4 class="near-h">${d['대분류']==='트레킹'?'제주에서 함께 갈 곳':'제주 풍경 산책길'} <small>같은 섬 · 달 상관없이</small></h4><ul class="links">${isle.map(it).join('')}</ul>`;
   if (other.length) h += `<h4 class="near-h">${isFood(d)?'다른 달 근처 여행지':'다른 철에 함께'} <small>${isFood(d)?'40km 안 · 다른 달':'같은 시·군 · 다른 달'}</small></h4><ul class="links">${other.map(it).join('')}</ul>`;
   return h
  }
@@ -2722,7 +2727,7 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
   const c = CATV[d['대분류']];
   const dlg = $('dlg');
   dlg.setAttribute('style', catStyle(d));
-  $('dlgCat').innerHTML = `<span class="c-cat">${c.icon} ${esc(d['대분류'])} · ${esc(d['월'])}월<span class="c-id">${esc(d['ID'])}</span></span>`;
+  $('dlgCat').innerHTML = `<span class="c-cat">${c.icon} ${esc(c.label||c.k)} · ${esc(d['월'])}월<span class="c-id">${esc(d['ID'])}</span></span>`;
   $('dlgTitle').innerHTML = nm(d['여행지·축제']);
   syncHeart();
   let h = `<div class="badges">${badges(d)}</div>`;
@@ -2743,10 +2748,10 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
     ['날짜 안내', dateCheck(d)],
     ['문체부 지정', (isEmpty(d['문체부 지정']) ? '지정 없음' : d['문체부 지정']) + (/지정 확인 필요/.test(d['상태'] || '') ? ' (2026년 지정 기준)' : '')],
     [/^\d{4}\s*:/.test(d['근거(최근 개최)'] || '') ? '지난 개최' : '참고', pastRun(d['근거(최근 개최)'])],
-    ['테마', d['테마 태그']]
+    ['테마', String(d['테마 태그']||'').replace(/(^|;\s*)트레킹(?=;|$)/g,'$1산책')]
    ]) + `</div>`;
    h += wayBox(d);
-   if (d['대분류'] === '트레킹') h += `<div class="sec"><h3>걷기 길 정보</h3>` + kv([
+   if (d['대분류'] === '트레킹') h += `<div class="sec"><h3>산책길 정보</h3>` + kv([
     ['코스 길이', courseLen(d['거리']), true],
     ['걸리는 시간', d['걸리는 시간']],
     ['난이도', d['난이도']],
@@ -2770,7 +2775,7 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
    ]) + `</div>`;
   } {
    const NA = nearAll(d);
-   h += `<div class="sec" id="secLinks"><h3>${isFood(d)?'산지 근처 여행지':'같은 달 근처'}</h3>` + ((NA.same.length || NA.other.length || NA.isle.length) ? nearList(d) + `<button class="btn" type="button" data-nearmap="${d['ID']}" style="margin-top:10px">지도에서 선으로 잇기</button><p class="note">${isFood(d)?'대표 산지에서 같은 달 60km 안 여행지입니다. 없으면 다른 달 40km 안을 보여 줍니다. 산지 위치는 대략값입니다.':`여행지는 같은 달 40km 안입니다. ${d['대분류']==='트레킹'?'축제':'걷기 길'}은 40km 안에 없으면 60km까지 넓혀 찾고, 그래도 없으면 같은 시·군의 다른 달 것을 보여 줍니다.${isJeju(d)?' 제주는 같은 섬이라 달과 상관없이 '+(d['대분류']==='트레킹'?'제주 축제·여행지':'제주 걷기 길')+'을 함께 보여 줍니다.':''} 일부 위치는 대략값입니다.`}</p>` : '<p class="note">같은 달 40km 안에 다른 여행지가 없습니다.</p>') + `</div>`
+   h += `<div class="sec" id="secLinks"><h3>${isFood(d)?'산지 근처 여행지':'같은 달 근처'}</h3>` + ((NA.same.length || NA.other.length || NA.isle.length) ? nearList(d) + `<button class="btn" type="button" data-nearmap="${d['ID']}" style="margin-top:10px">지도에서 선으로 잇기</button><p class="note">${isFood(d)?'대표 산지에서 같은 달 60km 안 여행지입니다. 없으면 다른 달 40km 안을 보여 줍니다. 산지 위치는 대략값입니다.':`여행지는 같은 달 40km 안입니다. ${d['대분류']==='트레킹'?'축제':'풍경 산책길'}은 40km 안에 없으면 60km까지 넓혀 찾고, 그래도 없으면 같은 시·군의 다른 달 것을 보여 줍니다.${isJeju(d)?' 제주는 같은 섬이라 달과 상관없이 '+(d['대분류']==='트레킹'?'제주 축제·여행지':'제주 풍경 산책길')+'을 함께 보여 줍니다.':''} 일부 위치는 대략값입니다.`}</p>` : '<p class="note">같은 달 40km 안에 다른 여행지가 없습니다.</p>') + `</div>`
   }
   if (isFood(d)) h += `<div class="sec"><h3>근거·출처</h3>` + kv([
    ['근거', d['근거']],
@@ -3305,7 +3310,7 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
   }
  }
  const CAL = { code: 'NAT' };
- const GUIDE = [["이 캘린더는", "달마다 가기 좋은 축제, 꽃·단풍 같은 제철 경관, 섬, 걷기 길과 그달 제철 음식을 모았습니다. 서울 출발 기준이고, 자료 기준일은 2026년 12월입니다."], ["달과 조건 고르기", "위쪽 1월~12월을 누르면 그달 여행지가 나옵니다. 옆으로 밀면 다른 달이 보입니다. 축제만, 제철 음식만, 지역별로 보시려면 '조건 고르기'를 누르세요."], ["자세히 보기", "이름을 누르면 축제 일정, 찾아가는 길, 볼거리·먹거리, 같은 달 근처 여행지가 나옵니다. '목록으로'나 폰의 뒤로 버튼으로 돌아옵니다."], ["길안내", "'티맵 길안내'나 '네이버 길안내'를 누르면 행사장·여행지까지 길을 알려 줍니다. 축제 날짜는 해마다 바뀌니 가기 전에 '공식 안내 보기'로 꼭 확인하세요."], ["가 봤어요와 찜", "다녀온 곳은 자세히 보기에서 '가 봤어요'를 눌러 표시해 두세요. 이 폰에만 저장되니, 폰을 바꿀 때는 맨 아래 '설정 → 기록 저장'으로 파일을 받아 두세요. 가 보고 싶은 곳은 ♡를 눌러 찜 목록에 모아 둘 수 있습니다."], ["글자 크기와 바로가기", "가− 가+로 글자를 키울 수 있습니다. 브라우저 메뉴의 '홈 화면에 추가'를 누르면 앱처럼 바로 열 수 있습니다."]];
+ const GUIDE = [["이 캘린더는", "달마다 가기 좋은 축제, 꽃·단풍 같은 제철 경관, 섬, 풍경 산책길과 그달 제철 음식을 모았습니다. 서울 출발 기준이고, 자료 기준일은 2026년 12월입니다."], ["풍경 산책길", "풍경 산책길은 축제나 여행지에 가신 김에 가까이에서 걸어 볼 만한 길입니다. 축제나 여행지를 자세히 보시면 가까운 산책길도 함께 나옵니다. 더 길게 걷는 길은 '걷기 좋은 길' 캘린더에서 보세요."], ["달과 조건 고르기", "위쪽 1월~12월을 누르면 그달 여행지가 나옵니다. 옆으로 밀면 다른 달이 보입니다. 축제만, 제철 음식만, 지역별로 보시려면 '조건 고르기'를 누르세요."], ["자세히 보기", "이름을 누르면 축제 일정, 찾아가는 길, 볼거리·먹거리, 같은 달 근처 여행지가 나옵니다. '목록으로'나 폰의 뒤로 버튼으로 돌아옵니다."], ["길안내", "'티맵 길안내'나 '네이버 길안내'를 누르면 행사장·여행지까지 길을 알려 줍니다. 축제 날짜는 해마다 바뀌니 가기 전에 '공식 안내 보기'로 꼭 확인하세요."], ["가 봤어요와 찜", "다녀온 곳은 자세히 보기에서 '가 봤어요'를 눌러 표시해 두세요. 이 폰에만 저장되니, 폰을 바꿀 때는 맨 아래 '설정 → 기록 저장'으로 파일을 받아 두세요. 가 보고 싶은 곳은 ♡를 눌러 찜 목록에 모아 둘 수 있습니다."], ["글자 크기와 바로가기", "가− 가+로 글자를 키울 수 있습니다. 브라우저 메뉴의 '홈 화면에 추가'를 누르면 앱처럼 바로 열 수 있습니다."]];
  const NAVFIX = {};
  // ===== 폰 먼저 (전국 v8 · 서울경기 v12, 등산 v35와 같은 틀) =====
  // 장소 번호(PID): 해가 바뀌어도 같은 곳은 같은 번호. 기록은 이 번호로 저장
@@ -3767,7 +3772,7 @@ function openGuide() {
   store.guideOff = 1;
   save();
   closeGuideNow();
-  toast("사용 안내는 맨 아래 '설정'에서 다시 볼 수 있습니다.")
+  toast(isPhone() ? "사용 안내는 맨 아래 '설정'에서 다시 볼 수 있습니다." : "사용 안내는 위 오른쪽 '사용 안내' 단추로 다시 볼 수 있습니다.")
  });
  $('gPrev').addEventListener('click', () => {
   if (gi > 0) {
