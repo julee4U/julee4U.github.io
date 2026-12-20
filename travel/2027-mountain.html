@@ -1094,6 +1094,12 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
 
 /* PC: 위쪽 사용 안내 단추가 늘 보이므로 설정의 다시 보기 줄은 폰에서만 (2026-12-20) */
 @media (min-width:961px){.guide-again{display:none!important}}
+
+.ht .hw{white-space:nowrap}
+
+.byline .bl-mail{display:inline-block;white-space:nowrap;color:inherit;opacity:.78;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;-webkit-touch-callout:default;user-select:text}
+.byline .bl-mail:hover{opacity:1}
+@media print{.byline .bl-mail{text-decoration:none}}
 </style>
 </head>
 <body>
@@ -1111,8 +1117,8 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  <div class="in">
   <div>
    <p class="eyebrow">서울·경기 근교산과 전국 명산</p>
-   <h1><span class="yr">2027</span><span class="ht">등산 캘린더</span></h1>
-   <p class="byline">기획·제작 <b>이종언</b></p>
+   <h1><span class="yr">2027</span><span class="ht"><span class="hw">등산</span> <span class="hw">캘린더</span></span></h1>
+   <p class="byline">기획·제작 <b>이종언</b>&nbsp;· <a class="bl-mail" href="mailto:cogro@naver.com">cogro@naver.com</a></p>
    <p class="sub" id="heroSub"></p>
   </div>
   <div class="top-actions">
