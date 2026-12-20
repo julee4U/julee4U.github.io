@@ -1081,6 +1081,22 @@ dialog.guide .g-h,dialog.guide .g-dots,dialog.guide .g-f,dialog.guide .g-end{fle
 dialog.guide .g-b{flex:1 1 auto;min-height:0;overflow:auto}
 dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}dialog.guide .g-dots{order:3}dialog.guide .g-f{order:4}
 @media(max-width:960px){dialog.guide{max-height:86vh}}
+
+/* 사용 안내 단추와 주의 문구 (2026-12-20) */
+.top-actions .guide-btn{background:#A84A12!important;border:1px solid #A84A12!important;color:#fff!important;font-weight:700;white-space:nowrap}
+.top-actions .guide-btn:hover{background:#8E3D0E!important;border-color:#8E3D0E!important}
+.top-actions .guide-btn:focus-visible{outline:3px solid #F4A26B;outline-offset:2px}
+.top-actions .fs-ctl{order:8}.top-actions .guide-btn{order:9}
+.g-note{margin:14px 0 0;padding:8px 12px;border-radius:10px;background:#FFF4EC;border:1px solid #F1C9A9;color:#7A3409;font-size:.95em;line-height:1.6;word-break:keep-all}
+.g-note[hidden]{display:none}
+.caution{margin:14px 0 0;font-weight:700;line-height:1.6;color:inherit;word-break:keep-all}
+@media (min-width:1200px){
+ .hero .top-actions{position:absolute;top:18px;right:20px;z-index:3;width:auto;justify-content:flex-end;flex-wrap:nowrap}
+}
+@media (max-width:960px){
+ .hero .top-actions .guide-btn{position:absolute;top:10px;right:10px;z-index:3;min-height:36px;height:36px;padding:0 12px;font-size:.85rem;border-radius:999px}
+ header.hero h1,header.hero .eyebrow{padding-right:6.2rem!important}
+}
 </style>
 </head>
 <body>
@@ -1154,7 +1170,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
    </div>
   </details>
   <p class="credit">기획·제작 이종언 · 연락처 <a href="mailto:cogro@naver.com">cogro@naver.com</a> · 자료 기준일 2026년 12월</p>
-  <p class="copy">© 2026 이종언(JULEE). 이 캘린더의 구성과 내용은 저작권법의 보호를 받습니다.<br>개인적 이용과 링크 공유는 자유롭게 하실 수 있습니다. 허락 없는 복제·재배포·판매·상업적 이용은 금지합니다.<br>문의: cogro@naver.com</p>
+  <p class="caution">날짜·요금·운영 시간은 바뀔 수 있습니다. 다녀오시기 전에 공식 안내에서 꼭 확인해 주세요.</p><p class="copy">© 2026 이종언(JULEE). 이 캘린더의 구성과 내용은 저작권법의 보호를 받습니다.<br>개인적 이용과 링크 공유는 자유롭게 하실 수 있습니다. 허락 없는 복제·재배포·판매·상업적 이용은 금지합니다.<br>문의: cogro@naver.com</p>
  </footer>
 </div>
 <section class="detail" id="detail" hidden role="dialog" aria-modal="false" aria-labelledby="dTitle">
@@ -1167,7 +1183,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
 </dialog>
 <dialog class="guide" id="guideDlg" aria-labelledby="gTitle">
  <div class="g-h"><span class="g-pg" id="gPg"></span><button class="btn" id="gX" type="button">닫기</button></div>
- <div class="g-b"><h2 id="gTitle"></h2><p id="gText"></p><p class="g-copy" id="gCopy">© 2026 이종언(JULEE)</p></div>
+ <div class="g-b"><h2 id="gTitle"></h2><p id="gText"></p><p class="g-note" id="gNote">날짜·요금·운영 시간은 바뀔 수 있습니다. 다녀오시기 전에 공식 안내에서 꼭 확인해 주세요.</p><p class="g-copy" id="gCopy">© 2026 이종언(JULEE)</p></div>
  <div class="g-dots" id="gDots" aria-hidden="true"></div>
  <div class="g-f"><button class="btn" id="gPrev" type="button">이전</button><button class="btn pri" id="gNext" type="button">다음</button></div>
  <div class="g-end" id="gEnd" hidden><button class="btn" id="gNever" type="button">다시 보지 않기</button><button class="btn pri" id="gClose" type="button">닫기</button></div>
@@ -1405,7 +1421,7 @@ function renderHowto(){$('howto').innerHTML=HOWTO.map(x=>`<li>${x}</li>`).join('
 // 사용 안내
 const GUIDE=[['이 캘린더는','달마다 걷기 좋은 전국 251길을 모았습니다. 자료 기준일 2026년 12월.'],['달 고르기','위쪽 1월~12월을 누르면 그달 길이 나옵니다. 옆으로 밀면 다른 달이 보입니다. \'조건 고르기\'에서 지역과 난이도를 고를 수 있습니다.'],['자세히 보기','길 이름을 누르면 코스, 찾아가는 길, 그달 안전 안내와 준비물이 나옵니다. \'지도에 코스 선 보기\'나 \'코스 지도 보기\'로 길을 지도에서 볼 수 있습니다. \'목록으로\'나 폰의 뒤로 버튼으로 돌아옵니다.'],['길안내','\'티맵 길안내\'나 \'네이버 길안내\'를 누르면 출발점까지 길을 알려 줍니다.'],['걸었어요','다녀온 길에 \'걸었어요\'를 눌러 표시해 두세요. 이 폰에만 저장되니, 폰을 바꿀 때는 맨 아래 \'설정 → 기록 저장\'으로 파일을 받아 두세요.'],['글자 크기와 바로가기','가− 가+로 글자를 키울 수 있습니다. 브라우저 메뉴의 \'홈 화면에 추가\'를 누르면 앱처럼 바로 열 수 있습니다.']];
 let gi=0;
-function renderGuide(){const g=GUIDE[gi],last=gi===GUIDE.length-1;$('gPg').textContent=`사용 안내 ${gi+1}/${GUIDE.length}`;$('gTitle').textContent=g[0];$('gText').textContent=g[1];$('gCopy').hidden=gi!==0;
+function renderGuide(){const g=GUIDE[gi],last=gi===GUIDE.length-1;$('gPg').textContent=`사용 안내 ${gi+1}/${GUIDE.length}`;$('gTitle').textContent=g[0];$('gText').textContent=g[1];$('gCopy').hidden=gi!==0;$('gNote').hidden=gi!==0;
  $('gDots').innerHTML=GUIDE.map((_,i)=>`<span class="${i===gi?'on':''}"></span>`).join('');$('gPrev').disabled=gi===0;$('gNext').hidden=last;$('gEnd').hidden=!last;$('gPrev').style.visibility=gi===0?'hidden':''}
 function sizeGuide(){const d=document.getElementById('guideDlg');if(!d||!d.open)return;const keep=gi;d.style.height='fit-content';let mx=0;for(let i=0;i<GUIDE.length;i++){gi=i;renderGuide();mx=Math.max(mx,d.scrollHeight)}gi=keep;renderGuide();const cap=Math.floor(innerHeight*(isPhone()?0.86:0.9));if(mx>0)d.style.height=Math.min(mx,cap)+'px'}
 addEventListener('resize',()=>{const d=document.getElementById('guideDlg');if(d&&d.open)sizeGuide()});

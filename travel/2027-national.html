@@ -1120,6 +1120,23 @@ dialog.guide .g-h,dialog.guide .g-dots,dialog.guide .g-f,dialog.guide .g-end{fle
 dialog.guide .g-b{flex:1 1 auto;min-height:0;overflow:auto}
 dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}dialog.guide .g-dots{order:3}dialog.guide .g-f{order:4}
 @media(max-width:960px){dialog.guide{max-height:86vh}}
+
+/* 사용 안내 단추와 주의 문구 (2026-12-20) */
+.top-actions .guide-btn{background:#A84A12!important;border:1px solid #A84A12!important;color:#fff!important;font-weight:700;white-space:nowrap}
+.top-actions .guide-btn:hover{background:#8E3D0E!important;border-color:#8E3D0E!important}
+.top-actions .guide-btn:focus-visible{outline:3px solid #F4A26B;outline-offset:2px}
+.top-actions .fs-ctl{order:8}.top-actions .guide-btn{order:9}
+.g-note{margin:14px 0 0;padding:8px 12px;border-radius:10px;background:#FFF4EC;border:1px solid #F1C9A9;color:#7A3409;font-size:.95em;line-height:1.6;word-break:keep-all}
+.g-note[hidden]{display:none}
+.caution{margin:14px 0 0;font-weight:700;line-height:1.6;color:inherit;word-break:keep-all}
+@media (min-width:1200px){
+ .hero .top-actions{position:absolute;top:18px;right:20px;z-index:3;width:auto;justify-content:flex-end;flex-wrap:nowrap}
+}
+@media (max-width:960px){
+ .hero .top-actions .guide-btn{position:absolute;top:10px;right:10px;z-index:3;min-height:36px;height:36px;padding:0 12px;font-size:.85rem;border-radius:999px}
+ header.hero h1,header.hero .eyebrow{padding-right:6.2rem!important}
+}
+.fld[hidden],.chk[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1167,10 +1184,10 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
    <label class="fld">지역(시도)<select id="fSido"><option value="">전체</option></select></label>
    <label class="fld">일정 유형<select id="fStay"><option value="">전체</option><option>당일</option><option>당일·1박</option><option>1박</option><option>2박 이상</option></select></label>
    <label class="fld">자가용 시간(추정)<select id="fCar"><option value="">전체</option><option value="a">2시간 이내</option><option value="b">2~3시간</option><option value="c">3~4시간</option><option value="d">4시간 넘음</option><option value="n">시간 정보 없음(항공·배·대중교통)</option></select></label>
-   <label class="fld">날짜<select id="fDate"><option value="">전체</option><option value="확정">확정만</option><option value="예상">예상(2026년 기준)</option><option value="없음">날짜 없음(제철·상시)</option></select></label>
+   <label class="fld" hidden>날짜<select id="fDate"><option value="">전체</option><option value="확정">확정만</option><option value="예상">예상(2026년 기준)</option><option value="없음">날짜 없음(제철·상시)</option></select></label>
   </div>
   <div class="frow frow3">
-   <label class="chk"><input type="checkbox" id="fConf"> 축제·행사 확정만 보기</label>
+   <label class="chk" hidden><input type="checkbox" id="fConf"> 축제·행사 확정만 보기</label>
    <button class="btn reset" id="btnReset" type="button">초기화</button>
   </div>
  </section>
@@ -1201,8 +1218,8 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  <strong>읽는 법</strong>
  <ul>
   <li class="pin-key">지도 핀: <span><i data-pin="festival" data-w="16"></i>축제·행사(폭죽)</span> <span><i data-pin="seasonal" data-w="16"></i>제철·경관(꽃)</span> <span><i data-pin="island" data-w="16"></i>섬 여행(배)</span> <span><i data-pin="trekking" data-w="16"></i>걷기 길(발자국)</span> <span><i data-pin="food" data-w="16"></i>제철 음식(숟가락·포크)</span></li>
-  <li>자료 기준일은 2026년 12월입니다. 2027년 일정이 아직 발표되지 않은 축제·행사는 2026년 일정을 넣었고, 2027년 날짜가 발표된 곳에만 '2027 확정'을 붙였습니다. 이동 시간과 혼잡도는 서울 출발 기준 추정값입니다.</li>
-  <li>날짜가 '예상'인 축제는 해마다 열리는 때를 보고 짐작한 것입니다. 올해 날짜는 가기 전에 공식 안내에서 확인하세요.</li>
+  <li>자료 기준일은 2026년 12월입니다. 2027년 일정이 아직 발표되지 않은 축제·행사는 2026년 일정을 넣었습니다. 이동 시간과 혼잡도는 서울 출발 기준 추정값입니다.</li>
+  <li>몇몇 축제는 해마다 열리는 때를 보고 날짜를 짐작했습니다. 올해 날짜는 가기 전에 공식 안내에서 확인하세요.</li>
   <li>섬 배편은 날씨로 결항될 수 있습니다. 배편·날짜·탐방로 통제는 출발 전에 공식 누리집에서 확인하세요.</li>
   <li>주요 출처: 문화체육관광부 문화관광축제, 한국관광공사, 각 지자체 누리집, 두루누비·국립공원공단·산림청, 해양수산부 이달의 수산물. 곳마다 출처는 자세히 보기에 있습니다.</li>
  </ul>
@@ -1210,7 +1227,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  <section class="credits" id="credits" aria-label="만든 사람과 저작권">
   <p class="sig">기획·제작 <b>이종언</b></p>
   <p>더 좋은 여행 정보나 바뀐 일정이 있으면 알려 주세요. <a href="mailto:cogro@naver.com">cogro@naver.com</a></p>
-  <p class="copy">© 2026 이종언(JULEE). 이 캘린더의 구성과 내용은 저작권법의 보호를 받습니다.<br>개인적 이용과 링크 공유는 자유롭게 하실 수 있습니다. 허락 없는 복제·재배포·판매·상업적 이용은 금지합니다.<br>문의: cogro@naver.com</p>
+  <p class="caution">날짜·요금·운영 시간은 바뀔 수 있습니다. 다녀오시기 전에 공식 안내에서 꼭 확인해 주세요.</p><p class="copy">© 2026 이종언(JULEE). 이 캘린더의 구성과 내용은 저작권법의 보호를 받습니다.<br>개인적 이용과 링크 공유는 자유롭게 하실 수 있습니다. 허락 없는 복제·재배포·판매·상업적 이용은 금지합니다.<br>문의: cogro@naver.com</p>
   <p class="note">지도 자료: 시·도 경계와 주변 나라 윤곽 Natural Earth(퍼블릭 도메인) · 지도 프로그램 Leaflet(BSD-2 라이선스) · 자세한 지도 © OpenStreetMap 기여자. 주요 도시 위치는 표시용 대략값입니다.</p>
  </section>
 </footer>
@@ -1220,7 +1237,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
 <dialog id="savedDlg" aria-labelledby="savedTitle"><div class="dlg-head"><h2 id="savedTitle">찜 목록</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnCsv" type="button">CSV 내려받기</button><button class="btn" id="btnClear" type="button">전체 비우기</button><button class="btn" id="savedClose" type="button">닫기</button></div></div><div class="dlg-body" id="savedBody"></div></dialog>
 <dialog class="guide" id="guideDlg" aria-labelledby="gTitle">
  <div class="g-h"><span class="g-pg" id="gPg"></span><button class="btn" id="gX" type="button">닫기</button></div>
- <div class="g-b"><h2 id="gTitle"></h2><p id="gText"></p><p class="g-copy" id="gCopy">© 2026 이종언(JULEE)</p></div>
+ <div class="g-b"><h2 id="gTitle"></h2><p id="gText"></p><p class="g-note" id="gNote">날짜·요금·운영 시간은 바뀔 수 있습니다. 다녀오시기 전에 공식 안내에서 꼭 확인해 주세요.</p><p class="g-copy" id="gCopy">© 2026 이종언(JULEE)</p></div>
  <div class="g-dots" id="gDots" aria-hidden="true"></div>
  <div class="g-f"><button class="btn" id="gPrev" type="button">이전</button><button class="btn pri" id="gNext" type="button">다음</button></div>
  <div class="g-end" id="gEnd" hidden><button class="btn" id="gNever" type="button">다시 보지 않기</button><button class="btn pri" id="gClose" type="button">닫기</button></div>
@@ -1454,7 +1471,7 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
   }
   const b = [];
   const k = dateKind(d);
-  if (k === '확정') b.push('<span class="bd ok">2027 확정</span>');
+  if (k === '확정') b.push('');
 
   if (hasChk(d)) b.push('');
   if ((d['상태'] || '').includes('예약제')) b.push('<span class="bd">예약제</span>');
@@ -1471,7 +1488,7 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
    w(0, d['근거 종류'] === '공식 선정' ? '<span class="bd ok">해수부 이달의 수산물</span>' : '<span class="bd est">일반 제철 정보</span>');
    if (hasChk(d)) w(2, '')
   } else {
-   if (dateKind(d) === '확정') w(0, '<span class="bd ok">2027 확정</span>');
+   if (dateKind(d) === '확정') w(0, '');
    if (hasChk(d)) w(2, '');
    if ((d['상태'] || '').includes('예약제')) w(3, '<span class="bd">예약제</span>');
    if (!isEmpty(d['문체부 지정'])) w(4, '<span class="bd must">문체부 지정</span>')
@@ -1505,7 +1522,7 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
   else if (ds.includes('제철')) t = '날짜 없음 · 제철 시기에 맞춰 가는 곳';
   else t = ds || '정보 없음';
   if (/예약제/.test(st)) t += ' · 예약해야 함(방법은 공식 안내에서)';
-  return t
+  return t.replace(/^(확정|예상) · /, '')
  }
 
  function whenLine(d) {
@@ -3594,7 +3611,7 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
   $('gPg').textContent = `사용 안내 ${gi+1}/${GUIDE.length}`;
   $('gTitle').textContent = g[0];
   $('gText').textContent = g[1];
-  $('gCopy').hidden = gi !== 0;
+  $('gCopy').hidden = gi !== 0;$('gNote').hidden=gi!==0;
   $('gDots').innerHTML = GUIDE.map((_, i) => `<span class="${i===gi?'on':''}"></span>`).join('');
   $('gPrev').disabled = gi === 0;
   $('gPrev').style.visibility = gi === 0 ? 'hidden' : '';
