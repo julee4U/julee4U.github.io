@@ -42,6 +42,7 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 .in-kakao .kakao{display:block}.in-kakao .normal{display:none}
 .kakao h2{font-size:17px;font-weight:700;color:#6b4f00;line-height:1.45}
 .kakao p{margin-top:6px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.free{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--ink);word-break:keep-all}.free b{color:var(--forest)}.kakao .free{margin:8px 0 0}.box .free{grid-column:1/-1}
 .kakao .btn{margin-top:12px}
 .kakao .btn.sub{background:#fffdf6}
 .kakao .how{margin-top:12px;padding-top:10px;border-top:1px solid #e3d3a4;font-size:14px}
@@ -67,6 +68,7 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 <section class="kakao" aria-label="카카오톡에서 여셨나요">
 <h2>카카오톡 안에서는 Claude 로그인이 되지 않을 수 있습니다.</h2>
 <p>크롬이나 삼성 인터넷, 사파리 같은 다른 브라우저로 열어 주세요.</p>
+<p class="free">Claude를 처음 쓰시는 분은 <b>무료로 가입</b>하신 뒤 바로 쓰실 수 있습니다.</p>
 <a class="btn main" id="ext" href="kakaotalk://web/openExternal?url=https%3A%2F%2Fclaude.ai%2Fartifact%2FSq5BGfsseLgBW8oCWBBGyo" data-fit><span>다른 브라우저로 열기</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
 <button type="button" class="btn sub copy" data-fit><span>주소 복사</span></button>
 <p class="how" id="how-android"><b>안드로이드:</b> 오른쪽 위 ⋮ 를 누르고 <b>다른 브라우저로 열기</b>를 고르세요.</p>
@@ -74,6 +76,7 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 </section>
 
 <section class="box normal">
+<p class="free">Claude를 처음 쓰시는 분은 <b>무료로 가입</b>하신 뒤 바로 쓰실 수 있습니다.</p>
 <a class="btn main" id="open" href="https://claude.ai/artifact/Sq5BGfsseLgBW8oCWBBGyo" target="_blank" rel="noopener noreferrer" data-fit><span>생각의 서재 열기</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
 <button type="button" class="btn sub copy" data-fit><span>주소 복사</span></button>
 </section>
@@ -96,7 +99,10 @@ var url="https://claude.ai/artifact/Sq5BGfsseLgBW8oCWBBGyo";var t;function notif
 async function copy(){try{await navigator.clipboard.writeText(url);notify("주소를 복사했습니다. 다른 브라우저 주소창에 붙여 넣으세요.")}catch(e){window.prompt("주소를 복사하세요.",url)}}
 document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",copy)});
 /* 카카오톡 외부 열기가 안 되는 안드로이드에서는 크롬 등으로 넘기는 다른 길을 씁니다 */
-var ext=document.getElementById("ext");ext.addEventListener("click",function(){if(android){setTimeout(function(){if(!document.hidden)location.href="intent://claude.ai/artifact/Sq5BGfsseLgBW8oCWBBGyo#Intent;scheme=https;end"},1200)}});
+var ext=document.getElementById("ext");var backup=null,left=false;
+function cancel(){left=true;if(backup){clearTimeout(backup);backup=null}}
+document.addEventListener("visibilitychange",function(){if(document.hidden)cancel()});window.addEventListener("pagehide",cancel);
+ext.addEventListener("click",function(){left=false;if(backup)clearTimeout(backup);if(android){backup=setTimeout(function(){backup=null;if(!left&&!document.hidden)location.href="intent://claude.ai/artifact/Sq5BGfsseLgBW8oCWBBGyo#Intent;scheme=https;end"},2000)}});
 })();
 (function(){function over(el){return el.scrollWidth>el.clientWidth+0.5}
 function fit(){var els=document.querySelectorAll("[data-fit]");for(var i=0;i<els.length;i++){var el=els[i],k=1;el.style.setProperty("--k","1");while(over(el)&&k>0.62){k=Math.round((k-0.02)*100)/100;el.style.setProperty("--k",String(k))}}}
