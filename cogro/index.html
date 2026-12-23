@@ -391,13 +391,15 @@ const now = new Date().getMonth() + 1;
 $('thisMonth').href = BASE + '2027-national.html?m=' + now;
 $('months').innerHTML = Array.from({length:12}, (_, i) => `<a href="${BASE}2027-national.html?m=${i + 1}"${i + 1 === now ? ' class="now" aria-current="true"' : ''}>${i + 1}월</a>`).join('') + '<p class="months-cap">달을 누르면 전국 여행 캘린더가 그달로 열립니다</p>';
 // font size
-const FZ = [0.9, 1, 1.12, 1.25];
-let fi = 1;
-try { const s = parseInt(localStorage.getItem('cogro-fz'), 10); if (s >= 0 && s < FZ.length) fi = s; } catch (e) {}
-const applyFz = () => { document.documentElement.style.setProperty('--fz', FZ[fi]); try { localStorage.setItem('cogro-fz', fi); } catch (e) {} };
-applyFz();
-$('fzDown').addEventListener('click', () => { if (fi > 0) { fi--; applyFz(); } });
-$('fzUp').addEventListener('click', () => { if (fi < FZ.length - 1) { fi++; applyFz(); } });
+const FZ = [0.8, 0.9, 1, 1.12, 1.25];
+// 폰(좁은 화면)은 처음에 한 단계 작게(0.9), 컴퓨터는 1
+let fi = (window.matchMedia && matchMedia('(max-width: 600px)').matches) ? 1 : 2;
+// 글자 크기는 고른 사람만 값(배율)으로 저장합니다. 예전 단계 번호 저장값('cogro-fz')은 쓰지 않습니다.
+try { localStorage.removeItem('cogro-fz'); const v = parseFloat(localStorage.getItem('cogro-fzv')); const k = FZ.indexOf(v); if (k >= 0) fi = k; } catch (e) {}
+const applyFz = save => { document.documentElement.style.setProperty('--fz', FZ[fi]); if (save) { try { localStorage.setItem('cogro-fzv', String(FZ[fi])); } catch (e) {} } };
+applyFz(false);
+$('fzDown').addEventListener('click', () => { if (fi > 0) { fi--; applyFz(true); } });
+$('fzUp').addEventListener('click', () => { if (fi < FZ.length - 1) { fi++; applyFz(true); } });
 // copy
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 2400); };
 $('copyMail').addEventListener('click', async () => {
