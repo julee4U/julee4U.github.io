@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="이종언(JULEE)">
 <meta name="copyright" content="© 2026 이종언(JULEE)">
-<title>2027 월별 국내 여행 캘린더 (238곳·제철 음식 41가지)</title>
+<title>2027 전국 여행 캘린더 (238곳·제철 음식 41가지)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -678,6 +678,39 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 
+
+/* v-dbox: 자세히 보기 칸을 걷기·등산 캘린더처럼 칸별 바탕색·테두리·번호 원으로 */
+details.fsec.bx{margin:0 0 14px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--bx-l);background:var(--bx-bg);break-inside:avoid}
+.badges+details.fsec.bx,.offwrap+details.fsec.bx{margin-top:var(--space-4)}
+details.fsec.bx>summary.sec-h{margin:0;min-height:44px;gap:8px;cursor:pointer}
+details.fsec.bx[open]>summary.sec-h{margin-bottom:8px}
+details.fsec.bx>summary.sec-h h3{border-bottom:0;padding-bottom:0;color:var(--bx-ink);font-size:1.05rem}
+.bx-n{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:var(--bx-ink);color:var(--surface-container-low);font-size:.9rem;font-weight:700}
+.bx-pri{--bx-ink:var(--primary);--bx-bg:var(--primary-container)}
+.bx-way{--bx-ink:var(--on-surface);--bx-bg:var(--surface-container)}
+.bx-move{--bx-ink:var(--cat-festival);--bx-bg:var(--cat-festival-tint)}
+.bx-walk{--bx-ink:var(--cat-trekking);--bx-bg:var(--cat-trekking-tint)}
+.bx-isle{--bx-ink:var(--cat-island);--bx-bg:var(--cat-island-tint)}
+.bx-see{--bx-ink:var(--cat-seasonal);--bx-bg:var(--cat-seasonal-tint)}
+.bx-food{--bx-ink:var(--cat-food);--bx-bg:var(--cat-food-tint)}
+.bx-src{--bx-ink:var(--on-surface-variant);--bx-bg:var(--background)}
+.bx-pri{--bx-l:#AEBFCF}
+.bx-way{--bx-l:#AEB0B2}
+.bx-move{--bx-l:#E9BBA8}
+.bx-walk{--bx-l:#D5C5B6}
+.bx-isle{--bx-l:#A8CDD7}
+.bx-see{--bx-l:#BFD0A9}
+.bx-food{--bx-l:#CAB2F1}
+.bx-src{--bx-l:#C4C7CC}
+[data-theme="dark"] .bx-pri{--bx-l:#46627B}
+[data-theme="dark"] .bx-way{--bx-l:#76797E}
+[data-theme="dark"] .bx-move{--bx-l:#7B4937}
+[data-theme="dark"] .bx-walk{--bx-l:#695644}
+[data-theme="dark"] .bx-isle{--bx-l:#286683}
+[data-theme="dark"] .bx-see{--bx-l:#4D6935}
+[data-theme="dark"] .bx-food{--bx-l:#595084}
+[data-theme="dark"] .bx-src{--bx-l:#545B64}
+.c-gorow{width:100%;justify-content:flex-end;margin-top:2px}.c-go{font-weight:800;color:var(--primary);font-size:var(--text-sm)}
 </style>
 <script>
 /* @preserve
@@ -1158,7 +1191,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  </svg>
  <div class="top-row">
   <div class="hero-title">
-   <p class="eyebrow">월별 국내 여행 캘린더</p>
+   <p class="eyebrow">전국 여행 캘린더</p>
    <h1><span class="yr">2027</span><span class="ht">열두 달, <span class="hw">축제·</span><span class="hw">제철·</span><span class="hw">섬·</span><span class="hw">풍경 산책길</span></span></h1>
    <p class="byline">기획·제작 <b>이종언</b>&nbsp;· <a class="bl-mail" href="mailto:cogro@naver.com">cogro@naver.com</a></p>
    <p class="sub hero-sub">여행지 238곳 · 달마다 제철 음식 41가지 · 서울 출발 기준 · 자료 기준일 2026년 12월</p>
@@ -1637,7 +1670,7 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
  <button class="heart" type="button" data-heart="${d['ID']}" aria-pressed="${saved}" aria-label="${esc(d['여행지·축제'])} 찜하기">${saved?'♥':'♡'}</button></div>
  <h3 class="c-name">${nm(d['여행지·축제'])}</h3>${addrLine(d)}
  <div class="c-region">${esc(d['지역'])} · ${esc(d['일정 유형'])}</div>
- <div class="c-line c-when">${whenLine(d)}</div>
+ <div class="c-line c-when">${whenLine(d)}</div><div class="c-gorow ph-only"><span class="c-go" aria-hidden="true">자세히 ›</span></div>
  <div class="c-line"><b>교통</b>${val(moveText(d))}</div>
  ${extra}
 ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" type="button" data-open="${d['ID']}">자세히 보기</button></div></article>`
@@ -1652,7 +1685,7 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
  <button class="heart" type="button" data-heart="${d['ID']}" aria-pressed="${saved}" aria-label="${esc(d['여행지·축제'])} 찜하기">${saved?'♥':'♡'}</button></div>
  <h3 class="c-name">${nm(d['여행지·축제'])}</h3>${addrLine(d)}
  <div class="c-region">대표 산지 ${esc(d['지역'])}</div>
- <div class="c-line c-when"><b>먹기 좋은 때</b>${val(d['먹기 좋은 기간'])}</div>
+ <div class="c-line c-when"><b>먹기 좋은 때</b>${val(d['먹기 좋은 기간'])}</div><div class="c-gorow ph-only"><span class="c-go" aria-hidden="true">자세히 ›</span></div>
  <div class="c-line"><b>고른 이유</b>${val(d['고른 이유'])}</div><div class="c-line"></div>${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" type="button" data-open="${d['ID']}">자세히 보기</button></div></article>`
  }
 
@@ -3531,12 +3564,18 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
    const h3 = s.querySelector(':scope > h3');
    if (!h3) return;
    const det = document.createElement('details');
-   det.className = s.className + ' fsec';
+   const tt = h3.textContent;
+   const bk = /^기본/.test(tt) ? 'pri' : /^찾아가기/.test(tt) ? 'way' : /^(가는 길|이동)/.test(tt) ? 'move' : /^(산책길|걷기 길)/.test(tt) ? 'walk' : /^섬/.test(tt) ? 'isle' : /^볼거리/.test(tt) ? 'see' : /^제철/.test(tt) ? 'food' : /^산지 근처/.test(tt) ? 'isle' : /근처/.test(tt) ? 'food' : /출처/.test(tt) ? 'src' : 'pri';
+   det.className = s.className + ' fsec bx bx-' + bk;
    if (s.id) det.id = s.id;
    const open = !ph || i === 0 || s.classList.contains('box-way') || (focus === 'links' && s.id === 'secLinks');
    if (open) det.open = true;
    const sm = document.createElement('summary');
    sm.className = 'sec-h';
+   const nb = document.createElement('span');
+   nb.className = 'bx-n';
+   nb.textContent = String(i + 1);
+   sm.appendChild(nb);
    sm.appendChild(h3);
    const f = document.createElement('span');
    f.className = 'fold';
@@ -3835,7 +3874,7 @@ function openGuide() {
  });
  // ===== 폰 먼저 끝 =====
  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
- document.documentElement.setAttribute('data-theme', store.theme || (prefersDark ? 'dark' : 'light'));
+ document.documentElement.setAttribute('data-theme', store.theme || 'light');
  $('btnTheme').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '라이트 모드' : '다크 모드';
  initControls();
  fillLegendPins();
