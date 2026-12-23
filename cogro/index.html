@@ -166,6 +166,7 @@ h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
 .pubbox .steps li{background:var(--mist)}
 .maker .role{font-weight:700;color:var(--teal);margin-top:4px}
 .maker h2{font-size:clamp(1.5rem,3vw,2rem)}
+@media(max-width:600px){.hero h1{font-size:1.85rem}h2{font-size:1.45rem}.maker h2{font-size:1.35rem}}
 /* maker */
 .maker{display:flex;gap:24px;align-items:center;margin-top:26px}
 .maker img{width:120px;height:150px;object-fit:cover;border-radius:16px;flex:none}
@@ -391,11 +392,12 @@ const now = new Date().getMonth() + 1;
 $('thisMonth').href = BASE + '2027-national.html?m=' + now;
 $('months').innerHTML = Array.from({length:12}, (_, i) => `<a href="${BASE}2027-national.html?m=${i + 1}"${i + 1 === now ? ' class="now" aria-current="true"' : ''}>${i + 1}월</a>`).join('') + '<p class="months-cap">달을 누르면 전국 여행 캘린더가 그달로 열립니다</p>';
 // font size
-const FZ = [0.8, 0.9, 1, 1.12, 1.25];
-// 폰(좁은 화면)은 처음에 한 단계 작게(0.9), 컴퓨터는 1
-let fi = (window.matchMedia && matchMedia('(max-width: 600px)').matches) ? 1 : 2;
-// 글자 크기는 고른 사람만 값(배율)으로 저장합니다. 예전 단계 번호 저장값('cogro-fz')은 쓰지 않습니다.
-try { localStorage.removeItem('cogro-fz'); const v = parseFloat(localStorage.getItem('cogro-fzv')); const k = FZ.indexOf(v); if (k >= 0) fi = k; } catch (e) {}
+// 폰(좁은 화면): 0.8·0.85·0.9·1 네 단계, 처음 0.85 / 컴퓨터: 0.8·0.9·1·1.12·1.25, 처음 1
+const PHONE = !!(window.matchMedia && matchMedia('(max-width: 600px)').matches);
+const FZ = PHONE ? [0.8, 0.85, 0.9, 1] : [0.8, 0.9, 1, 1.12, 1.25];
+let fi = PHONE ? 1 : 2;
+// 글자 크기는 고른 사람만 값(배율)으로 저장합니다. 저장값이 이 화면 단계에 없으면 가장 가까운 단계로 맞춥니다(폰에서 1보다 크면 1).
+try { localStorage.removeItem('cogro-fz'); const v = parseFloat(localStorage.getItem('cogro-fzv')); if (!isNaN(v)) { let best = 0; FZ.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(FZ[best] - v)) best = i; }); fi = best; } } catch (e) {}
 const applyFz = save => { document.documentElement.style.setProperty('--fz', FZ[fi]); if (save) { try { localStorage.setItem('cogro-fzv', String(FZ[fi])); } catch (e) {} } };
 applyFz(false);
 $('fzDown').addEventListener('click', () => { if (fi > 0) { fi--; applyFz(true); } });
