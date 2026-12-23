@@ -80,6 +80,13 @@ h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
 .card p{color:var(--muted)}
 .card .btn{margin-top:auto;align-self:flex-start}
 @media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}.card .btn{align-self:stretch}}
+.card.photo{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(201,216,230,.35);background:#0e1a2c;min-height:230px}
+.card.photo::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg) center/cover no-repeat}
+.card.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,22,42,.55) 0%,rgba(8,22,42,.78) 60%,rgba(8,22,42,.9) 100%)}
+.card.photo h3{color:#fff}
+.card.photo p{color:#e7eef5;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.card.photo .count{color:var(--sun)}
+.card.photo .btn.dark{background:var(--sun);color:var(--ink)}
 .how{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none}
 .how li{background:#fff;border-radius:16px;padding:16px 18px;border:1px solid var(--line);font-size:1rem}
 .how b{display:block;color:var(--ink);margin-bottom:2px}
@@ -358,10 +365,10 @@ footer a{color:#cfe0ee}
 {
 const BASE = 'https://julee4u.github.io/travel/';
 const CALS = [
- {t:'월별 국내 여행 캘린더', d:'축제, 제철 음식, 섬, 풍경 산책길까지 전국 여행지를 달별로 모았습니다. 당일부터 1~2박 여행까지.', n:'여행지 238곳 · 제철 음식 41가지', f:'2027-national.html'},
- {t:'서울·경기·인천 당일 나들이 캘린더', d:'지하철과 버스로 다녀오는 가까운 나들이. 달마다, 주마다 고를 수 있습니다.', n:'나들이 177곳', f:'2027-seoul.html'},
- {t:'등산 캘린더', d:'서울·경기 근교산과 전국 명산을 계절에 맞춰 골랐습니다. 코스마다 난이도를 함께 적었습니다.', n:'72개 산 · 75코스', f:'2027-mountain.html'},
- {t:'걷기 좋은 길 캘린더', d:'전국의 둘레길, 숲길, 바닷가 길. 달마다 걷기 좋은 코스를 골랐습니다.', n:'251코스', f:'2027-trekking.html'}
+ {t:'월별 국내 여행 캘린더', d:'축제, 제철 음식, 섬, 풍경 산책길까지 전국 여행지를 달별로 모았습니다. 당일부터 1~2박 여행까지.', n:'여행지 238곳 · 제철 음식 41가지', f:'2027-national.html', img:'img/cal-national.jpg'},
+ {t:'서울·경기·인천 당일 나들이 캘린더', d:'지하철과 버스로 다녀오는 가까운 나들이. 달마다, 주마다 고를 수 있습니다.', n:'나들이 177곳', f:'2027-seoul.html', img:'img/cal-seoul.jpg'},
+ {t:'등산 캘린더', d:'서울·경기 근교산과 전국 명산을 계절에 맞춰 골랐습니다. 코스마다 난이도를 함께 적었습니다.', n:'72개 산 · 75코스', f:'2027-mountain.html', img:'img/cal-mountain.jpg'},
+ {t:'걷기 좋은 길 캘린더', d:'전국의 둘레길, 숲길, 바닷가 길. 달마다 걷기 좋은 코스를 골랐습니다.', n:'251코스', f:'2027-trekking.html', img:'img/cal-trekking.jpg'}
 ];
 const PREP = [
  ['책 사양 (판형, 제본, 용지, 날개)','시중 에세이집의 판형·글꼴·여백 관행을 조사해 안을 받고, 저자가 결정했습니다.','교보 화면의 \'가격 책정 미리보기\'에서 쪽수에 따른 책등 두께와 최소 정가'],
@@ -372,7 +379,7 @@ const PREP = [
  ['판권 쪽','교보에서 내려받은 판권 샘플에 맞춰 형식을 정리했습니다.','판권의 발행일과 교보 시스템 출간일을 같게']
 ];
 const $ = id => document.getElementById(id);
-$('cards').innerHTML = CALS.map(c => `<article class="card"><h3>${c.t}</h3><p class="count">${c.n}</p><p>${c.d}</p><a class="btn dark sm" href="${BASE + c.f}">캘린더 열기</a></article>`).join('');
+$('cards').innerHTML = CALS.map(c => `<article class="card photo" style="--bg:url('${c.img}')"><h3>${c.t}</h3><p class="count">${c.n}</p><p>${c.d}</p><a class="btn dark sm" href="${BASE + c.f}">캘린더 열기</a></article>`).join('');
 $('prep').innerHTML = PREP.map(p => `<article><h3>${p[0]}</h3><div><span class="lbl">AI와 함께 한 일</span><p>${p[1]}</p></div><div class="chk"><span class="lbl">직접 확인할 것</span><p>${p[2]}</p></div></article>`).join('');
 const now = new Date().getMonth() + 1;
 $('thisMonth').href = BASE + '2027-national.html?m=' + now;
