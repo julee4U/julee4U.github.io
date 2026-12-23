@@ -46,6 +46,7 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 .kakao .btn{margin-top:12px}
 .kakao .btn.sub{background:#fffdf6}
 .kakao .how{margin-top:12px;padding-top:10px;border-top:1px solid #e3d3a4;font-size:14px}
+.alt{margin-top:10px}.alt summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14.5px;font-weight:600;color:#6b4f00}.alt summary::-webkit-details-marker{display:none}.alt summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}.alt[open] summary::after{transform:rotate(45deg)}.alt .btn.sub{margin-top:4px}
 .kakao .how b{color:#6b4f00;font-weight:700}
 .back{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-top:22px;padding:0 2px;border-top:1px solid var(--line);color:var(--forest);font-size:15px;font-weight:600}
 .credit{text-align:center;margin-top:16px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.34em;color:var(--tag)}
@@ -70,9 +71,11 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 <p>크롬이나 삼성 인터넷, 사파리 같은 다른 브라우저로 열어 주세요.</p>
 <p class="free">Claude를 처음 쓰시는 분은 <b>무료로 가입</b>하신 뒤 바로 쓰실 수 있습니다.</p>
 <a class="btn main" id="ext" href="kakaotalk://web/openExternal?url=https%3A%2F%2Fclaude.ai%2Fartifact%2FSq5BGfsseLgBW8oCWBBGyo" data-fit><span>다른 브라우저로 열기</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+<details class="alt"><summary>열리지 않을 때</summary>
 <button type="button" class="btn sub copy" data-fit><span>주소 복사</span></button>
 <p class="how" id="how-android"><b>안드로이드:</b> 오른쪽 위 ⋮ 를 누르고 <b>다른 브라우저로 열기</b>를 고르세요.</p>
 <p class="how" id="how-ios"><b>아이폰:</b> 오른쪽 아래 ⋯ 또는 공유 단추를 누르고 <b>Safari로 열기</b>를 고르세요.</p>
+</details>
 </section>
 
 <section class="box normal">
@@ -98,6 +101,7 @@ if(kakao){document.documentElement.classList.add("in-kakao");
 var url="https://claude.ai/artifact/Sq5BGfsseLgBW8oCWBBGyo";var t;function notify(m){var el=document.getElementById("toast");el.textContent=m;el.hidden=false;clearTimeout(t);t=setTimeout(function(){el.hidden=true},4200)}
 async function copy(){try{await navigator.clipboard.writeText(url);notify("주소를 복사했습니다. 다른 브라우저 주소창에 붙여 넣으세요.")}catch(e){window.prompt("주소를 복사하세요.",url)}}
 document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",copy)});
+document.querySelectorAll("details.alt").forEach(function(d){d.addEventListener("toggle",function(){window.dispatchEvent(new Event("resize"))})});
 /* 카카오톡 외부 열기가 안 되는 안드로이드에서는 크롬 등으로 넘기는 다른 길을 씁니다 */
 var ext=document.getElementById("ext");var backup=null,left=false;
 function cancel(){left=true;if(backup){clearTimeout(backup);backup=null}}
