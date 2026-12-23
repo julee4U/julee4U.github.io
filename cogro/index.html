@@ -38,7 +38,7 @@ p{margin:0}
 .fz{display:flex;gap:4px;flex:none}
 .fz button{width:44px;height:38px;border-radius:99px;border:1px solid #2e4c6a;background:transparent;color:#fff;font:700 .95rem var(--sans);cursor:pointer}
 .fz button:focus-visible,.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-@media(max-width:720px){.top .wrap{flex-wrap:wrap;gap:6px 10px;padding-top:6px;padding-bottom:4px}.brand{order:1;flex:1}.fz{order:2}.nav{order:3;flex-basis:100%;margin:0 -10px}}
+@media(max-width:720px){.top .wrap{flex-wrap:wrap;gap:6px 10px;padding-top:6px;padding-bottom:4px}.brand{order:1;flex:1}.fz{order:2}.nav{order:3;flex-basis:100%;margin:0 -10px;gap:2px;justify-content:space-between}.nav a{padding:8px 7px}}
 /* buttons */
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:14px 26px;border-radius:99px;font-weight:700;font-size:1.05rem;line-height:1.3;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;text-align:center}
@@ -167,6 +167,7 @@ h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
 .maker img{width:120px;height:150px;object-fit:cover;border-radius:16px;flex:none}
 .maker .nm{font-size:1.3rem;font-weight:800;color:var(--ink)}
 .maker p{color:var(--muted);margin-top:6px;max-width:34em}
+@media(max-width:720px){.maker{flex-direction:column;align-items:center;gap:16px;margin-top:18px}.maker img{width:132px;height:165px}.maker>div{width:100%;text-align:center}.maker>div p{max-width:none}.maker>div p:not(.role){text-align:left;margin-top:12px}}
 /* contact */
 .mail{font-size:1.35rem;font-weight:800;color:var(--ink);margin-top:16px;display:block}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:1rem;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:30}
@@ -181,7 +182,7 @@ footer a{color:#cfe0ee}
  <div class="wrap">
   <a class="brand" href="#top">이종언<span>·cogro</span></a>
   <nav class="nav" aria-label="바로가기">
-   <a href="#calendars">캘린더</a><a href="#think">생각의 서재</a><a href="#book">저서</a><a href="#contact">문의</a>
+   <a href="#maker">소개</a><a href="#calendars">여행 캘린더</a><a href="#think">생각의 서재</a><a href="#book">저서</a><a href="#contact">문의</a>
   </nav>
   <div class="fz" role="group" aria-label="글자 크기">
    <button type="button" id="fzDown" aria-label="글자 작게">가−</button><button type="button" id="fzUp" aria-label="글자 크게">가+</button>
@@ -203,6 +204,20 @@ footer a{color:#cfe0ee}
    <p class="small">서울 출발 기준 · 자료 기준일 2026년 12월</p>
   </div>
   <div class="months" id="months" aria-label="달을 골라 전국 여행 캘린더 열기"></div>
+ </div>
+</section>
+
+<section class="block" id="maker" aria-labelledby="makerTitle">
+ <div class="wrap">
+  <span class="eyebrow">소개</span>
+  <div class="maker">
+   <img src="img/profile.jpg" alt="이종언 사진" width="640" height="800" loading="lazy">
+   <div>
+    <h2 id="makerTitle">이종언</h2>
+    <p class="role">『다시 묻는 자리』 저자</p>
+    <p>30년 넘게 기업과 사회적경제 현장에서 여러 직책을 맡았고, 산업현장교수, 서울시 시민참여예산위원, 주민자치위원으로도 활동했습니다. 지금은 시니어 AI 리터러시에 관심을 두고, 생활에 필요한 정보를 알기 쉽게 정리해 전하고 있습니다.</p>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -326,21 +341,7 @@ footer a{color:#cfe0ee}
 </section>
 
 
-<section class="block" id="maker" aria-labelledby="makerTitle">
- <div class="wrap">
-  <span class="eyebrow">캘린더 제작</span>
-  <div class="maker">
-   <img src="img/profile.jpg" alt="이종언 사진" width="640" height="800" loading="lazy">
-   <div>
-    <h2 id="makerTitle">이종언</h2>
-    <p class="role">『다시 묻는 자리』 저자</p>
-    <p>30년 넘게 기업과 사회적경제 현장에서 여러 직책을 맡았고, 산업현장교수, 서울시 시민참여예산위원, 주민자치위원으로도 활동했습니다. 지금은 시니어 AI 리터러시에 관심을 두고, 생활에 필요한 정보를 알기 쉽게 정리해 전하고 있습니다.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="block alt" id="contact" aria-label="문의">
+<section class="block" id="contact" aria-label="문의">
  <div class="wrap">
   <span class="eyebrow">문의</span>
   <p class="intro">캘린더에서 잘못된 정보를 보셨거나, 궁금한 점이 있으시면 메일로 알려 주세요. 확인한 뒤 고쳐 두겠습니다.</p>
