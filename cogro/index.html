@@ -36,7 +36,9 @@ p{margin:0}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;text-decoration:none;color:#c9d8e6;font-size:.95rem;font-weight:600;padding:8px 10px;border-radius:99px}
 .nav a:hover,.nav a:focus-visible{background:#19354f;color:#fff}
-.fz{display:flex;gap:4px;flex:none}
+.fz{display:flex;gap:4px;flex:none;align-items:center}
+.fz .fzn{min-width:2.4em;text-align:center;color:#fff;opacity:.9;font:600 .8rem var(--sans);white-space:nowrap}
+.fz button:disabled{opacity:.35;cursor:default}
 .fz button{width:44px;height:38px;border-radius:99px;border:1px solid #2e4c6a;background:transparent;color:#fff;font:700 .95rem var(--sans);cursor:pointer}
 .fz button:focus-visible,.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media(max-width:720px){.top .wrap{flex-wrap:wrap;gap:6px 10px;padding-top:6px;padding-bottom:4px}.brand{order:1;flex:1}.fz{order:2}.nav{order:3;flex-basis:100%;margin:0 -10px;gap:2px;justify-content:space-between}.nav a{padding:8px 7px}}
@@ -191,7 +193,7 @@ footer a{color:#cfe0ee}
    <a href="#maker">소개</a><a href="#calendars">여행 캘린더</a><a href="#think">생각의 서재</a><a href="#book">저서</a><a href="#contact">문의</a>
   </nav>
   <div class="fz" role="group" aria-label="글자 크기">
-   <button type="button" id="fzDown" aria-label="글자 작게">가−</button><button type="button" id="fzUp" aria-label="글자 크게">가+</button>
+   <button type="button" id="fzDown" aria-label="글자 작게">가−</button><span class="fzn" id="fzNow" aria-live="polite"></span><button type="button" id="fzUp" aria-label="글자 크게">가+</button>
   </div>
  </div>
 </header>
@@ -392,13 +394,14 @@ const now = new Date().getMonth() + 1;
 $('thisMonth').href = BASE + '2027-national.html?m=' + now;
 $('months').innerHTML = Array.from({length:12}, (_, i) => `<a href="${BASE}2027-national.html?m=${i + 1}"${i + 1 === now ? ' class="now" aria-current="true"' : ''}>${i + 1}월</a>`).join('') + '<p class="months-cap">달을 누르면 전국 여행 캘린더가 그달로 열립니다</p>';
 // font size
-// 폰(좁은 화면): 0.8·0.85·0.9·1 네 단계, 처음 0.85 / 컴퓨터: 0.8·0.9·1·1.12·1.25, 처음 1
+// 폰(좁은 화면): 다섯 단계 약 13.5·14.5·15.5·16.7·18px, 처음 3/5 (생각의 서재와 같은 틀) / 컴퓨터: 0.8·0.9·1·1.12·1.25, 처음 1
 const PHONE = !!(window.matchMedia && matchMedia('(max-width: 600px)').matches);
-const FZ = PHONE ? [0.8, 0.85, 0.9, 1] : [0.8, 0.9, 1, 1.12, 1.25];
-let fi = PHONE ? 1 : 2;
-// 글자 크기는 고른 사람만 값(배율)으로 저장합니다. 저장값이 이 화면 단계에 없으면 가장 가까운 단계로 맞춥니다(폰에서 1보다 크면 1).
-try { localStorage.removeItem('cogro-fz'); const v = parseFloat(localStorage.getItem('cogro-fzv')); if (!isNaN(v)) { let best = 0; FZ.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(FZ[best] - v)) best = i; }); fi = best; } } catch (e) {}
-const applyFz = save => { document.documentElement.style.setProperty('--fz', FZ[fi]); if (save) { try { localStorage.setItem('cogro-fzv', String(FZ[fi])); } catch (e) {} } };
+const FZ = PHONE ? [0.75, 0.806, 0.861, 0.928, 1] : [0.8, 0.9, 1, 1.12, 1.25];
+let fi = 2;
+// 고른 단계만 새 키(cogro-fz5)에 저장합니다. 예전 키는 지워 모두 처음 크기로 시작합니다.
+const FZKEY = PHONE ? 'cogro-fz5m' : 'cogro-fz5p';
+try { localStorage.removeItem('cogro-fz'); localStorage.removeItem('cogro-fzv'); const v = parseInt(localStorage.getItem(FZKEY), 10); if (v >= 0 && v < FZ.length) fi = v; } catch (e) {}
+const applyFz = save => { document.documentElement.style.setProperty('--fz', FZ[fi]); $('fzNow').textContent = (fi + 1) + '/' + FZ.length; $('fzDown').disabled = fi === 0; $('fzUp').disabled = fi === FZ.length - 1; if (save) { try { localStorage.setItem(FZKEY, String(fi)); } catch (e) {} } };
 applyFz(false);
 $('fzDown').addEventListener('click', () => { if (fi > 0) { fi--; applyFz(true); } });
 $('fzUp').addEventListener('click', () => { if (fi < FZ.length - 1) { fi++; applyFz(true); } });
