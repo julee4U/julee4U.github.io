@@ -46,6 +46,7 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 .kakao .btn{margin-top:12px}
 .kakao .btn.sub{background:#fffdf6}
 .kakao .how{margin-top:12px;padding-top:10px;border-top:1px solid #e3d3a4;font-size:14px}
+.cphint{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink);word-break:keep-all}.box .cphint{grid-column:1/-1}.alt .cphint{margin-top:4px}
 .alt{margin-top:10px}.alt summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14.5px;font-weight:600;color:#6b4f00}.alt summary::-webkit-details-marker{display:none}.alt summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}.alt[open] summary::after{transform:rotate(45deg)}.alt .btn.sub{margin-top:4px}
 .kakao .how b{color:#6b4f00;font-weight:700}
 .back{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-top:22px;padding:0 2px;border-top:1px solid var(--line);color:var(--forest);font-size:15px;font-weight:600}
@@ -53,7 +54,7 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 16px;border-radius:10px;max-width:calc(100% - 30px);width:max-content;box-shadow:0 4px 22px #0003;z-index:9;font-size:14px;background:var(--forest);color:#fff}.toast[hidden]{display:none}
 @media(min-width:760px){body{padding:48px 24px;display:flex;align-items:center;justify-content:center}.page{width:min(100%,640px);margin:0;padding:0 40px 34px;border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:0 2px 4px #1b2c2410,0 24px 60px #1b2c2426;overflow:hidden}.mast{margin:0 -40px;padding:18px 40px}.mast .mark{font-size:15px}.mast .kind{font-size:14px}.hero{padding-top:34px}.en{font-size:13px}.hero h1{--fs:40px}.hero .line{--fs:26px;margin-top:10px}.hero .body{font-size:17px;margin-top:14px}.box{margin-top:26px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:10px;background:#eef3ee;box-shadow:none}.btn{--fs:17px;min-height:56px}.box .btn.sub{margin-top:0;min-height:56px;width:auto;padding:0 24px}.notes{margin-top:18px;background:transparent;border:0;padding:0}.notes li{font-size:15.5px}.back{font-size:16px;margin-top:26px}.btn,.back{transition:background .15s,border-color .15s}.btn.main:hover{background:var(--forest2)}.btn.sub:hover{background:#eef3ee}}
 @media(max-width:374px){.page{padding:0 14px 24px}.mast{margin:0 -14px;padding:12px 14px}}
-@media(min-width:900px){.box.normal{display:block}.box.normal .copy{display:none}}
+@media(min-width:900px){.box.normal{display:block}.box.normal .copy,.box.normal .cphint{display:none}}
 </style>
 </head>
 <body>
@@ -72,6 +73,7 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 <p class="free">Claude를 처음 쓰시는 분은 <b>무료로 가입</b>하신 뒤 바로 쓰실 수 있습니다.</p>
 <a class="btn main" id="ext" href="kakaotalk://web/openExternal?url=https%3A%2F%2Fclaude.ai%2Fartifact%2FSq5BGfsseLgBW8oCWBBGyo" data-fit><span>다른 브라우저로 열기</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
 <details class="alt"><summary>열리지 않을 때</summary>
+<p class="cphint">'열기'가 안 될 때: 주소를 복사해 크롬이나 삼성 인터넷 주소창에 붙여 넣으세요.</p>
 <button type="button" class="btn sub copy" data-fit><span>주소 복사</span></button>
 <p class="how" id="how-android"><b>안드로이드:</b> 오른쪽 위 ⋮ 를 누르고 <b>다른 브라우저로 열기</b>를 고르세요.</p>
 <p class="how" id="how-ios"><b>아이폰:</b> 오른쪽 아래 ⋯ 또는 공유 단추를 누르고 <b>Safari로 열기</b>를 고르세요.</p>
@@ -81,6 +83,7 @@ body{color:var(--ink);background:var(--bg);min-height:100vh}
 <section class="box normal">
 <p class="free">Claude를 처음 쓰시는 분은 <b>무료로 가입</b>하신 뒤 바로 쓰실 수 있습니다.</p>
 <a class="btn main" id="open" href="https://claude.ai/artifact/Sq5BGfsseLgBW8oCWBBGyo" target="_blank" rel="noopener noreferrer" data-fit><span>생각의 서재 열기</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+<p class="cphint">'열기'가 안 될 때: 주소를 복사해 크롬이나 삼성 인터넷 주소창에 붙여 넣으세요.</p>
 <button type="button" class="btn sub copy" data-fit><span>주소 복사</span></button>
 </section>
 
