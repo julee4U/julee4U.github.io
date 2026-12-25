@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이종언·cogro | 2027 여행 캘린더</title>
-<meta name="claude:search" content="달마다 갈 곳을 모은 2027 여행 캘린더 네 가지(서울·수도권 나들이, 전국 여행, 걷기 좋은 길, 등산)를 소개하는 개인 홈페이지입니다. 캘린더를 골라 열고, 생각의 서재와 에세이 『다시 묻는 자리』, AI로 출판 과정을 쉽게 하는 방법을 볼 수 있습니다. 짙은 남색 첫 화면과 노란 단추, 흰 바탕 카드로 된 휴대폰 우선 웹사이트입니다.">
+<meta name="claude:search" content="달마다 갈 곳을 모은 2027 여행 캘린더 네 가지(서울·수도권 나들이, 전국 여행, 걷기 좋은 길, 등산)를 소개하는 개인 홈페이지입니다. 캘린더를 골라 열고, 생각의 서재와 에세이 『다시 묻는 자리』, 책 속 이야기를 옮긴 만화, AI로 출판 과정을 쉽게 하는 방법을 볼 수 있습니다. 짙은 남색 첫 화면과 노란 단추, 흰 바탕 카드로 된 휴대폰 우선 웹사이트입니다.">
 <meta name="description" content="달마다 갈 곳을 한 장의 캘린더로. 눌러서 확인해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://julee4u.github.io/cogro/">
@@ -130,12 +130,18 @@ h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
 .book img{width:100%;height:auto;border-radius:6px;box-shadow:0 16px 40px rgba(13,31,51,.22)}
 .book .sub{font-weight:700;color:var(--ink2);font-size:1.15rem}
 .book .txt p+p{margin-top:14px}
+.book .txt .pubdate{margin-top:4px;font-size:.95rem;color:var(--muted)}
 .parts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px}
 .parts li{border-left:4px solid var(--teal-soft);padding:2px 0 2px 14px;font-size:1rem}
 .parts b{color:var(--ink)}
 .facts{margin-top:20px;font-size:.98rem;color:var(--muted)}
 .btns.book-btns{margin-top:22px}
-@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr);gap:26px}.book img{max-width:240px}.btns.book-btns .btn{flex:1 1 auto}}
+@media(max-width:760px){.book{grid-template-columns:minmax(0,1fr);gap:26px}.book img{max-width:240px}.btns.book-btns .btn{font-size:.98rem;padding:13px 6px}}
+.btns.book-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:30em}
+.btns.book-btns .btn{padding:13px 8px;white-space:nowrap}
+.btn.comic-btn{display:block;width:100%;max-width:30em;margin-top:10px;background:var(--teal);color:#fff;padding:13px 8px}
+.btn.comic-btn:hover{background:#0b6670}
+@media(max-width:760px){.btns.book-btns .btn{font-size:.95rem;padding:13px 4px;letter-spacing:-.02em}}
 /* publish guide */
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;font-size:.98rem;font-weight:600;color:var(--ink)}
@@ -158,6 +164,7 @@ h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
 .pubbox h3{font-size:1.35rem}
 .pubbox .lead1{font-weight:700;color:var(--ink2);margin-top:8px}
 .pubbox>p{margin-top:8px;color:var(--muted);max-width:44em}
+.fold-lead{margin-top:6px;color:var(--muted);max-width:44em}
 .more{margin-top:16px}
 .more summary{display:inline-block;list-style:none;cursor:pointer;font-weight:700;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:10px 20px;font-size:.98rem}
 .more summary::-webkit-details-marker{display:none}
@@ -295,22 +302,23 @@ footer a{color:#cfe0ee}
    <img src="img/cover.jpg" alt="『다시 묻는 자리』 표지" width="720" height="1022" loading="lazy">
    <div class="txt">
     <p class="sub">정답이 아니라 적답을 찾는 스물다섯 편의 물음</p>
+    <p class="pubdate">2026년 11월 발간</p>
     <p>글은 대신 써 줄 수 있어도, 어떤 물음을 품고 살아갈지는 누구도 대신 써 줄 수 없습니다. 기업과 사회적경제, 지역의 일을 해 온 저자가 스물다섯 개의 물음을 엮은 인문 에세이입니다.</p>
     <ul class="toc" aria-label="차례"><li>사람을 마주하는 자리</li><li>판단이 갈리는 자리</li><li>시대가 지나가는 자리</li><li>삶이 깊어지는 자리</li><li>인공지능을 마주하는 자리</li></ul>
-    <p class="facts">종이책 2026년 11월(교보문고, 207쪽) · 전자책 2026년 11월(유페이퍼)</p>
     <div class="btns book-btns">
-     <a class="btn sun" href="https://product.kyobobook.co.kr/detail/S000221944017">교보문고에서 보기</a>
-     <a class="btn line" href="https://juleetee.upaper.kr/content/1229861">유페이퍼에서 전자책 보기</a>
+     <a class="btn sun" href="https://product.kyobobook.co.kr/detail/S000221944017">종이책 (교보문고)</a>
+     <a class="btn line" href="https://juleetee.upaper.kr/content/1229861">전자책 (유페이퍼)</a>
     </div>
+    <a class="btn dark comic-btn" href="comics/index.html">책 속 이야기, 만화로 보기</a>
    </div>
   </div>
   <div class="pubbox" id="publish">
    <h3>AI로 출판 과정 쉽게 하기</h3>
    <p class="lead1">원고는 저자가 썼고, 책으로 내는 준비는 AI와 함께 했습니다.</p>
-   <p>판형과 용지 정하기, 원고를 책 모양으로 앉히기, 표지와 날개 문구, 판매 페이지 소개글까지, 출판 플랫폼이 요구하는 자료를 AI의 도움으로 갖췄습니다. <span class="bq o">『</span>다시 묻는 자리<span class="bq c">』</span>를 종이책(교보문고 바로출판 POD)과 전자책(유페이퍼)으로 낸 실제 과정입니다.</p>
    <details class="more">
     <summary>자세히 보기</summary>
     <div class="more-body">
+  <p class="fold-lead">판형과 용지 정하기, 원고를 책 모양으로 앉히기, 표지와 날개 문구, 판매 페이지 소개글까지, 출판 플랫폼이 요구하는 자료를 AI의 도움으로 갖췄습니다. <span class="bq o">『</span>다시 묻는 자리<span class="bq c">』</span>를 종이책(교보문고 바로출판 POD)과 전자책(유페이퍼)으로 낸 실제 과정입니다.</p>
 
   <h4 class="sub-h">종이책: 교보문고 바로출판 POD</h4>
   <ol class="steps"><li>사양 정하기</li><li>본문 PDF 만들기</li><li>표지 PDF 만들기</li><li>책 정보 입력</li><li>판매 신청</li></ol>
