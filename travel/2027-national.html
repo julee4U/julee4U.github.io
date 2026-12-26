@@ -1176,6 +1176,14 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
 
 .ht .hw{white-space:nowrap}
 
+/* v21 (2026-12-26) 폰: 제목 둘째 줄 한 줄 고정, 사용 안내 상자 높이 고정 */
+@media (max-width:960px){
+ header.hero .eyebrow{min-height:36px;display:flex;align-items:center}
+ header.hero h1{padding-right:0!important;font-size:var(--text-lg);font-size:min(var(--text-lg),calc((100vw - 64px) / 12.2))}
+ header.hero h1 .hsub{display:block;white-space:nowrap}
+}
+dialog.guide .g-b{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
 .byline .bl-mail{display:inline-block;white-space:nowrap;color:inherit;opacity:.78;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;-webkit-touch-callout:default;user-select:text}
 .byline .bl-mail:hover{opacity:1}
 @media print{.byline .bl-mail{text-decoration:none}}
@@ -1192,7 +1200,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  <div class="top-row">
   <div class="hero-title">
    <p class="eyebrow">전국 여행 캘린더</p>
-   <h1><span class="yr">2027</span><span class="ht">열두 달, <span class="hw">축제·</span><span class="hw">제철·</span><span class="hw">섬·</span><span class="hw">풍경 산책길</span></span></h1>
+   <h1><span class="yr">2027</span><span class="ht">열두 달, <span class="hsub"><span class="hw">축제·</span><span class="hw">제철·</span><span class="hw">섬·</span><span class="hw">풍경 산책길</span></span></span></h1>
    <p class="byline">기획·제작 <b>이종언</b>&nbsp;· <a class="bl-mail" href="mailto:cogro@naver.com">cogro@naver.com</a></p>
    <p class="sub hero-sub">여행지 238곳 · 달마다 제철 음식 41가지 · 서울 출발 기준 · 자료 기준일 2026년 12월</p>
   </div>
@@ -1378,6 +1386,21 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
  let fsIdx = FSV.indexOf(+prefs.fs);
  if (fsIdx < 0) fsIdx = store.fs === 'm' ? 0 : store.fs === 'xl' ? 2 : 1;
 
+ function fitTitle() {
+  try {
+   const h1 = document.querySelector('header.hero h1'),
+    sub = h1 && h1.querySelector('.hsub');
+   if (!sub) return;
+   h1.style.fontSize = '';
+   if (getComputedStyle(sub).display !== 'block') return;
+   const cw = sub.clientWidth, sw = sub.scrollWidth;
+   if (cw > 0 && sw > cw + 0.5) {
+    const fs = parseFloat(getComputedStyle(h1).fontSize) || 16;
+    h1.style.fontSize = Math.max(11, Math.floor(fs * cw / sw * 0.98 * 10) / 10) + 'px'
+   }
+  } catch (e) {}
+ }
+
  function applyFs(i, user) {
   fsIdx = Math.max(0, Math.min(4, i));
   const h = document.documentElement;
@@ -1390,6 +1413,8 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
    up = document.getElementById('fsUp');
   if (dn) dn.disabled = fsIdx === 0;
   if (up) up.disabled = fsIdx === 4;
+  fitTitle();
+  if (typeof sizeGuide === 'function') sizeGuide();
   if (user) {
    prefs.fs = FSV[fsIdx];
    ls.set(PKEY, prefs);
@@ -3679,11 +3704,36 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
   $('gPrev').disabled = gi === 0;
   $('gPrev').style.visibility = gi === 0 ? 'hidden' : '';
   $('gNext').hidden = last;
-  $('gEnd').hidden = !last
+  $('gEnd').hidden = !last;
+  const gb = document.querySelector('#guideDlg .g-b');
+  if (gb) gb.scrollTop = 0
  }
 
- function sizeGuide(){const d=document.getElementById('guideDlg');if(!d||!d.open)return;const keep=gi;d.style.height='fit-content';let mx=0;for(let i=0;i<GUIDE.length;i++){gi=i;renderGuide();mx=Math.max(mx,d.scrollHeight)}gi=keep;renderGuide();const cap=Math.floor(innerHeight*(isPhone()?0.86:0.9));if(mx>0)d.style.height=Math.min(mx,cap)+'px'}
-addEventListener('resize',()=>{const d=document.getElementById('guideDlg');if(d&&d.open)sizeGuide()});
+ function sizeGuide() {
+  const d = document.getElementById('guideDlg');
+  if (!d || !d.open) return;
+  const b = d.querySelector('.g-b');
+  const keep = gi, top = b ? b.scrollTop : 0;
+  const part = s => { const e = d.querySelector(s); return e && !e.hidden ? e.offsetHeight : 0 };
+  let mx = 0;
+  for (let i = 0; i < GUIDE.length; i++) {
+   gi = i;
+   renderGuide();
+   const hh = part('.g-h') + (b ? b.scrollHeight : 0) + part('.g-dots') + part('.g-f') + part('.g-end');
+   mx = Math.max(mx, hh)
+  }
+  gi = keep;
+  renderGuide();
+  if (b) b.scrollTop = top;
+  const vh = (window.visualViewport && visualViewport.height) || innerHeight;
+  const cap = Math.floor(vh * (isPhone() ? 0.86 : 0.9));
+  if (mx > 0) { d.style.height = Math.min(Math.ceil(mx) + 2, cap) + 'px'; d.style.maxHeight = cap + 'px' }
+ }
+ addEventListener('resize', () => { fitTitle(); sizeGuide() });
+ if (window.visualViewport) visualViewport.addEventListener('resize', sizeGuide);
+ addEventListener('load', () => { fitTitle(); sizeGuide() });
+ try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitTitle(); sizeGuide() }) } catch (e) {}
+ try { if (document.fonts) document.fonts.addEventListener('loadingdone', () => { fitTitle(); sizeGuide() }) } catch (e) {}
 function openGuide() {
   gi = 0;
   renderGuide();
