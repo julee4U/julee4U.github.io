@@ -1221,6 +1221,16 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
 .byline .bl-mail{display:inline-block;white-space:nowrap;color:inherit;opacity:.78;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;-webkit-touch-callout:default;user-select:text}
 .byline .bl-mail:hover{opacity:1}
 @media print{.byline .bl-mail{text-decoration:none}}
+
+/* v29 (2026-12-26, 전국 v22와 같은 모양) 제목 세 줄(2027 / 달마다 주마다, / 전철 타고 가는 나들이), 사용 안내 상자 높이 고정 */
+header.hero h1 .ht .hline{display:block;white-space:nowrap}
+@media (max-width:960px){
+ header.hero .eyebrow{min-height:36px;display:flex;align-items:center}
+ header.hero h1{padding-right:0!important;font-size:var(--text-lg);font-size:min(var(--text-lg),calc((100vw - 64px) / 11.2));line-height:1.3}
+ header.hero h1 .yr{display:block;margin:0;font-size:1.2em;line-height:1.15}
+ header.hero h1 .ht{display:block;margin:2px 0 0}
+}
+dialog.guide .g-b{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -1250,7 +1260,7 @@ dialog.guide .g-h{order:0}dialog.guide .g-b{order:1}dialog.guide .g-end{order:2}
  <div class="top-row">
   <div class="hero-title">
    <p class="eyebrow">서울·수도권 나들이 캘린더</p>
-   <h1><span class="yr">2027</span><span class="ht">달마다 주마다, 전철 타고 가는 나들이</span></h1>
+   <h1><span class="yr">2027</span><span class="ht"><span class="hline">달마다 주마다,</span><span class="hline">전철 타고 가는 나들이</span></span></h1>
    <p class="byline">기획·제작 <b>이종언</b>&nbsp;· <a class="bl-mail" href="mailto:cogro@naver.com">cogro@naver.com</a></p>
    <p class="sub hero-sub">나들이 177곳 · 서울 출발 당일 · 지하철·버스 · 자료 기준일 2026년 12월</p>
   </div>
@@ -1439,6 +1449,21 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
  let fsIdx = FSV.indexOf(+prefs.fs);
  if (fsIdx < 0) fsIdx = store.fs === 'm' ? 0 : store.fs === 'xl' ? 2 : 1;
 
+ function fitTitle() {
+  try {
+   const h1 = document.querySelector('header.hero h1');
+   if (!h1) return;
+   const ls2 = h1.querySelectorAll('.hline');
+   h1.style.fontSize = '';
+   let r = 1;
+   ls2.forEach(e => { if (getComputedStyle(e).display === 'block') { const cw = e.clientWidth, sw = e.scrollWidth; if (cw > 0 && sw > cw + 0.5) r = Math.min(r, cw / sw) } });
+   if (r < 1) {
+    const fs = parseFloat(getComputedStyle(h1).fontSize) || 16;
+    h1.style.fontSize = Math.max(11, Math.floor(fs * r * 0.98 * 10) / 10) + 'px'
+   }
+  } catch (e) {}
+ }
+
  function applyFs(i, user) {
   fsIdx = Math.max(0, Math.min(4, i));
   const h = document.documentElement;
@@ -1451,6 +1476,8 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
    up = document.getElementById('fsUp');
   if (dn) dn.disabled = fsIdx === 0;
   if (up) up.disabled = fsIdx === 4;
+  fitTitle();
+  if (typeof sizeGuide === 'function') sizeGuide();
   if (user) {
    prefs.fs = FSV[fsIdx];
    ls.set(PKEY, prefs);
@@ -3297,7 +3324,7 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
   }
  }
  const CAL = { code: 'SEO' };
- const GUIDE = [["이 캘린더는", "서울·경기·인천에서 전철·버스로 다녀오는 당일 나들이를 달마다, 주마다 모았습니다. 서울시청 출발 기준이고, 자료 기준일은 2026년 12월입니다."], ["걷기 길", "걷기 길은 가까운 둘레길·옛길을 지하철로 다녀오는 당일 코스입니다. 전국의 긴 길은 '걷기 좋은 길' 캘린더에서 보세요."], ["달·주와 조건 고르기", "위쪽 1월~12월을 누르면 그달 나들이가 나오고, 그 아래에서 주를 고를 수 있습니다. 옆으로 밀면 다른 달이 보입니다. 분류나 이동 시간으로 고르시려면 '조건 고르기'를 누르세요."], ["자세히 보기", "이름을 누르면 일정, 가는 길(지하철역·버스), 볼거리·비용, 같은 달 근처 나들이가 나옵니다. '목록으로'나 폰의 뒤로 버튼으로 돌아옵니다."], ["가는 길", "'가까운 지하철역'을 보고 전철로 가시면 됩니다. 차로 가실 때는 '티맵 길안내'나 '네이버 길안내'를 누르세요. 행사 날짜는 가기 전에 '홈페이지 보기'로 꼭 확인하세요."], ["경로우대 무료 전철", "만 65세 이상은 우대용 교통카드로 수도권 전철을 무료로 탈 수 있습니다. 전철만으로 갈 수 있는 곳에는 '경로우대 전철 무료' 표시가 있습니다. '조건 고르기'에서 '경로우대 무료 전철만으로 가는 곳'에 표시하면 그런 곳만 나옵니다. 버스와 ITX·KTX는 요금을 냅니다."], ["가 봤어요와 찜", "다녀온 곳은 자세히 보기에서 '가 봤어요'를 눌러 표시해 두세요. 이 폰에만 저장되니, 폰을 바꿀 때는 맨 아래 '설정 → 기록 저장'으로 파일을 받아 두세요. 가 보고 싶은 곳은 ♡를 눌러 찜 목록에 모아 둘 수 있습니다."], ["글자 크기와 바로가기", "가− 가+로 글자를 키울 수 있습니다. 브라우저 메뉴의 '홈 화면에 추가'를 누르면 앱처럼 바로 열 수 있습니다."]];
+ const GUIDE = [["이 캘린더는", "서울·경기·인천에서 전철·버스로 다녀오는 당일 나들이를 달마다, 주마다 모았습니다. 서울시청 출발 기준이고, 자료 기준일은 2026년 12월입니다."], ["걷기 길", "걷기 길은 가까운 둘레길·옛길을 지하철로 다녀오는 당일 코스입니다. 전국의 긴 길은 '걷기 좋은 길' 캘린더에서 보세요."], ["달·주와 조건 고르기", "위쪽 1월~12월을 누르면 그달 나들이가 나오고, 그 아래에서 주를 고를 수 있습니다. 옆으로 밀면 다른 달이 보입니다. 분류나 이동 시간으로 고르시려면 '조건 고르기'를 누르세요."], ["자세히 보기", "이름을 누르면 일정, 가는 길(지하철역·버스), 볼거리·비용, 같은 달 근처 나들이가 나옵니다. '목록으로'나 폰의 뒤로 버튼으로 돌아옵니다."], ["가는 길", "'가까운 지하철역'을 보고 전철로 가시면 됩니다. 차로 가실 때는 '티맵 길안내'나 '네이버 길안내'를 누르세요. 행사 날짜는 가기 전에 '홈페이지 보기'로 꼭 확인하세요."], ["경로우대 무료 전철", "만 65세 이상은 우대용 교통카드로 수도권 전철을 무료로 탈 수 있습니다. 전철만으로 갈 수 있는 곳에는 '경로우대 전철 무료' 표시가 있습니다. '조건 고르기'에서 '경로우대 무료 전철만으로 가는 곳'에 표시하면 그런 곳만 나옵니다. 버스와 ITX·KTX는 요금을 냅니다."], ["가 봤어요와 찜", "다녀온 곳은 자세히 보기에서 '가 봤어요'를 눌러 표시해 두세요. 이 폰에만 저장되니, 폰을 바꿀 때는 맨 아래 '설정 → 기록 저장'으로 파일을 받아 두세요. 가 보고 싶은 곳은 ♡를 눌러 찜 목록에 모아 둘 수 있습니다. 폰과 PC는 기록이 따로 저장되고, 같은 폰이라도 카카오톡에서 열 때와 크롬·삼성 인터넷에서 열 때는 따로 저장됩니다. 늘 같은 곳에서 여시면 기록이 이어집니다."], ["글자 크기와 바로가기", "가− 가+로 글자를 키울 수 있습니다. 브라우저 메뉴의 '홈 화면에 추가'를 누르면 앱처럼 바로 열 수 있습니다."]];
  const NAVFIX = {"딸기원 정류장(구리)": "구리 딸기원"};
  // ===== 폰 먼저 (전국 v8 · 서울경기 v12, 등산 v35와 같은 틀) =====
  // 장소 번호(PID): 해가 바뀌어도 같은 곳은 같은 번호. 기록은 이 번호로 저장
@@ -3614,11 +3641,36 @@ ${badgeSlots(d)}${nearBlock(d,NS)}<div class="c-actions"><button class="btn" typ
   $('gPrev').disabled = gi === 0;
   $('gPrev').style.visibility = gi === 0 ? 'hidden' : '';
   $('gNext').hidden = last;
-  $('gEnd').hidden = !last
+  $('gEnd').hidden = !last;
+  const gb = document.querySelector('#guideDlg .g-b');
+  if (gb) gb.scrollTop = 0
  }
 
- function sizeGuide(){const d=document.getElementById('guideDlg');if(!d||!d.open)return;const keep=gi;d.style.height='fit-content';let mx=0;for(let i=0;i<GUIDE.length;i++){gi=i;renderGuide();mx=Math.max(mx,d.scrollHeight)}gi=keep;renderGuide();const cap=Math.floor(innerHeight*(isPhone()?0.86:0.9));if(mx>0)d.style.height=Math.min(mx,cap)+'px'}
-addEventListener('resize',()=>{const d=document.getElementById('guideDlg');if(d&&d.open)sizeGuide()});
+ function sizeGuide() {
+  const d = document.getElementById('guideDlg');
+  if (!d || !d.open) return;
+  const b = d.querySelector('.g-b');
+  const keep = gi, top = b ? b.scrollTop : 0;
+  const part = s => { const e = d.querySelector(s); return e && !e.hidden ? e.offsetHeight : 0 };
+  let mx = 0;
+  for (let i = 0; i < GUIDE.length; i++) {
+   gi = i;
+   renderGuide();
+   const hh = part('.g-h') + (b ? b.scrollHeight : 0) + part('.g-dots') + part('.g-f') + part('.g-end');
+   mx = Math.max(mx, hh)
+  }
+  gi = keep;
+  renderGuide();
+  if (b) b.scrollTop = top;
+  const vh = (window.visualViewport && visualViewport.height) || innerHeight;
+  const cap = Math.floor(vh * (isPhone() ? 0.86 : 0.9));
+  if (mx > 0) { d.style.height = Math.min(Math.ceil(mx) + 2, cap) + 'px'; d.style.maxHeight = cap + 'px' }
+ }
+ addEventListener('resize', () => { fitTitle(); sizeGuide() });
+ if (window.visualViewport) visualViewport.addEventListener('resize', sizeGuide);
+ addEventListener('load', () => { fitTitle(); sizeGuide() });
+ try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitTitle(); sizeGuide() }) } catch (e) {}
+ try { if (document.fonts) document.fonts.addEventListener('loadingdone', () => { fitTitle(); sizeGuide() }) } catch (e) {}
 function openGuide() {
   gi = 0;
   renderGuide();
