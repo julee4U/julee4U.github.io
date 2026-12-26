@@ -1133,6 +1133,30 @@ dialog.guide .g-b h2{font-size:1.3rem}
 dialog.guide .g-b p{font-size:.94rem;line-height:1.65}
 @media (max-width:960px){dialog.guide{max-height:calc(100vh - 24px)}}
 dialog.guide .g-b{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* v46 = 1226c 공통 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header.hero .byline{white-space:nowrap}
+/* 2·3 이름표 (서울 v31 공통 값): 테두리·바탕 없이 글자만, 아래 12px */
+header.hero .eyebrow{display:block!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;margin:0 0 12px!important;font-size:.8rem!important;font-weight:700!important;letter-spacing:.02em!important;line-height:1.4!important;color:inherit!important;opacity:.8;white-space:nowrap!important}
+/* 6 가−/가+ 모양 = 전국 v23 */
+.top-actions .fs-ctl{display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-radius:0;padding:0}
+.top-actions .fs-ctl .btn{min-width:44px;min-height:44px;height:44px;padding:0 12px;justify-content:center;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.875rem;font-weight:700}
+.top-actions .fs-ctl .btn:disabled{opacity:.45;cursor:not-allowed}
+.top-actions .fs-ctl .fs-lbl{min-width:4.5em;text-align:center;font-size:.875rem}
+@media (max-width:960px){
+ /* 2·3 이름표: 글자만, 한 줄 다 씀, 아래 12px */
+ header.hero .byline{font-size:.78rem}
+ header.hero h1{margin:0}
+ header.hero h1 .ht{margin:4px 0 0}
+ /* 1 사용 안내 단추: '2027' 줄 오른쪽 끝 (세로 가운데는 JS가 --gbt로) */
+ header.hero h1 .yr{white-space:nowrap;padding-right:var(--gbw,6.5rem)}
+ .rec-bar>span{white-space:nowrap}
+ .rec-bar>span:not(.rt):not(.sp){font-size:calc(.8rem * var(--rk,1))}
+ .hero .top-actions .guide-btn{top:var(--gbt,44px)!important;right:12px!important}
+ header.hero .byline{overflow:hidden}
+ .top-actions .fs-ctl{flex:0 0 auto;justify-content:flex-start;min-width:0}
+ .top-actions .fs-ctl .fs-lbl{display:none}
+}
 </style>
 </head>
 <body>
@@ -1282,9 +1306,9 @@ const saveState=()=>ls.set(CAL.stateKey,store);
 const saveVis=()=>ls.set(VKEY,VIS);
 const st={tab:store.tab==='n'?'n':'g',month:(Number.isInteger(store.month)&&store.month>=0&&store.month<=12)?store.month:((new Date().getFullYear()===CAL.year)?new Date().getMonth()+1:1),lv:'',rec:'',top:false,sel:null};
 // 글자 크기 5단계
-const FSV=[16,18,20,23,26],FSL=['글자 작게','글자 보통','글자 크게','글자 더 크게','글자 아주 크게'];
-let fsIdx=FSV.indexOf(+prefs.fs);if(fsIdx<0)fsIdx=1;
-function applyFs(i,saveIt){fsIdx=Math.max(0,Math.min(4,i));document.documentElement.style.fontSize=FSV[fsIdx]+'px';document.documentElement.classList.toggle('fs-big',fsIdx>=3);$('fsLbl').textContent=FSL[fsIdx];$('fsDown').disabled=fsIdx===0;$('fsUp').disabled=fsIdx===4;if(saveIt){prefs.fs=FSV[fsIdx];ls.set(PKEY,prefs)}if(map)setTimeout(()=>map.invalidateSize(),60);if(typeof fitTitle==='function')fitTitle();if(typeof sizeGuide==='function')sizeGuide()}
+const FSV=[14,15,16,17,18],FSL=['글자 아주 작게','글자 작게','글자 보통','글자 크게','글자 아주 크게'];
+let fsIdx=FSV.indexOf(+prefs.fs);if(fsIdx<0)fsIdx=2;
+function applyFs(i,saveIt){fsIdx=Math.max(0,Math.min(4,i));document.documentElement.style.fontSize=FSV[fsIdx]+'px';document.documentElement.classList.toggle('fs-big',fsIdx>=3);$('fsLbl').textContent=FSL[fsIdx];$('fsDown').disabled=fsIdx===0;$('fsUp').disabled=fsIdx===4;if(saveIt){prefs.fs=FSV[fsIdx];ls.set(PKEY,prefs)}if(map)setTimeout(()=>map.invalidateSize(),60);if(typeof fitHero==='function')fitHero();if(typeof sizeGuide==='function')sizeGuide()}
 const tabOf=d=>d['구분']==='근교산'?'g':'n';
 const lvStyle=d=>`--lc:var(--${LVC[d['난이도']]});--lt:var(--${LVC[d['난이도']]}-t)`;
 function minText(mi){mi=+mi;if(!mi)return '';const h=Math.floor(mi/60),m=mi%60;return h?(h+'시간'+(m?' '+m+'분':'')):m+'분'}
@@ -1483,13 +1507,21 @@ const GUIDE=[['이 캘린더는','달마다 가기 좋은 산과 추천 코스�
 let gi=0;
 function renderGuide(){const g=GUIDE[gi],last=gi===GUIDE.length-1;$('gPg').textContent=`사용 안내 ${gi+1}/${GUIDE.length}`;$('gTitle').textContent=g[0];$('gText').textContent=g[1];$('gCopy').hidden=gi!==0;$('gNote').hidden=gi!==0;
  $('gDots').innerHTML=GUIDE.map((_,i)=>`<span class="${i===gi?'on':''}"></span>`).join('');$('gPrev').disabled=gi===0;$('gNext').hidden=last;$('gEnd').hidden=!last;$('gPrev').style.visibility=gi===0?'hidden':'';const gb=document.querySelector('#guideDlg .g-b');if(gb)gb.scrollTop=0}
-function fitTitle(){try{const h1=document.querySelector('header.hero h1');if(!h1)return;h1.style.fontSize='';let r=1;h1.querySelectorAll('.yr, .hl').forEach(e=>{const cw=e.clientWidth,sw=e.scrollWidth;if(cw>0&&sw>cw+0.5)r=Math.min(r,cw/sw)});if(r<1){const fs=parseFloat(getComputedStyle(h1).fontSize)||16;h1.style.fontSize=Math.max(11,Math.floor(fs*r*0.98*10)/10)+'px'}}catch(e){}}
-function sizeGuide(){const d=document.getElementById('guideDlg');if(!d||!d.open)return;const b=d.querySelector('.g-b');const keep=gi,top=b?b.scrollTop:0;const part=s=>{const e=d.querySelector(s);return e&&!e.hidden?e.offsetHeight:0};d.style.height='fit-content';let mx=0;for(let i=0;i<GUIDE.length;i++){gi=i;renderGuide();const hh=part('.g-h')+(b?b.scrollHeight:0)+part('.g-dots')+part('.g-f')+part('.g-end');mx=Math.max(mx,hh)}gi=keep;renderGuide();if(b)b.scrollTop=top;const vh=Math.max(innerHeight||0,(window.visualViewport&&visualViewport.height)||0,document.documentElement.clientHeight||0);const cap=isPhone()?Math.floor(vh-24):Math.floor(vh*0.9);if(mx>0){d.style.height=Math.min(Math.ceil(mx)+2,cap)+'px';d.style.maxHeight=cap+'px'}}
-addEventListener('resize',()=>{fitTitle();sizeGuide()});
-if(window.visualViewport)visualViewport.addEventListener('resize',sizeGuide);
-addEventListener('load',()=>{fitTitle();sizeGuide()});
-try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitTitle();sizeGuide()})}catch(e){}
-try{if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{fitTitle();sizeGuide()})}catch(e){}
+function _tw(e){try{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect?g.getBoundingClientRect().width:0}catch(x){return 0}}
+function _aw(e){const c=getComputedStyle(e);return e.clientWidth-(parseFloat(c.paddingLeft)||0)-(parseFloat(c.paddingRight)||0)}
+function fitLine(e){if(!e)return;e.style.fontSize='';const a=_aw(e),n=_tw(e);if(a>0&&n>a+0.5){const fs=parseFloat(getComputedStyle(e).fontSize)||16;e.style.fontSize=Math.max(fs*0.7,Math.floor(fs*a/n*0.98*10)/10)+'px'}}
+function fitTitle(){try{const h1=document.querySelector('header.hero h1');if(!h1)return;h1.style.fontSize='';let r=1;h1.querySelectorAll('.yr, .hl').forEach(e=>{const a=_aw(e),n=_tw(e);if(a>0&&n>a+0.5)r=Math.min(r,a/n)});if(r<1){const fs=parseFloat(getComputedStyle(h1).fontSize)||16;h1.style.fontSize=Math.max(fs*0.7,Math.floor(fs*r*0.98*10)/10)+'px'}}catch(e){}}
+function placeGuideBtn(step){try{const hero=document.querySelector('header.hero'),b=document.getElementById('btnGuide'),yr=document.querySelector('header.hero h1 .yr');if(!hero||!b||!yr)return;if(!isPhone()){hero.style.removeProperty('--gbt');hero.style.removeProperty('--gbw');return}
+ if(step===1){hero.style.setProperty('--gbw',(Math.ceil(b.offsetWidth)+8)+'px');return}
+ const hr=hero.getBoundingClientRect(),yb=yr.getBoundingClientRect(),bt=parseFloat(getComputedStyle(hero).borderTopWidth)||0;hero.style.setProperty('--gbt',Math.round(yb.top-hr.top-bt+(yb.height-b.offsetHeight)/2)+'px')}catch(e){}}
+function fitRec(){try{const rb=document.querySelector('.rec-bar');if(!rb)return;rb.style.removeProperty('--rk');if(!isPhone())return;if(rb.scrollWidth>rb.clientWidth+0.5){rb.style.setProperty('--rk',Math.max(0.7,Math.floor(rb.clientWidth/rb.scrollWidth*0.97*100)/100))}}catch(e){}}
+function fitHero(){try{placeGuideBtn(1);fitLine(document.querySelector('header.hero .eyebrow'));fitTitle();fitLine(document.querySelector('header.hero .byline'));placeGuideBtn(2);fitRec()}catch(e){}}
+function sizeGuide(){const d=document.getElementById('guideDlg');if(!d||!d.open)return;if(isPhone()){const pv=Math.max(innerHeight||0,(window.visualViewport&&visualViewport.height)||0,document.documentElement.clientHeight||0),pc=Math.floor(pv-24);d.style.height=pc+'px';d.style.maxHeight=pc+'px';return}const b=d.querySelector('.g-b');const keep=gi,top=b?b.scrollTop:0;const part=s=>{const e=d.querySelector(s);return e&&!e.hidden?e.offsetHeight:0};d.style.height='fit-content';let mx=0;for(let i=0;i<GUIDE.length;i++){gi=i;renderGuide();const hh=part('.g-h')+(b?b.scrollHeight:0)+part('.g-dots')+part('.g-f')+part('.g-end');mx=Math.max(mx,hh)}gi=keep;renderGuide();if(b)b.scrollTop=top;const vh=Math.max(innerHeight||0,(window.visualViewport&&visualViewport.height)||0,document.documentElement.clientHeight||0);const cap=isPhone()?Math.floor(vh-24):Math.floor(vh*0.9);if(isPhone()){d.style.height=cap+'px';d.style.maxHeight=cap+'px'}else if(mx>0){d.style.height=Math.min(Math.ceil(mx)+2,cap)+'px';d.style.maxHeight=cap+'px'}}
+addEventListener('resize',()=>{fitHero();sizeGuide()});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{fitHero();sizeGuide()});
+addEventListener('load',()=>{fitHero();sizeGuide()});
+try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHero();sizeGuide()})}catch(e){}
+try{if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{fitHero();sizeGuide()})}catch(e){}
 function openGuide(){gi=0;renderGuide();const g=$('guideDlg');if(g.open)return;pushLayer('guide');try{g.showModal()}catch(e){g.setAttribute('open','')};sizeGuide();setTimeout(sizeGuide,300);setTimeout(sizeGuide,1000);}
 function closeGuideNow(){const g=$('guideDlg');try{g.close()}catch(e){}g.removeAttribute('open')}
 function openRec(){fillRec();const r=$('recDlg');if(r.open)return;pushLayer('rec');try{r.showModal()}catch(e){r.setAttribute('open','')}}
