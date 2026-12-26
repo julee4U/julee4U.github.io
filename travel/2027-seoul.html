@@ -1257,6 +1257,19 @@ header.hero .byline{margin:1.6em 0 0}
 dialog.guide .g-b h2{font-size:1.3rem}
 dialog.guide .g-b p{font-size:.94rem;line-height:1.65}
 @media (max-width:960px){dialog.guide{max-height:calc(100vh - 24px)}}
+
+/* 1226c 공통 (서울 v31) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header.hero .eyebrow{display:block!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;margin:0 0 12px!important;font-size:.8rem!important;font-weight:700!important;letter-spacing:.02em!important;line-height:1.4!important;color:inherit!important;opacity:.8;white-space:nowrap!important}
+header.hero .top-row>*{min-width:0;max-width:100%}
+header.hero .hero-title{min-width:0;max-width:100%}
+header.hero .byline{white-space:nowrap}
+header.hero .hero-sub{white-space:nowrap}
+header.hero .hero-sub .seg{white-space:nowrap}
+@media (max-width:960px){
+ header.hero .byline{font-size:.78rem}
+ .hero .top-actions .guide-btn{right:0!important}
+}
 </style>
 </head>
 <body>
@@ -1288,7 +1301,7 @@ dialog.guide .g-b p{font-size:.94rem;line-height:1.65}
    <p class="eyebrow">서울·수도권 나들이 캘린더</p>
    <h1><span class="yr">2027</span><span class="ht"><span class="hline">달마다 주마다</span><span class="hline">전철 타고 가는 나들이</span></span></h1>
    <p class="byline">기획·제작 <b>이종언</b>&nbsp;· <a class="bl-mail" href="mailto:cogro@naver.com">cogro@naver.com</a></p>
-   <p class="sub hero-sub">나들이 177곳 · 서울 출발 당일 · 지하철·버스 · 자료 기준일 2026년 12월</p>
+   <p class="sub hero-sub"><span class="seg">나들이 177곳</span> · <span class="seg">서울 출발 당일</span> · <span class="seg">지하철·버스</span> · <span class="seg">자료 기준일 2026년 12월</span></p>
   </div>
   <div class="top-actions"><button class="btn guide-btn" id="btnGuide" type="button">사용 안내</button>
    <div class="fs-ctl" role="group" aria-label="글자 크기"><button class="btn fs-btn" id="fsDown" type="button" aria-label="글자 작게" title="글자 작게">가−</button><span class="fs-lbl" id="fsLbl" aria-live="polite">글자 크게</span><button class="btn fs-btn" id="fsUp" type="button" aria-label="글자 크게" title="글자 크게">가+</button></div>
@@ -1470,22 +1483,45 @@ const BASE = {"nb":{"type":"FeatureCollection","features":[{"type":"Feature","pr
    return (window.innerWidth || 1280) <= 960
   }
  };
- const FSV = [16, 18, 20, 23, 26],
-  FSL = ['글자 작게', '글자 보통', '글자 크게', '글자 더 크게', '글자 아주 크게'];
+ const FSV = [14, 15, 16, 17, 18],
+  FSL = ['글자 아주 작게', '글자 작게', '글자 보통', '글자 크게', '글자 아주 크게'];
  let fsIdx = FSV.indexOf(+prefs.fs);
- if (fsIdx < 0) fsIdx = store.fs === 'm' ? 0 : store.fs === 'xl' ? 2 : 1;
+ if (fsIdx < 0) fsIdx = 2;
+
+ function fitLines(target, lines) {
+  if (!target) return;
+  const base = parseFloat(getComputedStyle(target).fontSize) || 16;
+  let fs = base;
+  for (let n = 0; n < 5; n++) {
+   let r = 1;
+   lines.forEach(e => { const cw = e.clientWidth, sw = e.scrollWidth; if (cw > 0 && sw > cw + 0.5) r = Math.min(r, cw / sw) });
+   if (r >= 1) break;
+   fs = Math.max(base * 0.7, Math.floor(fs * r * 0.98 * 10) / 10);
+   target.style.fontSize = fs + 'px';
+   if (fs <= base * 0.7) break
+  }
+  let still = false;
+  lines.forEach(e => { if (e.scrollWidth > e.clientWidth + 0.5) still = true });
+  return still
+ }
 
  function fitTitle() {
   try {
-   const h1 = document.querySelector('header.hero h1');
-   if (!h1) return;
-   const ls2 = h1.querySelectorAll('.yr,.hline');
-   h1.style.fontSize = '';
-   let r = 1;
-   ls2.forEach(e => { if (getComputedStyle(e).display === 'block') { const cw = e.clientWidth, sw = e.scrollWidth; if (cw > 0 && sw > cw + 0.5) r = Math.min(r, cw / sw) } });
-   if (r < 1) {
-    const fs = parseFloat(getComputedStyle(h1).fontSize) || 16;
-    h1.style.fontSize = Math.max(11, Math.floor(fs * r * 0.98 * 10) / 10) + 'px'
+   const hero = document.querySelector('header.hero');
+   if (!hero) return;
+   const h1 = hero.querySelector('h1'), yr = h1 && h1.querySelector('.yr'), btn = document.getElementById('btnGuide');
+   const one = ['.eyebrow', '.byline', '.hero-sub'].map(q => hero.querySelector(q)).filter(Boolean);
+   one.forEach(e => { e.style.fontSize = ''; e.style.whiteSpace = '' });
+   if (h1) h1.style.fontSize = '';
+   if (yr) yr.style.paddingRight = '';
+   if (btn) btn.style.top = '';
+   const ph = isPhone();
+   if (ph && yr && btn) yr.style.paddingRight = (btn.offsetWidth + 8) + 'px';
+   if (h1) fitLines(h1, h1.querySelectorAll('.yr,.hline'));
+   one.forEach(e => { if (fitLines(e, [e])) e.style.whiteSpace = 'normal' });
+   if (ph && yr && btn) {
+    const p = btn.offsetParent || hero, pr = p.getBoundingClientRect(), r = yr.getBoundingClientRect();
+    btn.style.top = Math.round(r.top - pr.top + (r.height - btn.offsetHeight) / 2) + 'px'
    }
   } catch (e) {}
  }
