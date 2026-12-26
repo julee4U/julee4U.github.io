@@ -1144,6 +1144,30 @@ header.hero .byline{margin:1.6em 0 0}
 dialog.guide .g-b h2{font-size:1.3rem}
 dialog.guide .g-b p{font-size:.94rem;line-height:1.65}
 @media (max-width:960px){dialog.guide{max-height:calc(100vh - 24px)}}
+/* 1226c (2026-12-26) 네 캘린더 공통 값 (서울 v31과 같은 값) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header.hero .eyebrow{display:block!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;max-width:none!important;height:auto!important;overflow:visible!important;margin:0 0 12px!important;font-size:.8rem!important;font-weight:700!important;letter-spacing:.02em!important;line-height:1.4!important;color:inherit!important;opacity:.8;white-space:nowrap!important}
+header.hero .in>div:first-child{min-width:0;max-width:100%}
+header.hero .byline{white-space:nowrap}
+.fs-ctl{display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-radius:0;padding:0}
+.fs-ctl .fs-btn{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid #DDE7DF;background:#fff;color:var(--ink);font-size:.875rem;font-weight:700;justify-content:center;flex:0 0 auto}
+.fs-ctl .fs-btn:disabled{opacity:.45;cursor:not-allowed}
+.fs-ctl .fs-lbl{min-width:4.5em;text-align:center;font-size:.875rem}
+@media (max-width:960px){
+ header.hero h1{margin-top:0}
+ header.hero .byline{font-size:.78rem}
+ .hero .top-actions .guide-btn{right:0!important}
+ .top-actions .fs-ctl{flex:0 0 auto;justify-content:flex-start;padding:0;min-width:0}
+ .fs-ctl .fs-lbl{display:none}
+ .rec-bar{grid-template-columns:auto auto auto;min-width:0}
+ .rec-bar .rt{font-size:calc(.85rem*var(--rk,1));white-space:nowrap}
+ .rec-bar>span:not(.rt):not(.sp){font-size:calc(.8rem*var(--rk,1));white-space:nowrap}
+ .rec-bar .num{font-size:calc(1.05rem*var(--rk,1))}
+ .rec-bar.rk-wrap>span{white-space:normal}
+}
+/* PC: 단추는 .in 기준으로 놓이므로 머리 상자 안쪽 여백(위 28px, 오른쪽 24px)을 빼서 머리 상자 끝에서 8px */
+@media (min-width:961px) and (max-width:1199px){.hero .top-actions .guide-btn{top:-20px;right:-16px}}
+@media (min-width:1200px){.hero .top-actions{top:-20px;right:-16px}}
 </style>
 </head>
 <body>
@@ -1165,7 +1189,7 @@ dialog.guide .g-b p{font-size:.94rem;line-height:1.65}
   </div>
   <div class="top-actions">
    <button class="btn guide-btn" id="btnGuide" type="button">사용 안내</button>
-   <div class="fs-ctl" role="group" aria-label="글자 크기"><button class="btn" id="fsDown" type="button" aria-label="글자 작게">가−</button><span class="fs-lbl" id="fsLbl" aria-live="polite">글자 보통</span><button class="btn" id="fsUp" type="button" aria-label="글자 크게">가+</button></div>
+   <div class="fs-ctl" role="group" aria-label="글자 크기"><button class="btn fs-btn" id="fsDown" type="button" aria-label="글자 작게" title="글자 작게">가−</button><span class="fs-lbl" id="fsLbl" aria-live="polite">글자 보통</span><button class="btn fs-btn" id="fsUp" type="button" aria-label="글자 크게" title="글자 크게">가+</button></div>
    <button class="btn pc-only" id="btnPrint" type="button">인쇄</button>
   </div>
  </div>
@@ -1281,8 +1305,8 @@ const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
 const saveState=()=>ls.set(CAL.stateKey,store);
 const saveVis=()=>ls.set(VKEY,VIS);
 const st={tab:'n',month:(Number.isInteger(store.month)&&store.month>=0&&store.month<=12)?store.month:((new Date().getFullYear()===CAL.year)?new Date().getMonth()+1:1),reg:'',lv:'',rec:'',sel:null};
-const FSV=[16,18,20,23,26],FSL=['글자 작게','글자 보통','글자 크게','글자 더 크게','글자 아주 크게'];
-let fsIdx=FSV.indexOf(+prefs.fs);if(fsIdx<0)fsIdx=1;
+const FSV=[14,15,16,17,18],FSL=['글자 아주 작게','글자 작게','글자 보통','글자 크게','글자 아주 크게'];
+let fsIdx=FSV.indexOf(+prefs.fs);if(fsIdx<0)fsIdx=2;
 function applyFs(i,saveIt){fsIdx=Math.max(0,Math.min(4,i));document.documentElement.style.fontSize=FSV[fsIdx]+'px';document.documentElement.classList.toggle('fs-big',fsIdx>=3);$('fsLbl').textContent=FSL[fsIdx];$('fsDown').disabled=fsIdx===0;$('fsUp').disabled=fsIdx===4;if(saveIt){prefs.fs=FSV[fsIdx];ls.set(PKEY,prefs)}if(typeof fitTitle==='function')fitTitle();if(typeof sizeGuide==='function')sizeGuide();if(map)setTimeout(()=>map.invalidateSize(),60)}
 const tabOf=d=>'n';
 const lvStyle=d=>`--lc:var(--${LVC[d['난이도']]});--lt:var(--${LVC[d['난이도']]}-t)`;
@@ -1471,8 +1495,23 @@ const GUIDE=[['이 캘린더는','달마다 걷기 좋은 전국 251길을 모�
 let gi=0;
 function renderGuide(){const g=GUIDE[gi],last=gi===GUIDE.length-1;$('gPg').textContent=`사용 안내 ${gi+1}/${GUIDE.length}`;$('gTitle').textContent=g[0];$('gText').textContent=g[1];$('gCopy').hidden=gi!==0;$('gNote').hidden=gi!==0;
  $('gDots').innerHTML=GUIDE.map((_,i)=>`<span class="${i===gi?'on':''}"></span>`).join('');$('gPrev').disabled=gi===0;$('gNext').hidden=last;$('gEnd').hidden=!last;$('gPrev').style.visibility=gi===0?'hidden':'';const gb=document.querySelector('#guideDlg .g-b');if(gb)gb.scrollTop=0}
-function sizeGuide(){const d=document.getElementById('guideDlg');if(!d||!d.open)return;const b=d.querySelector('.g-b');const keep=gi,top=b?b.scrollTop:0;const part=q=>{const e=d.querySelector(q);return e&&!e.hidden?e.offsetHeight:0};let mx=0;for(let i=0;i<GUIDE.length;i++){gi=i;renderGuide();const hh=part('.g-h')+(b?b.scrollHeight:0)+part('.g-dots')+part('.g-f')+part('.g-end');mx=Math.max(mx,hh)}gi=keep;renderGuide();if(b)b.scrollTop=top;const vh=Math.max(innerHeight||0,(window.visualViewport&&visualViewport.height)||0,document.documentElement.clientHeight||0);const cap=isPhone()?Math.floor(vh-24):Math.floor(vh*0.9);if(mx>0){d.style.height=Math.min(Math.ceil(mx)+2,cap)+'px';d.style.maxHeight=cap+'px'}}
-function fitTitle(){try{const h1=document.querySelector('header.hero h1');if(!h1)return;h1.style.fontSize='';const els=[h1.querySelector('.yr')].concat(Array.from(h1.querySelectorAll('.ht .hl'))).filter(Boolean);let r=1;for(const e of els){if(getComputedStyle(e).display!=='block')continue;const cw=e.clientWidth,sw=e.scrollWidth;if(cw>0&&sw>cw+0.5)r=Math.min(r,cw/sw)}if(r<1){const fs=parseFloat(getComputedStyle(h1).fontSize)||16;h1.style.fontSize=Math.max(11,Math.floor(fs*r*0.98*10)/10)+'px'}}catch(e){}}
+function sizeGuide(){const d=document.getElementById('guideDlg');if(!d||!d.open)return;const b=d.querySelector('.g-b');const keep=gi,top=b?b.scrollTop:0;const part=q=>{const e=d.querySelector(q);return e&&!e.hidden?e.offsetHeight:0};let mx=0;d.style.height='';const vh0=Math.max(innerHeight||0,(window.visualViewport&&visualViewport.height)||0,document.documentElement.clientHeight||0);if(isPhone()){const c0=Math.floor(vh0-24);d.style.height=c0+'px';d.style.maxHeight=c0+'px';return}for(let i=0;i<GUIDE.length;i++){gi=i;renderGuide();const hh=part('.g-h')+(b?b.scrollHeight:0)+part('.g-dots')+part('.g-f')+part('.g-end');mx=Math.max(mx,hh)}gi=keep;renderGuide();if(b)b.scrollTop=top;const vh=Math.max(innerHeight||0,(window.visualViewport&&visualViewport.height)||0,document.documentElement.clientHeight||0);const cap=isPhone()?Math.floor(vh-24):Math.floor(vh*0.9);if(mx>0){d.style.height=Math.min(Math.ceil(mx)+2,cap)+'px';d.style.maxHeight=cap+'px'}}
+function fitLines(target,lines){if(!target)return;const base=parseFloat(getComputedStyle(target).fontSize)||16;let fs=base;
+ for(let n=0;n<5;n++){let r=1;lines.forEach(e=>{const cw=e.clientWidth,sw=e.scrollWidth;if(cw>0&&sw>cw+0.5)r=Math.min(r,cw/sw)});if(r>=1)break;
+  fs=Math.max(base*0.7,Math.floor(fs*r*0.98*10)/10);target.style.fontSize=fs+'px';if(fs<=base*0.7)break}
+ let still=false;lines.forEach(e=>{if(e.scrollWidth>e.clientWidth+0.5)still=true});return still}
+function fitRec(){const rb=document.querySelector('.rec-bar');if(!rb)return;rb.style.removeProperty('--rk');rb.classList.remove('rk-wrap');if(!isPhone())return;
+ let k=1;for(let n=0;n<6;n++){const cw=rb.clientWidth,sw=rb.scrollWidth;if(!(cw>0&&sw>cw+0.5))break;k=Math.max(0.7,Math.floor(k*cw/sw*0.98*1000)/1000);rb.style.setProperty('--rk',k);if(k<=0.7)break}
+ if(rb.scrollWidth>rb.clientWidth+0.5)rb.classList.add('rk-wrap')}
+function fitTitle(){try{const hero=document.querySelector('header.hero');if(!hero)return;
+ const h1=hero.querySelector('h1'),yr=h1&&h1.querySelector('.yr'),btn=document.getElementById('btnGuide');
+ const one=['.eyebrow','.byline'].map(q=>hero.querySelector(q)).filter(Boolean);
+ one.forEach(e=>{e.style.fontSize='';e.style.whiteSpace=''});if(h1)h1.style.fontSize='';if(yr)yr.style.paddingRight='';if(btn)btn.style.top='';
+ const ph=isPhone();if(ph&&yr&&btn)yr.style.paddingRight=(btn.offsetWidth+8)+'px';
+ if(h1)fitLines(h1,h1.querySelectorAll('.yr,.hl'));
+ one.forEach(e=>{if(fitLines(e,[e]))e.style.whiteSpace='normal'});
+ if(ph&&yr&&btn){const p=btn.offsetParent||hero,pr=p.getBoundingClientRect(),r=yr.getBoundingClientRect();btn.style.top=Math.round(r.top-pr.top+(r.height-btn.offsetHeight)/2)+'px'}
+ fitRec()}catch(e){}}
 addEventListener('load',()=>{fitTitle();sizeGuide()});if(window.visualViewport)visualViewport.addEventListener('resize',sizeGuide);try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitTitle();sizeGuide()})}catch(e){}try{if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{fitTitle();sizeGuide()})}catch(e){}
 addEventListener('resize',()=>{fitTitle();sizeGuide()});
 function openGuide(){gi=0;renderGuide();const g=$('guideDlg');if(g.open)return;pushLayer('guide');try{g.showModal()}catch(e){g.setAttribute('open','')};sizeGuide();setTimeout(sizeGuide,300);setTimeout(sizeGuide,1000);}
